@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<title>Глава 7 · Матч-пойнт против Astralis</title>
+</head>
+<body>
+<div class="page">
+<div class="topline"><span class="chap">ГЛАВА 7</span><span class="sec">Мини-игра · Клатч 1v1</span></div>
+<h1>Матч-пойнт против Astralis</h1>
+
+<p>12:12. Вы один против последнего игрока Astralis. Сначала выбери позицию, потом — реакция на цель (3 попытки, порог <b>260 мс</b>).</p>
+<div class="choices" id="pos">
+<button class="choice" onclick="setP('Такая: затаился на балконе, не шевелится')">① Балкон — ждать, не шевелиться</button>
+<button class="choice" onclick="setP('Агрессия: пик на разведку, кто быстрее')">② Агрессивный пик на разведку</button>
+<button class="choice" onclick="setP('Фейк: звук дефуза — приманка')">③ Фейковый звук дефуза</button>
+</div>
+<div id="g" style="display:none">
+<canvas id="c" width="560" height="300" style="max-width:100%;background:#0b1220"></canvas>
+<p id="msg">Нажми «Старт» — цель появится через случайное время.</p>
+<button class="choice" onclick="start()">Старт</button>
+</div>
+<script>
+function setP(p){localStorage.setItem('s7_clutchpos',p);document.getElementById('pos').style.display='none';document.getElementById('g').style.display='block';}
+var hits=0,ts=[],t0=0,tmr=null,round=0,need=3,tgt=null;
+var c=document.getElementById('c'),x=c.getContext('2d');
+function draw(){x.fillStyle='#0b1220';x.fillRect(0,0,560,300);if(tgt){x.fillStyle='#f5d90a';x.beginPath();x.arc(tgt.x,tgt.y,18,0,7);x.fill();}}
+function start(){round=0;hits=0;ts=[];next();}
+function next(){round++;if(round>need){fin();return;}document.getElementById('msg').textContent='Раунд '+round+'/'+need+' — жди…';tgt=null;draw();tmr=setTimeout(function(){tgt={x:60+Math.random()*440,y:50+Math.random()*200};t0=performance.now();draw();},600+Math.random()*1400);}
+c.onclick=function(e){if(!tgt)return;var r=c.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;if(Math.hypot(px-tgt.x,py-tgt.y)<26){hits++;ts.push(performance.now()-t0);}tgt=null;draw();next();};
+function fin(){var avg=ts.length?Math.round(ts.reduce(function(a,b){return a+b},0)/ts.length):999;var win=avg<=260&&hits>=2;document.getElementById('msg').textContent='Среднее: '+avg+' мс · Попаданий: '+hits+'/'+need;localStorage.setItem('s7_clutch9ms',avg);localStorage.setItem('s7_clutch9',win?'w':'l');setTimeout(function(){go('s7_112');},1600);}
+</script>
+
+<div class="nav"><a class="btn ghost" href="s7_110.html">&#8592; Назад</a><a class="btn ghost" href="s7_00.html">Содержание</a></div>
+</div>
+<script>
+function pick(f,v,n){localStorage.setItem(f,v);location.href=n+'.html';}
+function go(n){location.href=n+'.html';}
+function set(f,v){localStorage.setItem(f,v);}
+</script>
+</body>
+</html>

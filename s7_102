@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<title>Глава 7 · Phoenix — Nemiga</title>
+</head>
+<body>
+<div class="page">
+<div class="topline"><span class="chap">ГЛАВА 7</span><span class="sec">Матч 1 · Inferno</span></div>
+<h1>Phoenix — Nemiga</h1>
+
+<p>Пистолетный раунд. У вас <b>стальная форма</b> — бюджет августа закрыли чисто, буткемп в Белграде прошёл без штрафов. Но Nemiga уже показала на разминке агрессивный B.</p>
+<div class="dialog"><div class="who">NiKo</div><div class="say">Пистолет решит их настроение на всю карту. Что играем?</div></div>
+<div class="choices">
+<button class="choice" onclick="pick('s7_pistol1','a','s7_103')">① Агрессивный раз-ап: двое через апартаменты на B</button>
+<button class="choice" onclick="pick('s7_pistol1','b','s7_102a')">② Медленный контроль центра, информация — потом удары</button>
+<button class="choice" onclick="pick('s7_pistol1','c','s7_103')">③ Стандартный сплит A — как тренировали в буткемпе</button>
+</div>
+<p class="flagnote">Флаг: s7_pistol1 · задаёт исход матча</p>
+
+<div class="nav"><a class="btn ghost" href="s7_101.html">&#8592; Назад</a><a class="btn ghost" href="s7_00.html">Содержание</a></div>
+</div>
+<script>
+function pick(f,v,n){localStorage.setItem(f,v);location.href=n+'.html';}
+function go(n){location.href=n+'.html';}
+function set(f,v){localStorage.setItem(f,v);}
+</script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<title>Глава 7 · Тайм-аут-челлендж</title>
+</head>
+<body>
+<div class="page">
+<div class="topline"><span class="chap">ГЛАВА 7</span><span class="sec">Мини-игра · Тайм-аут 2</span></div>
+<h1>Тайм-аут-челлендж</h1>
+
+<p>Тайм-аут перед финалом группы. Четыре ситуации от тренера. За верный ответ +2.</p>
+<div id="q"><p id="qt"></p><div class="choices" id="qc"></div></div>
+<p id="qm"></p>
+<script>
+var Q=[{q:'Противник 5-й раз играет один и тот же сплит B. Что на тайм-ауте?',o:['Поменять сетку B полностью','Ничего не менять — они и так проигрывают','Попросить m0NESY пикнуть мид'],k:0},
+{q:'Противник ставит тройной AWP-стек на A. У вас один снайпер.',o:['Играть через молотовы и фейк-звук','Пуш B без проверки','Позвать тайм-аут и ждать'],k:0},
+{q:'m0NESY явно перегорел — стал рисковать. Что делать?',o:['Дать ему фри-рол','Отвести его на вторые позиции','Заменить игрока'],k:1},
+{q:'Противник начинает играть фейковые роушены. Как распознать?',o:['По звуку на карте','По времени до буста','По количеству гранат'],k:1}];
+var sc=0,i=0;
+function show(){if(i>=Q.length){fin();return;}document.getElementById('qt').textContent='Ситуация '+(i+1)+'/4 · '+Q[i].q;var h='';Q[i].o.forEach(function(o,j){h+='<button class="choice" onclick="ans('+j+')">'+(j+1)+') '+o+'</button>';});document.getElementById('qc').innerHTML=h;}
+function ans(j){if(j===Q[i].k){sc+=2;document.getElementById('qm').textContent='Верно. Счёт: '+sc+'/8';}else{document.getElementById('qm').textContent='Мимо. Счёт: '+sc+'/8';}i++;setTimeout(show,700);}
+function fin(){set('s7_to2',sc);go('s7_115');}
+show();
+</script>
+
+<div class="nav"><a class="btn ghost" href="s7_113.html">&#8592; Назад</a><a class="btn ghost" href="s7_00.html">Содержание</a></div>
+</div>
+<script>
+function pick(f,v,n){localStorage.setItem(f,v);location.href=n+'.html';}
+function go(n){location.href=n+'.html';}
+function set(f,v){localStorage.setItem(f,v);}
+</script>
+</body>
+</html>

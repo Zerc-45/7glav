@@ -1,0 +1,4 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Итог серии</title><link rel="stylesheet" href="style.css"></head><body><div class="page">
+<h2>Счёт финала</h2><p>Роутер собирает <code>s7_final3</code> из трёх карт: <code>s7_map1</code>, <code>s7_clutch12</code>, <code>s7_flick8</code>.</p><p>2:0, 2:1 или 1:2 — каждая версия ведёт на свою сцену: трофей, пресс-конференцию или тишину.</p><script>var m1=JSON.parse(localStorage.getItem('s7_map1')||'0');var cl=JSON.parse(localStorage.getItem('s7_clutch12')||'0');var fl=JSON.parse(localStorage.getItem('s7_flick8')||'0');var w1=m1>=1?1:0;var w2=cl>=2?1:0;var w3=fl>=6?1:0;var sc=w1+w2+w3;localStorage.setItem('s7_final3',JSON.stringify(sc));localStorage.setItem('s7_finalres2',JSON.stringify(sc>=2?'win':'loss'));</script>
+</div></body></html>

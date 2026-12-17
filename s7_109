@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<title>Глава 7 · Итог группы</title>
+</head>
+<body>
+<div class="page">
+<div class="topline"><span class="chap">ГЛАВА 7</span><span class="sec">BLAST Fall Groups</span></div>
+<h1>Итог группы</h1>
+
+<div id="res">Считаем…</div>
+<script>
+var w=(localStorage.getItem('s7_grp_nem')==='w')+(localStorage.getItem('s7_grp_gl')==='w')+(localStorage.getItem('s7_grp_vit')==='w');
+var t='<table class="tbl" style="width:100%;border-collapse:collapse;font-size:14px"><tr><td style="padding:6px;border-bottom:1px solid #22304a">Побед в группе</td><td style="padding:6px;border-bottom:1px solid #22304a"><b>'+w+'/3</b></td></tr>';
+if(w===3){t+='<tr><td style="padding:6px">Позиция</td><td style="padding:6px"><b>1-я</b> — прямая путёвка в плей-офф группы</td></tr></table><p>Три из трёх. Группа пройдена всухую — впервые с моменты прихода NiKo.</p>';}
+else if(w===2){t+='<tr><td style="padding:6px">Позиция</td><td style="padding:6px"><b>2-я</b> — полуфинал группы против Astralis</td></tr></table><p>Две победы — рабочая форма, но не идеал. Astralis будет ждать вас на полуфинале.</p>';}
+else{t+='<tr><td style="padding:6px">Позиция</td><td style="padding:6px"><b>3-я</b> — матч за выживание против GamerLegion</td></tr></table><p>Группа далась тяжело. GamerLegion ещё раз — и это не та команда, которая проиграет из уважения.</p>';}
+document.getElementById('res').innerHTML=t;
+set('s7_grp2',w);
+</script>
+<div class="choices"><button class="choice" onclick="go('s7_110')">Полуфинал группы &#8594;</button></div>
+
+<div class="nav"><a class="btn ghost" href="s7_108.html">&#8592; Назад</a><a class="btn ghost" href="s7_00.html">Содержание</a></div>
+</div>
+<script>
+function pick(f,v,n){localStorage.setItem(f,v);location.href=n+'.html';}
+function go(n){location.href=n+'.html';}
+function set(f,v){localStorage.setItem(f,v);}
+</script>
+</body>
+</html>

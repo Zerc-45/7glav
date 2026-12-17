@@ -1,0 +1,4 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Итог карты 1</title><link rel="stylesheet" href="style.css"></head><body><div class="page">
+<h2>Inferno</h2><p>Роутер собирает счёт карты из твоей тактики и дуэли: <code>s7_map1d</code> + <code>s7_donk3</code> → <code>s7_map1</code>.</p><p>Победа или поражение — обе ветки ведут на карту 2. Spirit не отдаёт ничего бесплатно.</p><script>var t=JSON.parse(localStorage.getItem('s7_map1d')||'"timeout"');var d=JSON.parse(localStorage.getItem('s7_donk3')||'0');var win=(t==='b_rush'&&d>=3)||(t==='a_split'&&d>=4)||(t==='timeout'&&d>=3);localStorage.setItem('s7_map1',JSON.stringify(win?1:0));</script>
+</div></body></html>

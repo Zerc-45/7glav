@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>s7_120 — Копенгаген</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body{font-family:'Segoe UI',Arial,sans-serif;background:#0d1117;color:#e6edf3;max-width:720px;margin:0 auto;padding:24px 16px;line-height:1.6}
+.tag{color:#8b949e;font-size:13px;letter-spacing:.05em;margin-bottom:6px}
+h1{font-size:26px;margin:4px 0 16px}
+h2{font-size:19px;margin:20px 0 8px}
+p{margin:10px 0}
+.quote{border-left:3px solid #d29922;padding:4px 12px;margin:12px 0;color:#d4c7a1;font-style:italic}
+.choices{margin:20px 0}
+.choice{display:block;width:100%;text-align:left;background:#161b22;color:#e6edf3;border:1px solid #30363d;border-radius:10px;padding:12px 14px;margin:8px 0;font-size:15px;cursor:pointer}
+.choice:hover{border-color:#d29922;background:#1c2128}
+.hint{color:#8b949e;font-size:12px;margin-top:8px}
+.stat{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:10px 14px;margin:12px 0;font-size:14px}
+.boxgame{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:16px;text-align:center;margin:14px 0}
+.rtbox{height:140px;border-radius:10px;background:#1a2233;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;font-size:18px;font-weight:bold}
+canvas{background:#11161d;border-radius:10px;width:100%;height:auto;cursor:crosshair;touch-action:manipulation}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="tag">Глава 7 · Часть 7 · BLAST Fall Final · s7_120</div>
+<h1>Копенгаген</h1>
+<p>Royal Arena. 12 000 мест — и все проданы за девятнадцать минут. Снег валит мокрыми хлопьями на стёкла такси,Копенгаген носит декабрь на плечах, как старое пальто: спокойно, привычно, чуть устало.</p>
+<p>Три недели тишины. Три недели с тех пор, как на экране телефона — фото из Вильнюса, 02:14: менеджер твоей старой команды и аналитик Spirit. Не ливер. Покупатель данных.</p>
+<p>Такси останавливается у отеля. NiKo выходит первым и говорит в спину: <span class="quote">«В этом зале выигрывали легенды. Завтра здесь будет восемь команд. Одно место в финале — и одно фото, которое нельзя было делать».</span></p>
+<div class="stat">Участники Fall Final: Phoenix · Spirit · Vitality · FaZe · MOUZ · Astralis · GamerLegion · Nemiga</div>
+<div class="choices"><button class="choice" onclick="go('s7_121.html')">① Дальше</button></div>
+</div>
+<script>
+function pick(f,v,n){localStorage.setItem(f,v);location.href=n;}
+function go(n){location.href=n;}
+
+</script>
+</body>
+</html>

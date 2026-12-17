@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Подпись или пустой стол</title>
+<link rel="stylesheet" href="style.css">
+<style>
+ body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#0d1117;color:#e6edf3}
+ .page{max-width:760px;margin:0 auto;padding:24px 16px 64px}
+ .topline{color:#8b949e;font-size:12px;letter-spacing:2px;text-transform:uppercase}
+ h1{font-size:26px;margin:12px 0}
+ .tag{display:inline-block;background:#1f2937;color:#7ee787;border-radius:6px;padding:2px 10px;font-size:12px;margin-bottom:12px}
+ p{line-height:1.65;font-size:16px}
+ .dlg{border-left:3px solid #58a6ff;padding-left:12px;margin:14px 0;color:#cdd9e5}
+ .dlg b{color:#79c0ff}
+ .note{background:#161b22;border:1px solid #30363d;border-radius:8px;padding:12px 14px;margin:16px 0;font-size:14px}
+ .note ul{margin:6px 0 0 18px;padding:0}
+ .note li{margin:4px 0}
+ .branch{display:none}
+ .branch.on{display:block}
+ .choices{margin-top:24px;display:flex;flex-direction:column;gap:10px}
+ .btn{display:block;background:#21262d;border:1px solid #30363d;color:#e6edf3;border-radius:10px;padding:12px 16px;text-align:left;cursor:pointer;font-size:15px;text-decoration:none}
+ .btn:hover{background:#30363d;border-color:#58a6ff}
+ .btn .fl{display:block;color:#8b949e;font-size:12px;margin-top:4px}
+ .nav{margin-top:28px;display:flex;justify-content:space-between;font-size:13px}
+ .nav a{color:#58a6ff;text-decoration:none}
+ .save{color:#7ee787;font-size:12px;margin-top:8px;min-height:16px}
+ canvas{background:#10161f;border:1px solid #30363d;border-radius:8px;width:100%;max-width:520px;touch-action:none}
+ .brow{display:flex;align-items:center;gap:10px;margin:10px 0;flex-wrap:wrap}
+ .brow label{flex:1 1 200px;font-size:14px}
+ .brow input[type=range]{flex:1 1 160px}
+ .brow .val{min-width:74px;font-size:14px;color:#7ee787}
+ .qbtn{display:block;background:#21262d;border:1px solid #30363d;color:#e6edf3;border-radius:10px;padding:10px 14px;margin:8px 0;cursor:pointer;text-align:left;font-size:15px}
+ .qbtn:hover{border-color:#58a6ff}
+ .fb{min-height:22px;font-size:14px;margin:8px 0;color:#8b949e}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="topline">ГЛАВА 7 · ЧАСТЬ 5 · СЕЗОН ЛЕГЕНД</div>
+<div class="tag">СДЕЛКА</div><h1>Подпись или пустой стол</h1>
+<div class="branch on" id="b_a"><p><b>Veto прилетает в понедельник.</b> NiKo пожимает плечами: «19 лет, посмотрим». Твиттер в огне: половина фанатов называет обмен авантюрой, половина — обновлением крови. На первом же спарринге Veto молчит два часа и делает 23 фрага.</p></div>
+<div class="branch" id="b_b"><p><b>$400 000 падают на счёт клуба.</b> Осенний бюджет вырос — Совет директоров это заметит. Твиттер разделился: «продали будущее» против «умная торговля». Пятый игрок уходит с коротким прощальным постом и без ответов на вопросы.</p></div>
+<div class="branch" id="b_c"><p><b>Тройная сделка закрывается за два дня.</b> Veto в старте, аналитик Мирко уже качает ваши демки — теперь их демки. NiKo смотрит на расширенный штаб и впервые за сезон улыбается: «Теперь у нас больше мозга, чем у Spirit».</p></div>
+<div class="branch" id="b_refuse"><p><b>Ты закрываешь ноутбук.</b> NiKo кивает: «Правильно. Костяк не трогаем — не тот момент». Менеджер NaVi пишет одно слово: «Уважаю». Твиттер так и не узнает, что сделка почти состоялась.</p></div>
+<p>Неделя уходит на раскачку. А в четверг NiKo просит переговорку — без секретаря, без тренера.</p>
+<div class="choices">
+<a class="btn" href="#" onclick="return go(this,'s7_go','talk','s7_84.html')"><b>①</b> Войти в переговорку<span class="fl">→ переход</span></a>
+<div class="save" id="save"></div></div>
+<div class="nav"><a href="s7_82.html">← Назад</a><a href="s7_84.html">Вперёд →</a></div>
+</div>
+<script>
+function go(btn,flag,val,nxt){try{localStorage.setItem(flag,val);}catch(e){}
+ var s=document.getElementById("save");if(s){s.textContent="Сохранено: "+flag+" = "+val;}
+ if(btn){btn.textContent=btn.textContent+" ✓";}
+ setTimeout(function(){location.href=nxt;},350);return false;}
+function fg(n){try{return localStorage.getItem(n);}catch(e){return null;}}
+function show(id){var e=document.getElementById(id);if(e){e.className="branch on";}}
+
+var e=fg("s7_exch")||"refuse";
+if(e.indexOf("a")==0)show("b_a");else if(e.indexOf("b")==0)show("b_b");else if(e.indexOf("c")==0)show("b_c");else show("b_refuse");
+</script>
+</body>
+</html>

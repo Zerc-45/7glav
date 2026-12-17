@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Подпись</title>
+<link rel="stylesheet" href="style.css">
+<style>
+ body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#0d1117;color:#e6edf3}
+ .page{max-width:760px;margin:0 auto;padding:24px 16px 64px}
+ .topline{color:#8b949e;font-size:12px;letter-spacing:2px;text-transform:uppercase}
+ h1{font-size:26px;margin:12px 0}
+ .tag{display:inline-block;background:#1f2937;color:#7ee787;border-radius:6px;padding:2px 10px;font-size:12px;margin-bottom:12px}
+ p{line-height:1.65;font-size:16px}
+ .dlg{border-left:3px solid #58a6ff;padding-left:12px;margin:14px 0;color:#cdd9e5}
+ .dlg b{color:#79c0ff}
+ .note{background:#161b22;border:1px solid #30363d;border-radius:8px;padding:12px 14px;margin:16px 0;font-size:14px}
+ .note ul{margin:6px 0 0 18px;padding:0}
+ .note li{margin:4px 0}
+ .branch{display:none}
+ .branch.on{display:block}
+ .choices{margin-top:24px;display:flex;flex-direction:column;gap:10px}
+ .btn{display:block;background:#21262d;border:1px solid #30363d;color:#e6edf3;border-radius:10px;padding:12px 16px;text-align:left;cursor:pointer;font-size:15px;text-decoration:none}
+ .btn:hover{background:#30363d;border-color:#58a6ff}
+ .btn .fl{display:block;color:#8b949e;font-size:12px;margin-top:4px}
+ .nav{margin-top:28px;display:flex;justify-content:space-between;font-size:13px}
+ .nav a{color:#58a6ff;text-decoration:none}
+ .save{color:#7ee787;font-size:12px;margin-top:8px;min-height:16px}
+ canvas{background:#10161f;border:1px solid #30363d;border-radius:8px;width:100%;max-width:520px;touch-action:none}
+ .brow{display:flex;align-items:center;gap:10px;margin:10px 0;flex-wrap:wrap}
+ .brow label{flex:1 1 200px;font-size:14px}
+ .brow input[type=range]{flex:1 1 160px}
+ .brow .val{min-width:74px;font-size:14px;color:#7ee787}
+ .qbtn{display:block;background:#21262d;border:1px solid #30363d;color:#e6edf3;border-radius:10px;padding:10px 14px;margin:8px 0;cursor:pointer;text-align:left;font-size:15px}
+ .qbtn:hover{border-color:#58a6ff}
+ .fb{min-height:22px;font-size:14px;margin:8px 0;color:#8b949e}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="topline">ГЛАВА 7 · ЧАСТЬ 5 · СЕЗОН ЛЕГЕНД</div>
+<div class="tag">КОНТРАКТЫ · ИТОГ</div><h1>Подпись</h1>
+<div class="branch on" id="b_stay3"><p><b>NiKo подписывает на три года</b> — со скидкой от рыночной цены, о которой знают только вы двое. «Династия», — говорит он и ставит подпись. Агент матерится в трубке, NiKo отключает телефон.</p></div>
+<div class="branch" id="b_short"><p><b>NiKo подписывает на один год.</b> Без скидок и без обещаний. «Декабрь, — говорит он. — В декабре мы снова сядем за этот стол». Это честно. И это держит тебя в напряжении до конца сезона.</p></div>
+<div class="branch" id="b_mid"><p><b>NiKo решает сам: два года.</b> «Не три — я не хочу, чтобы мне платили за имя. Не один — я не хочу торговаться каждый сезон». Он подписывает и добавляет: «Теперь у нас общая ответственность».</p></div>
+<div class="branch" id="b_risk"><p><b>NiKo молчит четыре дня.</b> На пятый агент сообщает: решение отложено до конца BLAST. Ты не теряешь его — но и не держишь. Каждая игра осени станет переговорами, которые ведутся прямо на сцене.</p></div>
+<p>Контрактный вопрос закрыт — или подвешен. Осень начинается с цифр: в пятницу Совет директоров утверждает бюджет.</p>
+<div class="choices">
+<a class="btn" href="#" onclick="return go(this,'s7_go','board','s7_87.html')"><b>①</b> Идти на совет директоров<span class="fl">→ переход</span></a>
+<div class="save" id="save"></div></div>
+<div class="nav"><a href="s7_85.html">← Назад</a><a href="s7_87.html">Вперёд →</a></div>
+</div>
+<script>
+function go(btn,flag,val,nxt){try{localStorage.setItem(flag,val);}catch(e){}
+ var s=document.getElementById("save");if(s){s.textContent="Сохранено: "+flag+" = "+val;}
+ if(btn){btn.textContent=btn.textContent+" ✓";}
+ setTimeout(function(){location.href=nxt;},350);return false;}
+function fg(n){try{return localStorage.getItem(n);}catch(e){return null;}}
+function show(id){var e=document.getElementById(id);if(e){e.className="branch on";}}
+
+var c=fg("s7_contract")||"trust",t=fg("s7_talk")||"promise_role";
+var sign="mid";
+if(c=="dynasty"&&t!="silence")sign="stay3";
+else if(c=="season")sign="short";
+else if(c=="trust"&&t!="silence")sign="mid";
+else sign="risk";
+try{localStorage.setItem("s7_sign",sign);}catch(e){}
+show("b_"+sign);
+</script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<title>Глава 7 · Ставки: финальное слово</title>
+</head>
+<body>
+<div class="page">
+<div class="topline"><span class="chap">ГЛАВА 7</span><span class="sec">BLAST Fall Groups</span></div>
+<h1>Ставки: финальное слово</h1>
+
+<p>ESIC дожимает дело. Брат снайпера дал показания: ставку делал он, но <b>по инсайду</b> — от знакомого аналитика Spirit. Дело вышло за рамки вашего состава.</p>
+<div class="dialog"><div class="who">Снайпер</div><div class="say">Я не знал, что это ставка против нас. Он сказал — «твоя команда выграет, поставь на нас». Я поставил и не проверил.</div></div>
+<div class="choices">
+<button class="choice" onclick="pick('s7_bets2','a','s7_117')">① Публичная поддержка снайпера — он жертва, не преступник</button>
+<button class="choice" onclick="pick('s7_bets2','b','s7_117')">② Молчание до вердикта ESIC</button>
+<button class="choice" onclick="pick('s7_bets2','c','s7_117')">③ Жёсткое заявление: состав чист, схема — снаружи</button>
+</div>
+<p class="flagnote">Флаг: s7_bets2 · определит атмосферу твиттера на Fall Final</p>
+
+<div class="nav"><a class="btn ghost" href="s7_115.html">&#8592; Назад</a><a class="btn ghost" href="s7_00.html">Содержание</a></div>
+</div>
+<script>
+function pick(f,v,n){localStorage.setItem(f,v);location.href=n+'.html';}
+function go(n){location.href=n+'.html';}
+function set(f,v){localStorage.setItem(f,v);}
+</script>
+</body>
+</html>

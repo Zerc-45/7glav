@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<title>Глава 7 · Phoenix — Astralis</title>
+</head>
+<body>
+<div class="page">
+<div class="topline"><span class="chap">ГЛАВА 7</span><span class="sec">Плей-офф группы</span></div>
+<h1>Phoenix — Astralis</h1>
+
+<p>Astralis играет так, как будто вы не вернулись из тьмы. Дисциплина 2020-х, тайминги — как по учебнику.</p>
+<div class="dialog"><div class="who">NiKo</div><div class="say">Они не читают нас. Они просто лучше нас на контро&#769;лях. Это можно сломать — только не паникой.</div></div>
+<div class="choices">
+<button class="choice" onclick="pick('s7_astr3','a','s7_111')">① Вытащить их из структуры — фейковые разведки по всей карте</button>
+<button class="choice" onclick="pick('s7_astr3','b','s7_111')">② Играть на их же дисциплине — пока кто-то не ошибётся первым</button>
+<button class="choice" onclick="pick('s7_astr3','c','s7_111')">③ Слепить всё на m0NESY — у него сегодня руки горячие</button>
+</div>
+<p class="flagnote">Флаг: s7_astr3</p>
+
+<div class="nav"><a class="btn ghost" href="s7_109.html">&#8592; Назад</a><a class="btn ghost" href="s7_00.html">Содержание</a></div>
+</div>
+<script>
+function pick(f,v,n){localStorage.setItem(f,v);location.href=n+'.html';}
+function go(n){location.href=n+'.html';}
+function set(f,v){localStorage.setItem(f,v);}
+</script>
+</body>
+</html>

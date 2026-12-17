@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>s7_132 — donk в зоне микс</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body{font-family:'Segoe UI',Arial,sans-serif;background:#0d1117;color:#e6edf3;max-width:720px;margin:0 auto;padding:24px 16px;line-height:1.6}
+.tag{color:#8b949e;font-size:13px;letter-spacing:.05em;margin-bottom:6px}
+h1{font-size:26px;margin:4px 0 16px}
+h2{font-size:19px;margin:20px 0 8px}
+p{margin:10px 0}
+.quote{border-left:3px solid #d29922;padding:4px 12px;margin:12px 0;color:#d4c7a1;font-style:italic}
+.choices{margin:20px 0}
+.choice{display:block;width:100%;text-align:left;background:#161b22;color:#e6edf3;border:1px solid #30363d;border-radius:10px;padding:12px 14px;margin:8px 0;font-size:15px;cursor:pointer}
+.choice:hover{border-color:#d29922;background:#1c2128}
+.hint{color:#8b949e;font-size:12px;margin-top:8px}
+.stat{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:10px 14px;margin:12px 0;font-size:14px}
+.boxgame{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:16px;text-align:center;margin:14px 0}
+.rtbox{height:140px;border-radius:10px;background:#1a2233;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;font-size:18px;font-weight:bold}
+canvas{background:#11161d;border-radius:10px;width:100%;height:auto;cursor:crosshair;touch-action:manipulation}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="tag">Глава 7 · Часть 7 · s7_132</div>
+<h1>donk в зоне микс</h1>
+<p>Spirit переиграли MOUZ 2:0. donk — 37 фрагов, его прицел движется, как будто знает демки наперёд, потому что... впрочем, вы это уже проходили.</p>
+<p>В зоне микс он останавливает тебя взглядом — впервые за год. Голос низкий, без улыбки: <span class="quote">«Я слышал про Вильнюс. Не лезь. Это не игра и не шутки»</span>.</p>
+<div class="choices">
+<button class="choice" onclick="pick('s7_donk3','A','s7_133.html')">① «Это моя команда. Я лезу»</button>
+<button class="choice" onclick="pick('s7_donk3','B','s7_133.html')">② Спокойно: «Что ты знаешь? Скажи мне»</button>
+<button class="choice" onclick="pick('s7_donk3','C','s7_133.html')">③ Пройти мимо — дать ему шанс подумать</button>
+</div>
+<div class="hint">Флаг: s7_donk3 (A/B/C)</div>
+</div>
+<script>
+function pick(f,v,n){localStorage.setItem(f,v);location.href=n;}
+function go(n){location.href=n;}
+
+</script>
+</body>
+</html>

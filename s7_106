@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<title>Глава 7 · Итог GamerLegion</title>
+</head>
+<body>
+<div class="page">
+<div class="topline"><span class="chap">ГЛАВА 7</span><span class="sec">Развязка · Mirage</span></div>
+<h1>Итог GamerLegion</h1>
+
+<p id="res">Считаем…</p>
+<script>
+var p=localStorage.getItem('s7_gl4'),e=parseInt(localStorage.getItem('s7_eco3')||'0'),t;
+if(p==='a'&&e>=4){t='<p>База против антистрата сработала: они переиграли свой план, вы просто держали темп. <b>13:10.</b></p>';set('s7_grp_gl','w');}
+else if(p==='b'){t='<p>Новое придумали прямо на карте — и частично забрали. Они перехитрили вас дважды, но на 11:11 ваш сплит сработал. <b>13:11.</b></p>';set('s7_grp_gl','w');}
+else if(p==='c'){t='<p>Тайм-аут перерисовал всё. План под them не сработал с первого раза, но второй — принёс победу. <b>13:12</b> в овертайме.</p>';set('s7_grp_gl','w');}
+else{t='<p>База не выдержала антистрата, а эко-раунды отдали решающий разрыв. <b>9:13</b> — и впервые за сезон вы проигрываете не звёздам.</p>';set('s7_grp_gl','l');}
+document.getElementById('res').innerHTML=t;
+</script>
+<p>В перерыве Vitality выкладывает демо ker0 против NaVi Academy. Он обыгрывает их одну — одну. <b>Так же, как ты играл в семнадцать.</b></p>
+<div class="dialog"><div class="who">m0NESY</div><div class="say">Знаешь, что страшно? Он не отбирает у меня титул. Он отбирает у меня мою историю.</div></div>
+<div class="choices"><button class="choice" onclick="go('s7_107')">На матч с Vitality &#8594;</button></div>
+
+<div class="nav"><a class="btn ghost" href="s7_105.html">&#8592; Назад</a><a class="btn ghost" href="s7_00.html">Содержание</a></div>
+</div>
+<script>
+function pick(f,v,n){localStorage.setItem(f,v);location.href=n+'.html';}
+function go(n){location.href=n+'.html';}
+function set(f,v){localStorage.setItem(f,v);}
+</script>
+</body>
+</html>

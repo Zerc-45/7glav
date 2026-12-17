@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<title>Глава 7 · Анти-эко</title>
+</head>
+<body>
+<div class="page">
+<div class="topline"><span class="chap">ГЛАВА 7</span><span class="sec">Мини-игра · Mirage</span></div>
+<h1>Анти-эко</h1>
+
+<p>Три пистолетных и эко-раунда — именно здесь GamerLegion обычно отыгрывается. Три ситуации, за верный ответ +2.</p>
+<div id="q"><p id="qt">Ситуация 1/3</p><div class="choices" id="qc"></div></div>
+<p id="qm"></p>
+<script>
+var Q=[{q:'Вы выиграли пистолетный. Nemiga уходит в эко на четверых. Что делаете?',o:['Полный фарм: SMG и контроль центра','Стек на A и раз-ап немедленно','Дают им фраги, размен — берегите armour'],k:0},
+{q:'У вас $1 200 на пятерых после проигранного раунда. Противник в фул-бае.',o:['Силовая эко — все в одну точку','Сдаться и сохранить оружие','Скупить SMG на трёх и играть пуш'],k:1},
+{q:'Противник на эко идёт через B с пистолетами. У вас $4 000 на игрока.',o:['Бай FAMAS + тревога на B','Бай M4 и играть стандарт','Скупка полного контроля карты'],k:1}];
+var sc=0,i=0;
+function show(){if(i>=Q.length){fin();return;}document.getElementById('qt').textContent='Ситуация '+(i+1)+'/3 · '+Q[i].q;var h='';Q[i].o.forEach(function(o,j){h+='<button class="choice" onclick="ans('+j+')">'+(j+1)+') '+o+'</button>';});document.getElementById('qc').innerHTML=h;}
+function ans(j){if(j===Q[i].k){sc+=2;document.getElementById('qm').textContent='Верно. Счёт: '+sc+'/6';}else{document.getElementById('qm').textContent='Мимо. Счёт: '+sc+'/6';}i++;setTimeout(show,700);}
+function fin(){var g=sc>=4?'w':'l';set('s7_eco3',sc);set('s7_eco3g',g);go('s7_106');}
+show();
+</script>
+
+<div class="nav"><a class="btn ghost" href="s7_104.html">&#8592; Назад</a><a class="btn ghost" href="s7_00.html">Содержание</a></div>
+</div>
+<script>
+function pick(f,v,n){localStorage.setItem(f,v);location.href=n+'.html';}
+function go(n){location.href=n+'.html';}
+function set(f,v){localStorage.setItem(f,v);}
+</script>
+</body>
+</html>

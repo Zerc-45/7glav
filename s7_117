@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<title>Глава 7 · Пресс-конференция</title>
+</head>
+<body>
+<div class="page">
+<div class="topline"><span class="chap">ГЛАВА 7</span><span class="sec">BLAST Fall Groups</span></div>
+<h1>Пресс-конференция</h1>
+
+<p id="res">Считаем…</p>
+<script>
+var b=localStorage.getItem('s7_bets2'),t;
+if(b==='a'){t='<p>Твит: «Наш снайпер — жертва схемы. Встану за него на любой пресс-конференции». Реакция: +12 тыс. лайков, половина сцены встаёт на вашу сторону. ESIC берёт вас как свидетелей в отдельную программу.</p>';set('s7_twit6','a');}
+else if(b==='c'){t='<p>Заявление: «Состав чист. Схема — снаружи». Часть сцены читает это как закрытие глаз. Вторая — как силу. Spirit молчит.</p>';set('s7_twit6','c');}
+else{t='<p>Молчание. Твиттер решает за вас: половина пишет «им нечего сказать», вторая — «умные, не заливают». ESIC пока не видит в этом сигнала.</p>';set('s7_twit6','b');}
+document.getElementById('res').innerHTML=t;
+</script>
+<p>Последний вопрос журналиста — про ker0: «Он сказал, что вы — причина, по которой он играет». Что ответите?</p>
+<div class="choices">
+<button class="choice" onclick="pick('s7_press6','a','s7_118')">① «Значит, я сделал что-то правильно»</button>
+<button class="choice" onclick="pick('s7_press6','b','s7_118')">② «Он ещё обыграет нас. Не раз»</button>
+</div>
+<p class="flagnote">Флаг: s7_press6</p>
+
+<div class="nav"><a class="btn ghost" href="s7_116.html">&#8592; Назад</a><a class="btn ghost" href="s7_00.html">Содержание</a></div>
+</div>
+<script>
+function pick(f,v,n){localStorage.setItem(f,v);location.href=n+'.html';}
+function go(n){location.href=n+'.html';}
+function set(f,v){localStorage.setItem(f,v);}
+</script>
+</body>
+</html>

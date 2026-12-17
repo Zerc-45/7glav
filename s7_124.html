@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>s7_124 — Разминка</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body{font-family:'Segoe UI',Arial,sans-serif;background:#0d1117;color:#e6edf3;max-width:720px;margin:0 auto;padding:24px 16px;line-height:1.6}
+.tag{color:#8b949e;font-size:13px;letter-spacing:.05em;margin-bottom:6px}
+h1{font-size:26px;margin:4px 0 16px}
+h2{font-size:19px;margin:20px 0 8px}
+p{margin:10px 0}
+.quote{border-left:3px solid #d29922;padding:4px 12px;margin:12px 0;color:#d4c7a1;font-style:italic}
+.choices{margin:20px 0}
+.choice{display:block;width:100%;text-align:left;background:#161b22;color:#e6edf3;border:1px solid #30363d;border-radius:10px;padding:12px 14px;margin:8px 0;font-size:15px;cursor:pointer}
+.choice:hover{border-color:#d29922;background:#1c2128}
+.hint{color:#8b949e;font-size:12px;margin-top:8px}
+.stat{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:10px 14px;margin:12px 0;font-size:14px}
+.boxgame{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:16px;text-align:center;margin:14px 0}
+.rtbox{height:140px;border-radius:10px;background:#1a2233;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;font-size:18px;font-weight:bold}
+canvas{background:#11161d;border-radius:10px;width:100%;height:auto;cursor:crosshair;touch-action:manipulation}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="tag">Глава 7 · Часть 7 · s7_124</div>
+<h1>Разминка перед Royal Arena</h1>
+<p>Тренировочный зал под ареной. Тёмный, тёплый, гудит вентиляцией. Тренер ставит перед тобой экран: «Пять вспышек. Среднее. Не придумывай себе утра».</p>
+<div class="boxgame">
+<p id="rttxt">Нажми на панель, чтобы начать серию из 5 вспышек.</p>
+<div class="rtbox" id="rtbox" onclick="rtClick()">Коснись, чтобы начать</div>
+</div>
+<div id="after" class="choices hidden"><button class="choice" onclick="go('s7_125.html')">① Дальше — к четвертьфиналу</button></div>
+<div class="hint">Флаг: s7_rt6 — среднее время, мс</div>
+</div>
+<script>
+function pick(f,v,n){localStorage.setItem(f,v);location.href=n;}
+function go(n){location.href=n;}
+
+var rt={n:0,t:[],st:0,t0:0};
+function rtBox(){return document.getElementById('rtbox');}
+function rtStart(){rt.n=0;rt.t=[];rt.st=1;rtBox().style.background='#1a2233';document.getElementById('rttxt').textContent='Ждите зелёный сигнал...';setTimeout(function(){if(rt.st!=1)return;rt.st=2;rt.t0=performance.now();rtBox().style.background='#2ecc71';document.getElementById('rttxt').textContent='ЖМИ!';},1300+Math.random()*1700);}
+function rtClick(){var b=rtBox();
+if(rt.st==0){rtStart();return;}
+if(rt.st==1){document.getElementById('rttxt').textContent='Слишком рано! Сначала жди зелёный. Заново.';rtStart();return;}
+if(rt.st==2){var d=Math.round(performance.now()-rt.t0);rt.t.push(d);rt.n++;rt.st=0;b.style.background='#1a2233';
+if(rt.n<5){document.getElementById('rttxt').textContent=Math.round(d)+' мс. Нажми для следующей вспышки ('+rt.n+'/5).';}
+else{var a=Math.round(rt.t.reduce(function(x,y){return x+y;},0)/5);localStorage.setItem('s7_rt6',a);document.getElementById('rttxt').textContent='Серия завершена. Среднее: '+a+' мс. '+(a<=240?'Феноменально — ты наготове.':a<=270?'Отличная база для финала.':'Организм ещё спит — на финале это отыграется.');document.getElementById('after').classList.remove('hidden');}
+}}
+
+</script>
+</body>
+</html>

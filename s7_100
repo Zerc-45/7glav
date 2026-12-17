@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<title>Глава 7 · Группа D</title>
+</head>
+<body>
+<div class="page">
+<div class="topline"><span class="chap">ГЛАВА 7</span><span class="sec">BLAST Fall Groups · Вильнюс</span></div>
+<h1>Группа D</h1>
+
+<p>Вильнюс, арена Twins. BLAST Fall Groups, группа D: <b>Phoenix</b>, Vitality, GamerLegion, Nemiga. Три матча. Две прямые путёвки в Копенгаген, третье место — через решающий матч.</p>
+<p>На табло уже висит состав Vitality. Последняя строка списка — <b>ker0</b>. Академия NaVi. Девятнадцать лет.</p>
+<div class="dialog"><div class="who">m0NESY</div><div class="say">Смотрел его демки с инбетов. Он играет так, как я играл в семнадцать. Наглый пик и доверие рукам.</div></div>
+<div class="dialog"><div class="who">NiKo</div><div class="say">Значит, у нас есть кто-то, кто помнит, как это лечить. Группа — наш тест. Не начинайте сезон пижонством.</div></div>
+<p>Тренер кладёт на стол расписание. Первым идёт Nemiga — команда, которая в прошлом сезоне сняла вас с сетки Challenger Cup.</p>
+<div class="choices"><button class="choice" onclick="go('s7_101')">К разбору ker0 &#8594;</button></div>
+
+<div class="nav"><a class="btn ghost" href="s7_99.html">&#8592; Назад</a><a class="btn ghost" href="s7_00.html">Содержание</a></div>
+</div>
+<script>
+function pick(f,v,n){localStorage.setItem(f,v);location.href=n+'.html';}
+function go(n){location.href=n+'.html';}
+function set(f,v){localStorage.setItem(f,v);}
+</script>
+</body>
+</html>

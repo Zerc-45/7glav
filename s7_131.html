@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>s7_131 — Звонок Solst</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body{font-family:'Segoe UI',Arial,sans-serif;background:#0d1117;color:#e6edf3;max-width:720px;margin:0 auto;padding:24px 16px;line-height:1.6}
+.tag{color:#8b949e;font-size:13px;letter-spacing:.05em;margin-bottom:6px}
+h1{font-size:26px;margin:4px 0 16px}
+h2{font-size:19px;margin:20px 0 8px}
+p{margin:10px 0}
+.quote{border-left:3px solid #d29922;padding:4px 12px;margin:12px 0;color:#d4c7a1;font-style:italic}
+.choices{margin:20px 0}
+.choice{display:block;width:100%;text-align:left;background:#161b22;color:#e6edf3;border:1px solid #30363d;border-radius:10px;padding:12px 14px;margin:8px 0;font-size:15px;cursor:pointer}
+.choice:hover{border-color:#d29922;background:#1c2128}
+.hint{color:#8b949e;font-size:12px;margin-top:8px}
+.stat{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:10px 14px;margin:12px 0;font-size:14px}
+.boxgame{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:16px;text-align:center;margin:14px 0}
+.rtbox{height:140px;border-radius:10px;background:#1a2233;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;font-size:18px;font-weight:bold}
+canvas{background:#11161d;border-radius:10px;width:100%;height:auto;cursor:crosshair;touch-action:manipulation}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="tag">Глава 7 · Часть 7 · s7_131</div>
+<h1>Звонок Solst</h1>
+<div class="br hidden" id="br_out"><p>Вылет. Отель, 23:40. ESIC запросил показания на четверг — в день финала. NiKo в коридоре: «Мы вернёмся. World Final в декабре — это не конец».</p></div>
+<div class="br hidden" id="br_sfW"><p>Финал завтра. Отель, 23:40. Весь этаж знает счёт всех минигейм зала? Нет — знает только одно: завтра Spirit.</p></div>
+<div class="br hidden" id="br_sfL"><p>Вылет после финальной AWP-дуэли. Отель, 23:40. NiKo: «World Final в декабре. Это не конец». ESIC запросил показания на четверг.</p></div>
+<p>Телефон вибрирует. <b>Solst.</b></p>
+<p><span class="quote">«Слушай внимательно. M-7 — это не организация. Это частный покупатель. Он платил не за тактики — он платил за людей. И третья команда в этой схеме — не Spirit»</span>.</p>
+<div class="choices">
+<button class="choice" onclick="pick('s7_solst3','A','s7_132.html')">① Доверить Solst проверку — он внутри этой грязи</button>
+<button class="choice" onclick="pick('s7_solst3','B','s7_132.html')">② Проверить самому через karrigan — никому, кроме него</button>
+<button class="choice" onclick="pick('s7_solst3','C','s7_132.html')">③ Не связываться — финал и так на пределе</button>
+</div>
+<div class="hint">Флаг: s7_solst3 (A/B/C)</div>
+</div>
+<script>
+function pick(f,v,n){localStorage.setItem(f,v);location.href=n;}
+function go(n){location.href=n;}
+var q=localStorage.getItem('s7_qf4');var b=null;if(q=='L'){b='br_out';}else{var s=localStorage.getItem('s7_awp5')=='W';b=s?'br_sfW':'br_sfL';}document.getElementById(b).style.display='block';
+</script>
+</body>
+</html>

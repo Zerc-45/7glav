@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<title>Глава 7 · Контроль центра</title>
+</head>
+<body>
+<div class="page">
+<div class="topline"><span class="chap">ГЛАВА 7</span><span class="sec">Матч 1 · Inferno</span></div>
+<h1>Контроль центра</h1>
+
+<p>Пятый раунд медленного контроля. Nemiga не выдерживает: паникуют на ротациях, сливают карту на ранних пиках.</p>
+<div class="dialog"><div class="who">m0NESY</div><div class="say">Они играют под эмоции. А мы сегодня — без них.</div></div>
+<p>Счёт ползёт: 5:2, 8:4, 11:6. <b>13:7</b> — сухая победа.</p>
+<div class="choices"><button class="choice" onclick="pick('s7_grp_nem','w','s7_104')">Дальше &#8594;</button></div>
+<p class="flagnote">Флаг: s7_grp_nem = w</p>
+
+<div class="nav"><a class="btn ghost" href="s7_102.html">&#8592; Назад</a><a class="btn ghost" href="s7_00.html">Содержание</a></div>
+</div>
+<script>
+function pick(f,v,n){localStorage.setItem(f,v);location.href=n+'.html';}
+function go(n){location.href=n+'.html';}
+function set(f,v){localStorage.setItem(f,v);}
+</script>
+</body>
+</html>

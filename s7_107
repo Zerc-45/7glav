@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<title>Глава 7 · Phoenix — Vitality: AWP-дуэль</title>
+</head>
+<body>
+<div class="page">
+<div class="topline"><span class="chap">ГЛАВА 7</span><span class="sec">Матч 3 · Nuke</span></div>
+<h1>Phoenix — Vitality: AWP-дуэль</h1>
+
+<p>Решающий матч группы. ker0 с AWP против m0NESY — и на решающем раунде дуэль будет вашей. Шесть целей, среднее время. Его средний — <b>280 мс</b>.</p>
+<p>Условие победы: среднее &le; 300 мс и минимум 4 попадания из 6.</p>
+<canvas id="c" width="560" height="300" style="max-width:100%;background:#0b1220"></canvas>
+<p id="msg">Нажми «Старт» — цель появится через случайное время.</p>
+<button class="choice" onclick="start()">Старт</button>
+<script>
+var hits=0,miss=0,ts=[],t0=0,tmr=null,round=0,need=6,tgt=null;
+var c=document.getElementById('c'),x=c.getContext('2d');
+function draw(){x.fillStyle='#0b1220';x.fillRect(0,0,560,300);if(tgt){x.fillStyle='#f5d90a';x.beginPath();x.arc(tgt.x,tgt.y,18,0,7);x.fill();}}
+function start(){round=0;hits=0;miss=0;ts=[];next();}
+function next(){round++;if(round>need){fin();return;}document.getElementById('msg').textContent='Цель '+round+'/'+need+' — жди…';tgt=null;draw();tmr=setTimeout(function(){tgt={x:60+Math.random()*440,y:50+Math.random()*200};t0=performance.now();draw();},600+Math.random()*1400);}
+c.onclick=function(e){if(!tgt)return;var r=c.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;if(Math.hypot(px-tgt.x,py-tgt.y)<26){hits++;ts.push(performance.now()-t0);}else{miss++;}tgt=null;draw();next();};
+function fin(){var avg=ts.length?Math.round(ts.reduce(function(a,b){return a+b},0)/ts.length):0;var win=avg>0&&avg<=300&&hits>=4;document.getElementById('msg').textContent='Среднее: '+avg+' мс · Попаданий: '+hits+'/6 · Промахи: '+miss;set('s7_awp4ms',avg);set('s7_awp4',win?'w':'l');setTimeout(function(){go('s7_108');},1600);}
+</script>
+
+<div class="nav"><a class="btn ghost" href="s7_106.html">&#8592; Назад</a><a class="btn ghost" href="s7_00.html">Содержание</a></div>
+</div>
+<script>
+function pick(f,v,n){localStorage.setItem(f,v);location.href=n+'.html';}
+function go(n){location.href=n+'.html';}
+function set(f,v){localStorage.setItem(f,v);}
+</script>
+</body>
+</html>

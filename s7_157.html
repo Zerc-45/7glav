@@ -1,0 +1,4 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Концовка</title><link rel="stylesheet" href="style.css"></head><body><div class="page">
+<h2>Финальный роутер</h2><p>Каждая версия концовки собирается по-своему — код ниже читает флаги и решает.</p><script>function endPick(){var g=function(k){try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}};var b=g('s7_branch'),c=g('s7_contract'),e=g('s7_esic3'),f=g('s7_final3');if(b==='dynasty'&&f>=2&&c==='signed')return'dynasty';if(g('s7_kiro_final'))return'shift';if(b==='dynasty')return'lastniko';if(e==='public')return'restart';if(b==='super')return'textbook';if(b==='mgmt')return'quiet';return'oneseason';}localStorage.setItem('s7_ending',JSON.stringify(endPick()));location.href='s7_158.html';</script>
+</div></body></html>

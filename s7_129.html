@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>s7_129 — Полуфинал: Vitality</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body{font-family:'Segoe UI',Arial,sans-serif;background:#0d1117;color:#e6edf3;max-width:720px;margin:0 auto;padding:24px 16px;line-height:1.6}
+.tag{color:#8b949e;font-size:13px;letter-spacing:.05em;margin-bottom:6px}
+h1{font-size:26px;margin:4px 0 16px}
+h2{font-size:19px;margin:20px 0 8px}
+p{margin:10px 0}
+.quote{border-left:3px solid #d29922;padding:4px 12px;margin:12px 0;color:#d4c7a1;font-style:italic}
+.choices{margin:20px 0}
+.choice{display:block;width:100%;text-align:left;background:#161b22;color:#e6edf3;border:1px solid #30363d;border-radius:10px;padding:12px 14px;margin:8px 0;font-size:15px;cursor:pointer}
+.choice:hover{border-color:#d29922;background:#1c2128}
+.hint{color:#8b949e;font-size:12px;margin-top:8px}
+.stat{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:10px 14px;margin:12px 0;font-size:14px}
+.boxgame{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:16px;text-align:center;margin:14px 0}
+.rtbox{height:140px;border-radius:10px;background:#1a2233;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;font-size:18px;font-weight:bold}
+canvas{background:#11161d;border-radius:10px;width:100%;height:auto;cursor:crosshair;touch-action:manipulation}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="tag">Глава 7 · Часть 7 · s7_129</div>
+<h1>Полуфинал: Vitality</h1>
+<div class="br hidden" id="br_A"><p>Он узнал тебя за полсекунды раньше, чем ты подошёл. Улыбнулся: <span class="quote">«Поздравляю с контрактами. Дешёвые вещи стоят дороже, чем думаешь»</span> — и ушёл по лестнице, не оглядываясь.</p></div>
+<div class="br hidden" id="br_B"><p>Ты снял всё на видео: он встречается с человеком в куртке Spirit и передаёт ему папку. Папка — синяя. Такую же ты видел на фото из Вильнюса.</p></div>
+<div class="br hidden" id="br_C"><p>karrigan появился за твоей спиной, как из кармана: <span class="quote">«Я его знаю девять лет. Он всегда продавал то, что не его. Сейчас — внимательно смотри»</span>.</p></div>
+<p>Nuke. Vitality выиграли свой четвертьфинал в сухую, и в их составе — 19-летний ker0 из академии NaVi. Тот, который в августе подписал с вами ничего, а с ними — всё.</p>
+<p>Перед матчем он находит тебя в коридоре: <span class="quote">«Я смотрел все твои демки с семнадцати. Сегодня я не буду жалеть»</span>.</p>
+<div class="boxgame">
+<p>Мини-игра: <b>AWP-дуэль против ker0</b>. Шесть целей. Нужно 4+ попаданий и среднее не хуже 290 мс — его эталон 280.</p>
+<canvas id="cv" width="520" height="320"></canvas>
+<p id="rttxt">Кликни по canvas, чтобы начать дуэль.</p>
+<button class="choice" onclick="flNext()">Начать дуэль</button>
+</div>
+<div id="after" class="choices hidden"><button class="choice" onclick="go('s7_130.html')">① Итог полуфинала</button></div>
+<div class="hint">Флаги: s7_awp5 (W/L), s7_awp5ms · 6 целей, нужно 4+ и среднее ≤ 290 мс</div>
+</div>
+<script>
+function pick(f,v,n){localStorage.setItem(f,v);location.href=n;}
+function go(n){location.href=n;}
+var f=localStorage.getItem('s7_mixer')||'A';var e=document.getElementById('br_'+f);if(e)e.style.display='block';
+var fl={n:0,hit:0,ts:[],cur:null,total:6};
+var cv=document.getElementById('cv'),cx=cv.getContext('2d');
+function flDraw(){cx.clearRect(0,0,cv.width,cv.height);if(fl.cur){cx.fillStyle='#e74c3c';cx.beginPath();cx.arc(fl.cur.x,fl.cur.y,24,0,6.3);cx.fill();cx.fillStyle='#fff';cx.beginPath();cx.arc(fl.cur.x,fl.cur.y,9,0,6.3);cx.fill();}}
+function flNext(){fl.cur={x:50+Math.random()*(cv.width-100),y:50+Math.random()*(cv.height-100),t:performance.now()};flDraw();}
+cv.addEventListener('click',function(e){if(!fl.cur)return;var r=cv.getBoundingClientRect();var mx=(e.clientX-r.left)*cv.width/r.width,my=(e.clientY-r.top)*cv.height/r.height;var d=Math.hypot(mx-fl.cur.x,my-fl.cur.y);fl.ts.push(performance.now()-fl.cur.t);if(d<30)fl.hit++;fl.cur=null;flDraw();fl.n++;if(fl.n<fl.total){setTimeout(flNext,700+Math.random()*900);}else{var a=Math.round(fl.ts.reduce(function(x,y){return x+y;},0)/fl.ts.length);localStorage.setItem('s7_awp5',fl.hit>=4?'W':'L');localStorage.setItem('s7_awp5ms',a);document.getElementById('rttxt').textContent='Попаданий: '+fl.hit+'/'+fl.total+' · среднее '+a+' мс. '+((fl.hit>=4)?'Дуэль твоя.':'Ker0 быстрее.');document.getElementById('after').classList.remove('hidden');}});
+
+</script>
+</body>
+</html>

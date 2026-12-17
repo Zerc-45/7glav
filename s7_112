@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<title>Глава 7 · Полуфинал группы</title>
+</head>
+<body>
+<div class="page">
+<div class="topline"><span class="chap">ГЛАВА 7</span><span class="sec">Развязка · Astralis</span></div>
+<h1>Полуфинал группы</h1>
+
+<p id="res">Считаем…</p>
+<script>
+var pl=localStorage.getItem('s7_astr3'),cl=localStorage.getItem('s7_clutch9')==='w',t;
+if(cl){t='<p>Клатч ваш — '+localStorage.getItem('s7_clutch9ms')+' мс. Последний игрок Astralis не успел к нему даже развернуть прицел.</p><p>План <b>'+(pl==='a'?'фейков всё сломал их тайминги':'дисциплины переиграл их же дисциплину')+'</b>. <b>13:10</b> — вы в финале группы.</p>';set('s7_sf3','w');}
+else{t='<p>Клатч проигран. Позиция '+(pl==='c'?'была верной, но рука подвела':'не сработала против их тайминга')+'. Astralis забирает полуфинал <b>12:13</b> — и у вас остаётся один шанс через матч за бронзу.</p><p>'+(pl==='c'?'m0NESY молчит всю ночь.':'NiKo молчит всю ночь.')+'</p>';set('s7_sf3','l');}
+document.getElementById('res').innerHTML=t;
+</script>
+<div class="choices"><button class="choice" onclick="go('s7_113')">Дальше &#8594;</button></div>
+
+<div class="nav"><a class="btn ghost" href="s7_111.html">&#8592; Назад</a><a class="btn ghost" href="s7_00.html">Содержание</a></div>
+</div>
+<script>
+function pick(f,v,n){localStorage.setItem(f,v);location.href=n+'.html';}
+function go(n){location.href=n+'.html';}
+function set(f,v){localStorage.setItem(f,v);}
+</script>
+</body>
+</html>

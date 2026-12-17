@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тактическая планёрка</title>
+<link rel="stylesheet" href="style.css">
+<style>
+ body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#0d1117;color:#e6edf3}
+ .page{max-width:760px;margin:0 auto;padding:24px 16px 64px}
+ .topline{color:#8b949e;font-size:12px;letter-spacing:2px;text-transform:uppercase}
+ h1{font-size:26px;margin:12px 0}
+ .tag{display:inline-block;background:#1f2937;color:#7ee787;border-radius:6px;padding:2px 10px;font-size:12px;margin-bottom:12px}
+ p{line-height:1.65;font-size:16px}
+ .dlg{border-left:3px solid #58a6ff;padding-left:12px;margin:14px 0;color:#cdd9e5}
+ .dlg b{color:#79c0ff}
+ .note{background:#161b22;border:1px solid #30363d;border-radius:8px;padding:12px 14px;margin:16px 0;font-size:14px}
+ .note ul{margin:6px 0 0 18px;padding:0}
+ .note li{margin:4px 0}
+ .branch{display:none}
+ .branch.on{display:block}
+ .choices{margin-top:24px;display:flex;flex-direction:column;gap:10px}
+ .btn{display:block;background:#21262d;border:1px solid #30363d;color:#e6edf3;border-radius:10px;padding:12px 16px;text-align:left;cursor:pointer;font-size:15px;text-decoration:none}
+ .btn:hover{background:#30363d;border-color:#58a6ff}
+ .btn .fl{display:block;color:#8b949e;font-size:12px;margin-top:4px}
+ .nav{margin-top:28px;display:flex;justify-content:space-between;font-size:13px}
+ .nav a{color:#58a6ff;text-decoration:none}
+ .save{color:#7ee787;font-size:12px;margin-top:8px;min-height:16px}
+ canvas{background:#10161f;border:1px solid #30363d;border-radius:8px;width:100%;max-width:520px;touch-action:none}
+ .brow{display:flex;align-items:center;gap:10px;margin:10px 0;flex-wrap:wrap}
+ .brow label{flex:1 1 200px;font-size:14px}
+ .brow input[type=range]{flex:1 1 160px}
+ .brow .val{min-width:74px;font-size:14px;color:#7ee787}
+ .qbtn{display:block;background:#21262d;border:1px solid #30363d;color:#e6edf3;border-radius:10px;padding:10px 14px;margin:8px 0;cursor:pointer;text-align:left;font-size:15px}
+ .qbtn:hover{border-color:#58a6ff}
+ .fb{min-height:22px;font-size:14px;margin:8px 0;color:#8b949e}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="topline">ГЛАВА 7 · ЧАСТЬ 5 · СЕЗОН ЛЕГЕНД</div>
+<div class="tag">МИНИ-ИГРА · СЧЁТ /8</div><h1>Тактическая планёрка</h1>
+<div class="note"><p><b>Тренер даёт четыре ситуации.</b> За верный ответ — 2 очка. Максимум 8. Счёт пойдёт в подготовку к BLAST.</p><div id="qbox"></div><div class="fb" id="fb"></div><a class="btn" id="fin" href="#" style="opacity:.4;pointer-events:none" onclick="return fin()">Завершить планёрку</a><div class="save" id="save"></div></div>
+<div class="nav"><a href="s7_93.html">← Назад</a><span></span></div>
+</div>
+<script>
+function go(btn,flag,val,nxt){try{localStorage.setItem(flag,val);}catch(e){}
+ var s=document.getElementById("save");if(s){s.textContent="Сохранено: "+flag+" = "+val;}
+ if(btn){btn.textContent=btn.textContent+" ✓";}
+ setTimeout(function(){location.href=nxt;},350);return false;}
+function fg(n){try{return localStorage.getItem(n);}catch(e){return null;}}
+function show(id){var e=document.getElementById(id);if(e){e.className="branch on";}}
+
+var Q=[
+{q:"Vitality открывают каждый пистолетный раунд на Mirage пуши через мид под дым ZywOo. Что ставим?",o:["Агрессивный пуш-мид двумя","Двойная смока в мид + встреча молотовом","Пассивный ретейк без инфо"],c:1},
+{q:"FaZe на Nuke во втором пистолетном всегда скипают наружку через смок. Контр?",o:["Молотов в наружку сразу на звуке скипа","Ждать и играть 4 на 5 внутри","Фейк-звук дефуза"],c:0},
+{q:"donk на Ancient любит соло-пуш мида в первых раундах. Как встречать?",o:["Доверить мид снайперу и играть от него","Стек из трёх на миде каждый раунд","Игнорировать — он промахнётся"],c:0},
+{q:"Соперник форсит эко на $1600 и лезет на B пачкой. У вас фул-бай. Что делаем?",o:["Стек на B с молотовами — забрать их стволы","Играть по стандарту, довериться позициям","Сейвить стволы на следующий раунд"],c:1}
+];
+var sc=0,qi=0;
+function render(){
+ if(qi>=Q.length){
+  document.getElementById("fin").style.opacity="1";
+  document.getElementById("fin").style.pointerEvents="auto";
+  document.getElementById("qbox").innerHTML="<p><b>Планёрка окончена. Счёт: "+sc+"/8</b></p>";
+  return;
+ }
+ var q=Q[qi];
+ var box=document.getElementById("qbox");
+ box.innerHTML="<p><b>Вопрос "+(qi+1)+"/4.</b> "+q.q+"</p>";
+ q.o.forEach(function(o,i){
+  var b=document.createElement("button");
+  b.className="qbtn";b.textContent=o;
+  b.addEventListener("click",function(){pick(i);});
+  box.appendChild(b);
+ });
+}
+function pick(i){
+ var q=Q[qi];var fb=document.getElementById("fb");
+ if(i==q.c){sc+=2;fb.textContent="Верно. +2";fb.style.color="#7ee787";}
+ else{fb.textContent="Мимо. Верный вариант: "+q.o[q.c];fb.style.color="#f0883a";}
+ qi++;
+ setTimeout(function(){fb.textContent="";render();},1400);
+}
+function fin(){go(null,"s7_tact2",String(sc),"s7_95.html");return false;}
+render();
+</script>
+</body>
+</html>

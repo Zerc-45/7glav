@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>s7_137 — Mirage, 11:11</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body{font-family:'Segoe UI',Arial,sans-serif;background:#0d1117;color:#e6edf3;max-width:720px;margin:0 auto;padding:24px 16px;line-height:1.6}
+.tag{color:#8b949e;font-size:13px;letter-spacing:.05em;margin-bottom:6px}
+h1{font-size:26px;margin:4px 0 16px}
+h2{font-size:19px;margin:20px 0 8px}
+p{margin:10px 0}
+.quote{border-left:3px solid #d29922;padding:4px 12px;margin:12px 0;color:#d4c7a1;font-style:italic}
+.choices{margin:20px 0}
+.choice{display:block;width:100%;text-align:left;background:#161b22;color:#e6edf3;border:1px solid #30363d;border-radius:10px;padding:12px 14px;margin:8px 0;font-size:15px;cursor:pointer}
+.choice:hover{border-color:#d29922;background:#1c2128}
+.hint{color:#8b949e;font-size:12px;margin-top:8px}
+.stat{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:10px 14px;margin:12px 0;font-size:14px}
+.boxgame{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:16px;text-align:center;margin:14px 0}
+.rtbox{height:140px;border-radius:10px;background:#1a2233;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;font-size:18px;font-weight:bold}
+canvas{background:#11161d;border-radius:10px;width:100%;height:auto;cursor:crosshair;touch-action:manipulation}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="tag">Глава 7 · Часть 7 · s7_137</div>
+<h1>Mirage, 11:11</h1>
+<p>Вторая карта. donk и zont1x зажали вас на B — и вот он, раунд, который решает Mirage. Двое против одного — тебя.</p>
+<div class="choices" id="posrow">
+<button class="choice" onclick="chooseP('апартаменты')">① Апартаменты — слышно их всё</button>
+<button class="choice" onclick="chooseP('палас')">② Палас — обзор на оба прохода</button>
+<button class="choice" onclick="chooseP('рампа')">③ Рампа — не ждут, но выхода два</button>
+</div>
+<div id="rtwrap" class="boxgame hidden">
+<p id="rttxt">Ждите зелёный сигнал...</p>
+<div class="rtbox" id="rtbox" onclick="clClick()">—</div>
+</div>
+<div id="after" class="choices hidden"><button class="choice" onclick="go('s7_138.html')">① Дальше</button></div>
+<div class="hint">Флаги: s7_clutch11 (W/L), s7_clutch11ms · порог: 250 мс</div>
+</div>
+<script>
+function pick(f,v,n){localStorage.setItem(f,v);location.href=n;}
+function go(n){location.href=n;}
+var TH=250;
+var cl={st:0,t0:0,pos:''};
+function chooseP(p){cl.pos=p;document.getElementById('posrow').style.display='none';document.getElementById('rtwrap').classList.remove('hidden');document.getElementById('rttxt').textContent='Позиция выбрана: '+p+'. Ждите зелёный...';cl.st=1;setTimeout(function(){if(cl.st!=1)return;cl.st=2;cl.t0=performance.now();document.getElementById('rtbox').style.background='#2ecc71';document.getElementById('rttxt').textContent='ЖМИ!';},1100+Math.random()*1500);}
+function clClick(){if(cl.st==1){document.getElementById('rttxt').textContent='Рано! Заново.';cl.st=0;setTimeout(function(){chooseP(cl.pos);},400);return;}
+if(cl.st==2){var d=Math.round(performance.now()-cl.t0);cl.st=3;var ok=d<=TH;localStorage.setItem('s7_clutch11',ok?'W':'L');localStorage.setItem('s7_clutch11ms',d);localStorage.setItem('s7_map2',ok?'W':'L');document.getElementById('rttxt').textContent=Math.round(d)+' мс против порога '+TH+' мс — '+(ok?'Mirage твой. donk бьёт по столу, Solst смотрит в пол.':'двое против одного — так это и выглядит.');document.getElementById('after').classList.remove('hidden');}}
+</script>
+</body>
+</html>

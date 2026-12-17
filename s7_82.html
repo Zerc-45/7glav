@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Три конверта</title>
+<link rel="stylesheet" href="style.css">
+<style>
+ body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#0d1117;color:#e6edf3}
+ .page{max-width:760px;margin:0 auto;padding:24px 16px 64px}
+ .topline{color:#8b949e;font-size:12px;letter-spacing:2px;text-transform:uppercase}
+ h1{font-size:26px;margin:12px 0}
+ .tag{display:inline-block;background:#1f2937;color:#7ee787;border-radius:6px;padding:2px 10px;font-size:12px;margin-bottom:12px}
+ p{line-height:1.65;font-size:16px}
+ .dlg{border-left:3px solid #58a6ff;padding-left:12px;margin:14px 0;color:#cdd9e5}
+ .dlg b{color:#79c0ff}
+ .note{background:#161b22;border:1px solid #30363d;border-radius:8px;padding:12px 14px;margin:16px 0;font-size:14px}
+ .note ul{margin:6px 0 0 18px;padding:0}
+ .note li{margin:4px 0}
+ .branch{display:none}
+ .branch.on{display:block}
+ .choices{margin-top:24px;display:flex;flex-direction:column;gap:10px}
+ .btn{display:block;background:#21262d;border:1px solid #30363d;color:#e6edf3;border-radius:10px;padding:12px 16px;text-align:left;cursor:pointer;font-size:15px;text-decoration:none}
+ .btn:hover{background:#30363d;border-color:#58a6ff}
+ .btn .fl{display:block;color:#8b949e;font-size:12px;margin-top:4px}
+ .nav{margin-top:28px;display:flex;justify-content:space-between;font-size:13px}
+ .nav a{color:#58a6ff;text-decoration:none}
+ .save{color:#7ee787;font-size:12px;margin-top:8px;min-height:16px}
+ canvas{background:#10161f;border:1px solid #30363d;border-radius:8px;width:100%;max-width:520px;touch-action:none}
+ .brow{display:flex;align-items:center;gap:10px;margin:10px 0;flex-wrap:wrap}
+ .brow label{flex:1 1 200px;font-size:14px}
+ .brow input[type=range]{flex:1 1 160px}
+ .brow .val{min-width:74px;font-size:14px;color:#7ee787}
+ .qbtn{display:block;background:#21262d;border:1px solid #30363d;color:#e6edf3;border-radius:10px;padding:10px 14px;margin:8px 0;cursor:pointer;text-align:left;font-size:15px}
+ .qbtn:hover{border-color:#58a6ff}
+ .fb{min-height:22px;font-size:14px;margin:8px 0;color:#8b949e}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="topline">ГЛАВА 7 · ЧАСТЬ 5 · СЕЗОН ЛЕГЕНД</div>
+<div class="tag">ДОСЬЕ ОБМЕНА</div><h1>Три конверта</h1>
+<div class="branch on" id="b_meet"><p>NaVi присылает PDF на 19 страниц. Внутри — три сценария сделки. И во всех трёх фигурирует твой пятый игрок.</p></div>
+<div class="branch" id="b_refuse"><p>Ты уже сказал «нет» по телефону. Но PDF от NaVi всё равно приходит на почту — с припиской «на всякий случай». Внутри три сценария сделки.</p></div>
+<div class="note"><b>Конверт A — «Обмен без доплаты»</b><br>NaVi отдаёт 19-летнего опорника <b>Veto</b>: 1.09 рейтинг на LAN, железная дисциплина, ноль больших финалов. Взамен — твой пятый, один к одному.</div>
+<div class="note"><b>Конверт B — «Деньги вместо игрока»</b><br>NaVi забирает твоего пятого и платит <b>$400 000</b> компенсации. Взамен — право приоритетного выкупа на их академию до конца года.</div>
+<div class="note"><b>Конверт C — «Тройная сделка»</b><br>Ты отдаёшь пятого и резервного, получаешь Veto, доплату $200 000 и их аналитика — человека, который полгода разбирал демки Spirit изнутри.</div>
+<div class="choices">
+<a class="btn" href="#" onclick="return go(this,'s7_exch','a','s7_83.html')"><b>①</b> Конверт A: игрок на игрока<span class="fl">флаг s7_exch=a</span></a>
+<a class="btn" href="#" onclick="return go(this,'s7_exch','b','s7_83.html')"><b>②</b> Конверт B: деньги + выкуп академки<span class="fl">флаг s7_exch=b</span></a>
+<a class="btn" href="#" onclick="return go(this,'s7_exch','c','s7_83.html')"><b>③</b> Конверт C: тройная сделка<span class="fl">флаг s7_exch=c</span></a>
+<a class="btn" href="#" onclick="return go(this,'s7_exch','refuse','s7_83.html')"><b>④</b> Отказаться от всего<span class="fl">флаг s7_exch=refuse</span></a>
+<div class="save" id="save"></div></div>
+<div class="nav"><a href="s7_81.html">← Назад</a><a href="s7_83.html">Вперёд →</a></div>
+</div>
+<script>
+function go(btn,flag,val,nxt){try{localStorage.setItem(flag,val);}catch(e){}
+ var s=document.getElementById("save");if(s){s.textContent="Сохранено: "+flag+" = "+val;}
+ if(btn){btn.textContent=btn.textContent+" ✓";}
+ setTimeout(function(){location.href=nxt;},350);return false;}
+function fg(n){try{return localStorage.getItem(n);}catch(e){return null;}}
+function show(id){var e=document.getElementById(id);if(e){e.className="branch on";}}
+
+if((fg("s7_exch0")||"").indexOf("refuse")>-1){show("b_refuse");}else{show("b_meet");}
+</script>
+</body>
+</html>

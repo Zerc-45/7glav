@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<title>Глава 7 · Фото из Вильнюса</title>
+</head>
+<body>
+<div class="page">
+<div class="topline"><span class="chap">ГЛАВА 7</span><span class="sec">BLAST Fall Groups · Клиффхэнгер</span></div>
+<h1>Фото из Вильнюса</h1>
+
+<p>Куратор киберспорта региона присылает вам фото с 02:14 в Вильнюсе. <b>Менеджер вашей старой команды</b> выходит из отеля вместе с человеком, в котором вы с трудом узнаёте аналитика Spirit — того самого, что ушёл к ним в июне.</p>
+<p>Не ливер. <b>Покупатель данных.</b></p>
+<div class="choices">
+<button class="choice" onclick="pick('s7_bridge','a','s7_120')">① Позвонить karrigan — у него был свой счёт к этой истории</button>
+<button class="choice" onclick="pick('s7_bridge','b','s7_120')">② Сначала самому съездить в Вильнюс — без свидетелей</button>
+<button class="choice" onclick="pick('s7_bridge','c','s7_120')">③ Пока ничего — Копенгаген важнее, чем старые счёты</button>
+</div>
+<p class="flagnote">Флаг: s7_bridge · часть 7 прочитает его</p>
+
+<div class="nav"><a class="btn ghost" href="s7_118.html">&#8592; Назад</a><a class="btn ghost" href="s7_00.html">Содержание</a></div>
+</div>
+<script>
+function pick(f,v,n){localStorage.setItem(f,v);location.href=n+'.html';}
+function go(n){location.href=n+'.html';}
+function set(f,v){localStorage.setItem(f,v);}
+</script>
+</body>
+</html>

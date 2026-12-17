@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Баланс бюджета</title>
+<link rel="stylesheet" href="style.css">
+<style>
+ body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#0d1117;color:#e6edf3}
+ .page{max-width:760px;margin:0 auto;padding:24px 16px 64px}
+ .topline{color:#8b949e;font-size:12px;letter-spacing:2px;text-transform:uppercase}
+ h1{font-size:26px;margin:12px 0}
+ .tag{display:inline-block;background:#1f2937;color:#7ee787;border-radius:6px;padding:2px 10px;font-size:12px;margin-bottom:12px}
+ p{line-height:1.65;font-size:16px}
+ .dlg{border-left:3px solid #58a6ff;padding-left:12px;margin:14px 0;color:#cdd9e5}
+ .dlg b{color:#79c0ff}
+ .note{background:#161b22;border:1px solid #30363d;border-radius:8px;padding:12px 14px;margin:16px 0;font-size:14px}
+ .note ul{margin:6px 0 0 18px;padding:0}
+ .note li{margin:4px 0}
+ .branch{display:none}
+ .branch.on{display:block}
+ .choices{margin-top:24px;display:flex;flex-direction:column;gap:10px}
+ .btn{display:block;background:#21262d;border:1px solid #30363d;color:#e6edf3;border-radius:10px;padding:12px 16px;text-align:left;cursor:pointer;font-size:15px;text-decoration:none}
+ .btn:hover{background:#30363d;border-color:#58a6ff}
+ .btn .fl{display:block;color:#8b949e;font-size:12px;margin-top:4px}
+ .nav{margin-top:28px;display:flex;justify-content:space-between;font-size:13px}
+ .nav a{color:#58a6ff;text-decoration:none}
+ .save{color:#7ee787;font-size:12px;margin-top:8px;min-height:16px}
+ canvas{background:#10161f;border:1px solid #30363d;border-radius:8px;width:100%;max-width:520px;touch-action:none}
+ .brow{display:flex;align-items:center;gap:10px;margin:10px 0;flex-wrap:wrap}
+ .brow label{flex:1 1 200px;font-size:14px}
+ .brow input[type=range]{flex:1 1 160px}
+ .brow .val{min-width:74px;font-size:14px;color:#7ee787}
+ .qbtn{display:block;background:#21262d;border:1px solid #30363d;color:#e6edf3;border-radius:10px;padding:10px 14px;margin:8px 0;cursor:pointer;text-align:left;font-size:15px}
+ .qbtn:hover{border-color:#58a6ff}
+ .fb{min-height:22px;font-size:14px;margin:8px 0;color:#8b949e}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="topline">ГЛАВА 7 · ЧАСТЬ 5 · СЕЗОН ЛЕГЕНД</div>
+<div class="tag">МИНИ-ИГРА</div><h1>Баланс бюджета</h1>
+<div class="note"><p><b>Распредели бюджет на пять статей.</b> Сумма должна сойтись ровно. У каждой статьи — свой «идеальный коридор»: недолив режет подготовку, перелив одной строки режет остальные.</p><div id="rows"></div><div style="margin-top:10px">Итого: <b id="total">$0K</b> из <b id="cap">$1500K</b> <span id="warn" style="color:#f0883a"></span></div><a class="btn" id="confirm" href="#" style="opacity:.4;pointer-events:none" onclick="return conf()">Подтвердить бюджет</a><div class="save" id="save"></div></div>
+<p>Подсказка тренера: «Штаб и буткемпы — это наша форма. Бонусы — характер. Академия — будущее. Медиа пусть попросят меньше».</p>
+<div class="nav"><a href="s7_87.html">← Назад</a><span></span></div>
+</div>
+<script>
+function go(btn,flag,val,nxt){try{localStorage.setItem(flag,val);}catch(e){}
+ var s=document.getElementById("save");if(s){s.textContent="Сохранено: "+flag+" = "+val;}
+ if(btn){btn.textContent=btn.textContent+" ✓";}
+ setTimeout(function(){location.href=nxt;},350);return false;}
+function fg(n){try{return localStorage.getItem(n);}catch(e){return null;}}
+function show(id){var e=document.getElementById(id);if(e){e.className="branch on";}}
+
+var base=parseInt(fg("s7_budgetbase")||"1500",10);
+document.getElementById("cap").textContent="$"+base+"K";
+var cats=[["Тренерский штаб и аналитика"],["Буткемпы и спарринги"],["Академия Phoenix Next"],["Бонусы игрокам"],["Медиа и контент"]];
+var vals=[0,0,0,0,0];
+var box=document.getElementById("rows");
+cats.forEach(function(c,i){
+ var r=document.createElement("div");r.className="brow";
+ r.innerHTML="<label>"+c[0]+"</label><input type=range min=0 max=600 step=50 value=0 id=s"+i+"><span class=val id=v"+i+">$0K</span>";
+ box.appendChild(r);
+});
+function upd(){
+ var tot=0;
+ cats.forEach(function(c,i){vals[i]=parseInt(document.getElementById("s"+i).value,10);document.getElementById("v"+i).textContent="$"+vals[i]+"K";tot+=vals[i];});
+ document.getElementById("total").textContent="$"+tot+"K";
+ var ok=(tot==base);
+ document.getElementById("warn").textContent=ok?"":(tot>base?"перебор $"+(tot-base)+"K":"не хватает $"+(base-tot)+"K");
+ var cf=document.getElementById("confirm");
+ cf.style.opacity=ok?"1":".4";cf.style.pointerEvents=ok?"auto":"none";
+}
+cats.forEach(function(c,i){document.getElementById("s"+i).addEventListener("input",upd);});
+upd();
+function conf(){
+ var sc=0;
+ if(vals[0]>=300)sc+=2;else if(vals[0]>=200)sc+=1;
+ if(vals[1]>=200)sc+=2;else if(vals[1]>=100)sc+=1;
+ if(vals[2]>=150)sc+=2;else if(vals[2]>=50)sc+=1;
+ if(vals[3]>=300)sc+=2;else if(vals[3]>=150)sc+=1;
+ if(vals[4]<=300)sc+=2;else if(vals[4]<=450)sc+=1;
+ try{localStorage.setItem("s7_budget",String(sc));}catch(e){}
+ document.getElementById("save").textContent="Бюджет утверждён. Оценка: "+sc+"/10";
+ setTimeout(function(){location.href="s7_89.html";},1200);
+ return false;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ужин без телефонов</title>
+<link rel="stylesheet" href="style.css">
+<style>
+ body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#0d1117;color:#e6edf3}
+ .page{max-width:760px;margin:0 auto;padding:24px 16px 64px}
+ .topline{color:#8b949e;font-size:12px;letter-spacing:2px;text-transform:uppercase}
+ h1{font-size:26px;margin:12px 0}
+ .tag{display:inline-block;background:#1f2937;color:#7ee787;border-radius:6px;padding:2px 10px;font-size:12px;margin-bottom:12px}
+ p{line-height:1.65;font-size:16px}
+ .dlg{border-left:3px solid #58a6ff;padding-left:12px;margin:14px 0;color:#cdd9e5}
+ .dlg b{color:#79c0ff}
+ .note{background:#161b22;border:1px solid #30363d;border-radius:8px;padding:12px 14px;margin:16px 0;font-size:14px}
+ .note ul{margin:6px 0 0 18px;padding:0}
+ .note li{margin:4px 0}
+ .branch{display:none}
+ .branch.on{display:block}
+ .choices{margin-top:24px;display:flex;flex-direction:column;gap:10px}
+ .btn{display:block;background:#21262d;border:1px solid #30363d;color:#e6edf3;border-radius:10px;padding:12px 16px;text-align:left;cursor:pointer;font-size:15px;text-decoration:none}
+ .btn:hover{background:#30363d;border-color:#58a6ff}
+ .btn .fl{display:block;color:#8b949e;font-size:12px;margin-top:4px}
+ .nav{margin-top:28px;display:flex;justify-content:space-between;font-size:13px}
+ .nav a{color:#58a6ff;text-decoration:none}
+ .save{color:#7ee787;font-size:12px;margin-top:8px;min-height:16px}
+ canvas{background:#10161f;border:1px solid #30363d;border-radius:8px;width:100%;max-width:520px;touch-action:none}
+ .brow{display:flex;align-items:center;gap:10px;margin:10px 0;flex-wrap:wrap}
+ .brow label{flex:1 1 200px;font-size:14px}
+ .brow input[type=range]{flex:1 1 160px}
+ .brow .val{min-width:74px;font-size:14px;color:#7ee787}
+ .qbtn{display:block;background:#21262d;border:1px solid #30363d;color:#e6edf3;border-radius:10px;padding:10px 14px;margin:8px 0;cursor:pointer;text-align:left;font-size:15px}
+ .qbtn:hover{border-color:#58a6ff}
+ .fb{min-height:22px;font-size:14px;margin:8px 0;color:#8b949e}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="topline">ГЛАВА 7 · ЧАСТЬ 5 · СЕЗОН ЛЕГЕНД</div>
+<div class="tag">ВЕЧЕР</div><h1>Ужин без телефонов</h1>
+<div class="branch on" id="b_direct"><p><b>Прямота расходится твиттером</b> на «уважение» и «слишком откровенно» — но никто не спорит, что ты вышел из-под удара, не спрятавшись.</p></div>
+<div class="branch" id="b_gameonly"><p><b>Третий вопрос так и остаётся в воздухе.</b> Журналисты фиксируют: «менеджер Phoenix сузил фокус». Для одних это дисциплина, для других — трусость.</p></div>
+<div class="branch" id="b_irony"><p><b>Зал смеётся.</b> Клип с фразой набирает 800 тысяч просмотров за ночь. Скандалы не исчезли — их просто заслонили шуткой.</p></div>
+<p>Вечер. Правило ужина: телефоны — в корзину у двери. Повар жарит шашлык на террасе буткемпа, за столом вся команда — и твои близкие, которых ты вытащил сюда между пресс-днём и жеребьёвкой.</p>
+<div class="dlg"><b>Тренер:</b> «Я двадцать лет в этом спорте. Знаешь, сколько раз я видел команду, которая победила? Много. А команду, которая после победы не развалилась? Дважды».</div>
+<p>Бокалы подняты. Все смотрят на тебя.</p>
+<div class="choices">
+<a class="btn" href="#" onclick="return go(this,'s7_dinner','season','s7_97.html')"><b>①</b> «За сезон, который мы ещё не доиграли»<span class="fl">флаг s7_dinner=season</span></a>
+<a class="btn" href="#" onclick="return go(this,'s7_dinner','people','s7_97.html')"><b>②</b> «За людей в этой комнате — всё остальное приложится»<span class="fl">флаг s7_dinner=people</span></a>
+<a class="btn" href="#" onclick="return go(this,'s7_dinner','haters','s7_97.html')"><b>③</b> «За тех, кто в нас не верил. Спасибо за топливо»<span class="fl">флаг s7_dinner=haters</span></a>
+<div class="save" id="save"></div></div>
+<div class="nav"><a href="s7_95.html">← Назад</a><a href="s7_97.html">Вперёд →</a></div>
+</div>
+<script>
+function go(btn,flag,val,nxt){try{localStorage.setItem(flag,val);}catch(e){}
+ var s=document.getElementById("save");if(s){s.textContent="Сохранено: "+flag+" = "+val;}
+ if(btn){btn.textContent=btn.textContent+" ✓";}
+ setTimeout(function(){location.href=nxt;},350);return false;}
+function fg(n){try{return localStorage.getItem(n);}catch(e){return null;}}
+function show(id){var e=document.getElementById(id);if(e){e.className="branch on";}}
+
+var p=fg("s7_press5")||"direct";
+if(p.indexOf("gameonly")==0)show("b_gameonly");else if(p.indexOf("irony")==0)show("b_irony");else show("b_direct");
+</script>
+</body>
+</html>

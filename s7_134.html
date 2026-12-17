@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>s7_134 — Тактическая планёрка 2</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body{font-family:'Segoe UI',Arial,sans-serif;background:#0d1117;color:#e6edf3;max-width:720px;margin:0 auto;padding:24px 16px;line-height:1.6}
+.tag{color:#8b949e;font-size:13px;letter-spacing:.05em;margin-bottom:6px}
+h1{font-size:26px;margin:4px 0 16px}
+h2{font-size:19px;margin:20px 0 8px}
+p{margin:10px 0}
+.quote{border-left:3px solid #d29922;padding:4px 12px;margin:12px 0;color:#d4c7a1;font-style:italic}
+.choices{margin:20px 0}
+.choice{display:block;width:100%;text-align:left;background:#161b22;color:#e6edf3;border:1px solid #30363d;border-radius:10px;padding:12px 14px;margin:8px 0;font-size:15px;cursor:pointer}
+.choice:hover{border-color:#d29922;background:#1c2128}
+.hint{color:#8b949e;font-size:12px;margin-top:8px}
+.stat{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:10px 14px;margin:12px 0;font-size:14px}
+.boxgame{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:16px;text-align:center;margin:14px 0}
+.rtbox{height:140px;border-radius:10px;background:#1a2233;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;font-size:18px;font-weight:bold}
+canvas{background:#11161d;border-radius:10px;width:100%;height:auto;cursor:crosshair;touch-action:manipulation}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="tag">Глава 7 · Часть 7 · s7_134</div>
+<h1>Тактическая планёрка 2</h1>
+<p>Разбор Spirit. Четыре вопроса от тренера — каждый верный ответ стоит двух очков. Максимум 8.</p>
+<div id="q0" class="stat"><p><b>1/4.</b> donk ломбится на B на Ancient почти каждый второй раунд. Ответ?</p>
+<div class="choices">
+<button class="choice" onclick="ans(false)">① Разменять его силой — у него же нет брони</button>
+<button class="choice" onclick="ans(true)">② Не открывать — играть на опост и наказывать после входа</button>
+<button class="choice" onclick="ans(false)">③ Ставить двойной AWP на B и ждать</button>
+</div></div>
+<div id="q1" class="stat hidden"><p><b>2/4.</b> На T-стороне Mirage Spirit любят сплит через дворик на 1:30. Ответ?</p>
+<div class="choices">
+<button class="choice" onclick="ans(false)">① Занять мид и ждать их ошибки</button>
+<button class="choice" onclick="ans(true)">② Занять дворик раньше и отрезать сплит на подходе</button>
+<button class="choice" onclick="ans(false)">③ Сдать дворик и собраться на B</button>
+</div></div>
+<div id="q2" class="stat hidden"><p><b>3/4.</b> Вы проиграли пистолетный. На каждого — $1900. Решение?</p>
+<div class="choices">
+<button class="choice" onclick="ans(true)">① Эко два раунда — макспрофит на третьем</button>
+<button class="choice" onclick="ans(false)">② Форс с бронёй — не отдавать темп</button>
+<button class="choice" onclick="ans(false)">③ Сэйв одного и играть дальше</button>
+</div></div>
+<div id="q3" class="stat hidden"><p><b>4/4.</b> donk держит AWP на Mirage — мид закрыт. Ответ?</p>
+<div class="choices">
+<button class="choice" onclick="ans(true)">① Дымы на мид и играть через B — отобрать его зону</button>
+<button class="choice" onclick="ans(false)">② Пушить мид сразу, пока он не разогрелся</button>
+<button class="choice" onclick="ans(false)">③ Играть от A и не трогать мид вообще</button>
+</div></div>
+<p id="fin" class="stat hidden"></p>
+<div id="after" class="choices hidden"><button class="choice" onclick="go('s7_135.html')">① Дальше — к финалу</button></div>
+<div class="hint">Флаг: s7_tact3 — счёт /8</div>
+</div>
+<script>
+function pick(f,v,n){localStorage.setItem(f,v);location.href=n;}
+function go(n){location.href=n;}
+
+var sc=0,i=0;
+function ans(ok){if(ok)sc+=2;i++;var q=document.getElementById('q'+(i-1));q.style.display='none';if(i<4){document.getElementById('q'+i).style.display='block';}else{localStorage.setItem('s7_tact3',sc);document.getElementById('fin').textContent='Итог планёрки: '+sc+'/8. NiKo кивает: «'+(sc>=8?'Принято. Это план, а не бумага.':'Учись. Тренер ещё не всё сказал.')+'»';document.getElementById('after').classList.remove('hidden');}}
+
+</script>
+</body>
+</html>

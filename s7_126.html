@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>s7_126 — Матч-пойнт: клатч 1v1</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body{font-family:'Segoe UI',Arial,sans-serif;background:#0d1117;color:#e6edf3;max-width:720px;margin:0 auto;padding:24px 16px;line-height:1.6}
+.tag{color:#8b949e;font-size:13px;letter-spacing:.05em;margin-bottom:6px}
+h1{font-size:26px;margin:4px 0 16px}
+h2{font-size:19px;margin:20px 0 8px}
+p{margin:10px 0}
+.quote{border-left:3px solid #d29922;padding:4px 12px;margin:12px 0;color:#d4c7a1;font-style:italic}
+.choices{margin:20px 0}
+.choice{display:block;width:100%;text-align:left;background:#161b22;color:#e6edf3;border:1px solid #30363d;border-radius:10px;padding:12px 14px;margin:8px 0;font-size:15px;cursor:pointer}
+.choice:hover{border-color:#d29922;background:#1c2128}
+.hint{color:#8b949e;font-size:12px;margin-top:8px}
+.stat{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:10px 14px;margin:12px 0;font-size:14px}
+.boxgame{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:16px;text-align:center;margin:14px 0}
+.rtbox{height:140px;border-radius:10px;background:#1a2233;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;font-size:18px;font-weight:bold}
+canvas{background:#11161d;border-radius:10px;width:100%;height:auto;cursor:crosshair;touch-action:manipulation}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="tag">Глава 7 · Часть 7 · s7_126</div>
+<h1>Матч-пойнт: клатч 1v1</h1>
+<p>11:11, потом 12:11 — и вот он, раунд, который решает четвертьфинал. Ты один против stavn. Он в церкви A, ты выбираешь угол. Правильный угол плюс рука — или неправильный плюс молитва.</p>
+<div class="choices" id="posrow">
+<button class="choice" onclick="chooseP('яма на A')">① Яма на A — классика, но он это знает</button>
+<button class="choice" onclick="chooseP('мост')">② Мост — нестандартно, больше времени на реакцию</button>
+<button class="choice" onclick="chooseP('окно B')">③ Окно B — рискованно: узкий обзор, зато не ждут</button>
+</div>
+<div id="rtwrap" class="boxgame hidden">
+<p id="rttxt">Ждите зелёный сигнал...</p>
+<div class="rtbox" id="rtbox" onclick="clClick()">—</div>
+</div>
+<div id="after" class="choices hidden"><button class="choice" onclick="go('s7_127.html')">① Итог серии</button></div>
+<div class="hint">Флаги: s7_clutch10 (W/L), s7_clutch10ms · порог: 260 мс</div>
+</div>
+<script>
+function pick(f,v,n){localStorage.setItem(f,v);location.href=n;}
+function go(n){location.href=n;}
+
+var TH=260;
+var cl={st:0,t0:0,pos:''};
+function chooseP(p){cl.pos=p;document.getElementById('posrow').style.display='none';document.getElementById('rtwrap').classList.remove('hidden');document.getElementById('rttxt').textContent='Позиция выбрана: '+p+'. Ждите зелёный...';cl.st=1;setTimeout(function(){if(cl.st!=1)return;cl.st=2;cl.t0=performance.now();document.getElementById('rtbox').style.background='#2ecc71';document.getElementById('rttxt').textContent='ЖМИ!';},1100+Math.random()*1500);}
+function clClick(){if(cl.st==1){document.getElementById('rttxt').textContent='Рано! Заново.';cl.st=0;setTimeout(function(){chooseP(cl.pos);},400);return;}
+if(cl.st==2){var d=Math.round(performance.now()-cl.t0);cl.st=3;var ok=d<=TH;localStorage.setItem('s7_clutch10',ok?'W':'L');localStorage.setItem('s7_clutch10ms',d);document.getElementById('rttxt').textContent=Math.round(d)+' мс против порога '+TH+' мс — '+(ok?'раунд твой. Первый размен за ним, но угол уже твой.':'он успел первым. Позиция не спасла.');document.getElementById('after').classList.remove('hidden');}}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<title>Глава 7 · Итог Vitality</title>
+</head>
+<body>
+<div class="page">
+<div class="topline"><span class="chap">ГЛАВА 7</span><span class="sec">Развязка · Nuke</span></div>
+<h1>Итог Vitality</h1>
+
+<p id="res">Считаем…</p>
+<script>
+var plan=localStorage.getItem('s7_ker0plan'),a=parseInt(localStorage.getItem('s7_awp4ms')||'0'),awpw=localStorage.getItem('s7_awp4')==='w',t;
+if(awpw){t='<p>Дуэль твоя: '+a+' мс против его 280. ker0 после проигранного размена откинулся в стуле — и Vitality дрогнули на силовых пиках.</p><p>План <b>'+(plan==='a'?'агрессивного темпа':'структурной игры')+'</b>'+(plan==='a'?' сломал их пики раньше, чем ker0 успевал развернуть AWP.':' удержал карту без потерь.')+' <b>13:8.</b></p>';set('s7_grp_vit','w');}
+else{t='<p>Дуэль проиграна: '+a+' мс против его 280. ker0 снимает m0NESY в первом же пик-раунде — и Vitality катит по Nuke без сопротивления.</p><p><b>8:13.</b> Впервые с момента вашего возвращения проигран матч против игрока, которому девятнадцать.</p>';set('s7_grp_vit','l');}
+document.getElementById('res').innerHTML=t;
+</script>
+<div class="choices"><button class="choice" onclick="go('s7_109')">Итоги группы &#8594;</button></div>
+
+<div class="nav"><a class="btn ghost" href="s7_107.html">&#8592; Назад</a><a class="btn ghost" href="s7_00.html">Содержание</a></div>
+</div>
+<script>
+function pick(f,v,n){localStorage.setItem(f,v);location.href=n+'.html';}
+function go(n){location.href=n+'.html';}
+function set(f,v){localStorage.setItem(f,v);}
+</script>
+</body>
+</html>

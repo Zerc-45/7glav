@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>s7_139 — Итоги Fall Final</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body{font-family:'Segoe UI',Arial,sans-serif;background:#0d1117;color:#e6edf3;max-width:720px;margin:0 auto;padding:24px 16px;line-height:1.6}
+.tag{color:#8b949e;font-size:13px;letter-spacing:.05em;margin-bottom:6px}
+h1{font-size:26px;margin:4px 0 16px}
+h2{font-size:19px;margin:20px 0 8px}
+p{margin:10px 0}
+.quote{border-left:3px solid #d29922;padding:4px 12px;margin:12px 0;color:#d4c7a1;font-style:italic}
+.choices{margin:20px 0}
+.choice{display:block;width:100%;text-align:left;background:#161b22;color:#e6edf3;border:1px solid #30363d;border-radius:10px;padding:12px 14px;margin:8px 0;font-size:15px;cursor:pointer}
+.choice:hover{border-color:#d29922;background:#1c2128}
+.hint{color:#8b949e;font-size:12px;margin-top:8px}
+.stat{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:10px 14px;margin:12px 0;font-size:14px}
+.boxgame{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:16px;text-align:center;margin:14px 0}
+.rtbox{height:140px;border-radius:10px;background:#1a2233;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;font-size:18px;font-weight:bold}
+canvas{background:#11161d;border-radius:10px;width:100%;height:auto;cursor:crosshair;touch-action:manipulation}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="tag">Глава 7 · Часть 7 · s7_139</div>
+<h1>Итоги Fall Final</h1>
+<div class="br hidden" id="br_out"><p><b>Вылет в четвертьфинале.</b> Копенгаген закрылся раньше, чем вы успели его открыть. Но ESIC дело открыло — и в его материалах теперь есть твоё имя.</p><p><span class="quote">«World Final в декабре. Это не конец»</span> — NiKo в аэропорту, глядя на табло рейсов.</p></div>
+<div class="br hidden" id="br_W"><p><b>Чемпионы Fall Final.</b> Трофей, конфетти, 12 000 человек — и NiKo, который целует кубок, как будто это письмо из дома. Если дамп ушёл в ESIC до финала — Spirit играли без аналитика, и это было видно в каждой их тактике.</p><p>В лифте отеля m0NESY тихо: «Осталось одно».</p></div>
+<div class="br hidden" id="br_L"><p><b>Серебро.</b> donk поднимает кубок. Solst на пресс-конференции находит глазами твой ряд: <span class="quote">«Rematch — это не про трофей. Это про то, что я должен вам»</span>.</p><p>Вильнюсская линия не закрыта: ESIC ждёт четверга.</p></div>
+<div class="stat">Дальше: BLAST World Final · декабрь · последняя остановка сезона</div>
+<div class="choices"><button class="choice" onclick="go('s7_140.html')">① Дальше — к части 8</button></div>
+</div>
+<script>
+function pick(f,v,n){localStorage.setItem(f,v);location.href=n;}
+function go(n){location.href=n;}
+var r=localStorage.getItem('s7_finalres')||'out';
+if(r=='W'){document.getElementById('br_W').style.display='block';localStorage.setItem('ach_fallfinal','1');}
+else if(r=='L'){document.getElementById('br_L').style.display='block';}
+else{document.getElementById('br_out').style.display='block';}
+</script>
+</body>
+</html>

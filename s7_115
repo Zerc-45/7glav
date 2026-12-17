@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<title>Глава 7 · Phoenix — Vitality, ответный</title>
+</head>
+<body>
+<div class="page">
+<div class="topline"><span class="chap">ГЛАВА 7</span><span class="sec">Развязка · Финал группы</span></div>
+<h1>Phoenix — Vitality, ответный</h1>
+
+<p id="res">Считаем…</p>
+<script>
+var ask=localStorage.getItem('s7_ker0ask'),to=parseInt(localStorage.getItem('s7_to2')||'0'),t;
+if(ask==='a'&&to>=6){t='<p>Фото — и слово поддержки. ker0 после матча сам подходит: «Сегодня было не так, как на демках. Вы перестали играть по одну сторону карты».</p><p>Тайм-аут-челлендж сработал: смена сетки B сломала их ритм. <b>13:9</b> — финал группы ваш.</p>';set('s7_grp3','w');}
+else if(ask==='a'){t='<p>Фото — и слово поддержки. ker0 играет против вас с ног до головы, но уже не как в первом матче. <b>11:13</b> — Vitality забирает финал группы.</p><p>Но и он после матча кивает вам.</p>';set('s7_grp3','l');}
+else if(ask==='c'){t='<p>Шутка — «сначала обыграй меня на LAN». ker0 улыбается в первый раз за день — и на карте играет уже не против демо, а против вас лично.</p><p>Тайм-аут-челлендж держал: <b>'+(to>=6?'13:11':'12:13')+'</b>.</p>';set('s7_grp3',to>=6?'w':'l');}
+else{t='<p>Отказ. «Мы соперники, не друзья» — ker0 кивает и уходит. На карте он играет агрессивнее, чем в первом матче: как будто нужно было доказать что-то не вам, а себе.</p><p><b>9:13</b> — Vitality забирает финал группы.</p>';set('s7_grp3','l');}
+document.getElementById('res').innerHTML=t;
+</script>
+<div class="choices"><button class="choice" onclick="go('s7_116')">Дальше &#8594;</button></div>
+
+<div class="nav"><a class="btn ghost" href="s7_114.html">&#8592; Назад</a><a class="btn ghost" href="s7_00.html">Содержание</a></div>
+</div>
+<script>
+function pick(f,v,n){localStorage.setItem(f,v);location.href=n+'.html';}
+function go(n){location.href=n+'.html';}
+function set(f,v){localStorage.setItem(f,v);}
+</script>
+</body>
+</html>

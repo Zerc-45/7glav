@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<title>Глава 7 · Разбор ker0</title>
+</head>
+<body>
+<div class="page">
+<div class="topline"><span class="chap">ГЛАВА 7</span><span class="sec">BLAST Fall Groups</span></div>
+<h1>Разбор ker0</h1>
+
+<p>На экране — его демо с отборочных. Пик на мид, не проверяет углы, ставит всё на прицел. Рейтинг 1.24 на лигах, на LAN пока не играл вообще.</p>
+<div class="dialog"><div class="who">Тренер</div><div class="say">Он наказывает тех, кто стоит. Его сила — темп. Вопрос — ломаем мы темп или подстраиваемся.</div></div>
+<div class="choices">
+<button class="choice" onclick="pick('s7_ker0plan','a','s7_102')">① Задавить темпом — кто первый наказал, тот и прав</button>
+<button class="choice" onclick="pick('s7_ker0plan','b','s7_102')">② Играть структурно — не давать ему дуэлей на его условиях</button>
+<button class="choice" onclick="pick('s7_ker0plan','c','s7_102')">③ Поймать — отдать мид и вскрывать повороты</button>
+</div>
+<p class="flagnote">Флаг: s7_ker0plan · повлияет на матч против Vitality</p>
+
+<div class="nav"><a class="btn ghost" href="s7_100.html">&#8592; Назад</a><a class="btn ghost" href="s7_00.html">Содержание</a></div>
+</div>
+<script>
+function pick(f,v,n){localStorage.setItem(f,v);location.href=n+'.html';}
+function go(n){location.href=n+'.html';}
+function set(f,v){localStorage.setItem(f,v);}
+</script>
+</body>
+</html>

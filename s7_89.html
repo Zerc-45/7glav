@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Где режут</title>
+<link rel="stylesheet" href="style.css">
+<style>
+ body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#0d1117;color:#e6edf3}
+ .page{max-width:760px;margin:0 auto;padding:24px 16px 64px}
+ .topline{color:#8b949e;font-size:12px;letter-spacing:2px;text-transform:uppercase}
+ h1{font-size:26px;margin:12px 0}
+ .tag{display:inline-block;background:#1f2937;color:#7ee787;border-radius:6px;padding:2px 10px;font-size:12px;margin-bottom:12px}
+ p{line-height:1.65;font-size:16px}
+ .dlg{border-left:3px solid #58a6ff;padding-left:12px;margin:14px 0;color:#cdd9e5}
+ .dlg b{color:#79c0ff}
+ .note{background:#161b22;border:1px solid #30363d;border-radius:8px;padding:12px 14px;margin:16px 0;font-size:14px}
+ .note ul{margin:6px 0 0 18px;padding:0}
+ .note li{margin:4px 0}
+ .branch{display:none}
+ .branch.on{display:block}
+ .choices{margin-top:24px;display:flex;flex-direction:column;gap:10px}
+ .btn{display:block;background:#21262d;border:1px solid #30363d;color:#e6edf3;border-radius:10px;padding:12px 16px;text-align:left;cursor:pointer;font-size:15px;text-decoration:none}
+ .btn:hover{background:#30363d;border-color:#58a6ff}
+ .btn .fl{display:block;color:#8b949e;font-size:12px;margin-top:4px}
+ .nav{margin-top:28px;display:flex;justify-content:space-between;font-size:13px}
+ .nav a{color:#58a6ff;text-decoration:none}
+ .save{color:#7ee787;font-size:12px;margin-top:8px;min-height:16px}
+ canvas{background:#10161f;border:1px solid #30363d;border-radius:8px;width:100%;max-width:520px;touch-action:none}
+ .brow{display:flex;align-items:center;gap:10px;margin:10px 0;flex-wrap:wrap}
+ .brow label{flex:1 1 200px;font-size:14px}
+ .brow input[type=range]{flex:1 1 160px}
+ .brow .val{min-width:74px;font-size:14px;color:#7ee787}
+ .qbtn{display:block;background:#21262d;border:1px solid #30363d;color:#e6edf3;border-radius:10px;padding:10px 14px;margin:8px 0;cursor:pointer;text-align:left;font-size:15px}
+ .qbtn:hover{border-color:#58a6ff}
+ .fb{min-height:22px;font-size:14px;margin:8px 0;color:#8b949e}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="topline">ГЛАВА 7 · ЧАСТЬ 5 · СЕЗОН ЛЕГЕНД</div>
+<div class="tag">БЮДЖЕТ · ИТОГ</div><h1>Где режут</h1>
+<div class="branch on" id="b_hi"><p><b>Идеальный баланс.</b> Тренер кивает на планёрке: «Наконец-то аналитика в приоритете». Академия получает своё крыло и двух скаутов. NiKo смотрит на строку бонусов и говорит только: «Справедливо». Совет директоров утверждает план без единой правки.</p></div>
+<div class="branch" id="b_mid"><p><b>Рабочий вариант.</b> Кое-где недолито, кое-где перелито — но жить можно. Тренер просит «вернуть хотя бы одного аналитика к октябрю». Академия выживает на минималках. Совет пропускает бюджет с двумя замечаниями.</p></div>
+<div class="branch" id="b_lo"><p><b>Разрез по живому.</b> Штаб урезан, буткемпы под вопросом, и тренер не разговаривает с тобой два дня — пишет только в общий чат, коротко и по делу. Академия на грани закрытия. Совет утверждает, но CFO добавляет в протокол слово «риски».</p></div>
+<p>Пятница заканчивается. А в субботу утром в 06:12 твой телефон взрывается уведомлениями.</p>
+<div class="choices">
+<a class="btn" href="#" onclick="return go(this,'s7_go','scandal','s7_90.html')"><b>①</b> Открыть твиттер<span class="fl">→ переход</span></a>
+<div class="save" id="save"></div></div>
+<div class="nav"><a href="s7_88.html">← Назад</a><a href="s7_90.html">Вперёд →</a></div>
+</div>
+<script>
+function go(btn,flag,val,nxt){try{localStorage.setItem(flag,val);}catch(e){}
+ var s=document.getElementById("save");if(s){s.textContent="Сохранено: "+flag+" = "+val;}
+ if(btn){btn.textContent=btn.textContent+" ✓";}
+ setTimeout(function(){location.href=nxt;},350);return false;}
+function fg(n){try{return localStorage.getItem(n);}catch(e){return null;}}
+function show(id){var e=document.getElementById(id);if(e){e.className="branch on";}}
+
+var sc=parseInt(fg("s7_budget")||"5",10);
+var boost=sc>=8?"on":(sc>=5?"mid":"off");
+try{localStorage.setItem("s7_boost",boost);}catch(e){}
+show(boost=="on"?"b_hi":(boost=="mid"?"b_mid":"b_lo"));
+</script>
+</body>
+</html>

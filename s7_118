@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<title>Глава 7 · Копенгаген</title>
+</head>
+<body>
+<div class="page">
+<div class="topline"><span class="chap">ГЛАВА 7</span><span class="sec">BLAST Fall Groups</span></div>
+<h1>Копенгаген</h1>
+
+<p>Итоги BLAST Fall Groups на табло: вы — <b id="pos"></b>. Копенгаген, Fall Final, через три недели.</p>
+<div id="res"></div>
+<script>
+var w=parseInt(localStorage.getItem('s7_grp2')||'2');
+document.getElementById('pos').textContent=w===3?'первый сид группы':'на позиции '+(w===2?'второго сида':'третьего сида через матч за выживание');
+var t=w===3?'<p>Три из трёх. NiKo впервые за сезон улыбается на камеру.</p><div class="dialog"><div class="who">NiKo</div><div class="say">В Копенгагене решится всё. Титул, бюджет, состав на следующий сезон. И, если Spirit выйдет в финал — решится ещё и что-то личное.</div></div>':'<p>'+(w===2?'Две победы — рабочий результат, но не идеал.':'Третий сид — выживание, а не триумф.')+' NiKo проводит вечер с записной книжкой.</p><div class="dialog"><div class="who">NiKo</div><div class="say">В Копенгагене решится всё. Титул, бюджет, состав на следующий сезон. И, если Spirit выйдет в финал — решится ещё и что-то личное.</div></div>';
+document.getElementById('res').innerHTML=t;
+</script>
+<div class="choices"><button class="choice" onclick="go('s7_119')">Дальше &#8594;</button></div>
+
+<div class="nav"><a class="btn ghost" href="s7_117.html">&#8592; Назад</a><a class="btn ghost" href="s7_00.html">Содержание</a></div>
+</div>
+<script>
+function pick(f,v,n){localStorage.setItem(f,v);location.href=n+'.html';}
+function go(n){location.href=n+'.html';}
+function set(f,v){localStorage.setItem(f,v);}
+</script>
+</body>
+</html>

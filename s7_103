@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<title>Глава 7 · Итог матча</title>
+</head>
+<body>
+<div class="page">
+<div class="topline"><span class="chap">ГЛАВА 7</span><span class="sec">Развязка · Inferno</span></div>
+<h1>Итог матча</h1>
+
+<p id="res">Считаем…</p>
+<script>
+var f=localStorage.getItem('s7_pistol1'),t;
+if(f==='a'){t='<p>Раз-ап сработал чисто: двое через апартаменты убирают связку Nemiga на B до того, как те успевают размен. Счёт 3:0, потом 7:2, потом <b>13:9</b>.</p><p>Пистолетный раунд сломал им настроение — NiKo был прав.</p>';set('s7_grp_nem','w');}
+else if(f==='c'){t='<p>Стандартный сплит A, как на буткемпе. Nemiga ждала именно его: их ротации опаздывают на один ход, но ваши так же. Раунды идут на размен, 12:12… и на 13-м вы проигрываете перевод 1v2. <b>12:13.</b></p><div class="dialog"><div class="who">NiKo</div><div class="say">Мы сыграли их карту. Ничья по духу — минус по таблице.</div></div>';set('s7_grp_nem','l');}
+else{t='<p>Медленный контроль центра. Nemiga не выдерживает панику на ротациях и сливает карту на ранних пиках. 5:2, 8:4, <b>13:7</b> — сухая победа.</p>';set('s7_grp_nem','w');}
+document.getElementById('res').innerHTML=t;
+</script>
+<div class="choices"><button class="choice" onclick="go('s7_104')">Дальше &#8594;</button></div>
+
+<div class="nav"><a class="btn ghost" href="s7_102.html">&#8592; Назад</a><a class="btn ghost" href="s7_00.html">Содержание</a></div>
+</div>
+<script>
+function pick(f,v,n){localStorage.setItem(f,v);location.href=n+'.html';}
+function go(n){location.href=n+'.html';}
+function set(f,v){localStorage.setItem(f,v);}
+</script>
+</body>
+</html>

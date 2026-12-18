@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cologne · Реакция</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<div class="wrap">
+  <div class="top"><span class="badge">СЕЗОН 5 · ДИНАСТИЯ</span></div>
+  <h1>Cologne · Реакция</h1>
+
+  <style>
+.garea{position:relative;background:var(--panel2);border:2px solid #2a2a30;border-radius:12px;height:300px;margin:12px 0;overflow:hidden;touch-action:manipulation;cursor:crosshair}
+.gtarget{position:absolute;width:44px;height:44px;border-radius:50%;background:var(--orange);border:3px solid #111;box-shadow:0 0 12px rgba(255,122,0,.7);cursor:pointer}
+.gtarget.awp{background:#111;border-color:var(--orange);box-shadow:0 0 12px rgba(255,122,0,.9)}
+.gres{margin-top:10px;color:var(--orange);font-weight:700;min-height:24px}
+</style>
+  <p>FaZe ждёт в полуфинале. Чтобы их разменять — нужен клатч. Чтобы взять клатч — нужна реакция. Проверь её сейчас.</p>
+  <p>Пять попыток. Экран молчит, а потом вспыхивает. Клик — и время в миллисекундах. Среднее — твой итог.</p>
+  <div class="garea" id="box" style="display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer">Ждите сигнал...</div>
+  <div class="gres" id="res"></div>
+  <p class="dim" id="rec"></p>
+<script>
+var tries=0,sum=0,t0=0,armed=false,waitT=null,rec=null,box=document.getElementById('box');
+try{var r=localStorage.getItem('s5_react');if(r)rec=+r}catch(e){}
+function showRec(){document.getElementById('rec').textContent=rec?('Лучший результат: '+rec+' мс'):'Рекорда пока нет'}
+function start(){tries=0;sum=0;document.getElementById('res').textContent='';next()}
+function next(){armed=false;box.style.background='#1c1c21';box.style.color='#f2f2f2';box.textContent='Ждите сигнал...';
+waitT=setTimeout(function(){t0=Date.now();armed=true;box.style.background='#123a12';box.textContent='ЖМИ!'},1200+Math.random()*2800)}
+box.onclick=function(){if(!armed){if(waitT){clearTimeout(waitT);waitT=null}box.textContent='Рано! Заново';setTimeout(next,600);return}
+var t=Math.round(Date.now()-t0);armed=false;sum+=t;tries++;
+box.textContent=t+' мс';
+if(tries<5){setTimeout(next,800)}else{var avg=Math.round(sum/tries);
+document.getElementById('res').textContent='Средняя реакция: '+avg+' мс';
+if(!rec||avg<rec){rec=avg;try{localStorage.setItem('s5_react',avg)}catch(e){}}showRec()}}
+showRec();
+</script>
+  <div class="stat">
+    <div><b>2:1</b><span>полуфинал · FaZe</span></div>
+    <div><b>16:14</b><span>третья карта на OT</span></div>
+  </div>
+  <div class="btns">
+      <button class="btn" onclick="start()">Начать проверку</button>
+      <a class="btn primary" href="s5_12.html">Собор · Финал Cologne</a>
+    </div>
+
+
+  <div class="nav"><a href="index.html">&#8592; В главное меню</a></div>
+</div>
+<script src="char.js"></script>
+</body>
+</html>

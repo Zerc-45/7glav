@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Финал BLAST</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<div class="wrap">
+  <div class="top"><span class="badge">СЕЗОН 5 · ДИНАСТИЯ</span></div>
+  <h1>Финал BLAST</h1>
+
+  <style>
+.garea{position:relative;background:var(--panel2);border:2px solid #2a2a30;border-radius:12px;height:300px;margin:12px 0;overflow:hidden;touch-action:manipulation;cursor:crosshair}
+.gtarget{position:absolute;width:44px;height:44px;border-radius:50%;background:var(--orange);border:3px solid #111;box-shadow:0 0 12px rgba(255,122,0,.7);cursor:pointer}
+.gtarget.awp{background:#111;border-color:var(--orange);box-shadow:0 0 12px rgba(255,122,0,.9)}
+.gres{margin-top:10px;color:var(--orange);font-weight:700;min-height:24px}
+</style>
+  <p>MOUZ. Молодая, голодная, без страха. Bo3. И в вашей голове до сих пор эхом гремит вчерашний разбор.</p>
+  <p>Ты уверен, что руки помнят лёт — и всё же проверяешь: двенадцать целей, меньше секунды на каждую. Верни руки в игру.</p>
+  <div class="garea" id="area"></div>
+  <p><b id="cnt">Целей пройдено: 0/12</b></p>
+  <div class="gres" id="res"></div>
+  <p class="dim" id="rec"></p>
+<script>
+var n=0,hits=0,miss=0,timer=null,rec=null,area=document.getElementById('area');
+try{var r=localStorage.getItem('s5_awp');if(r)rec=+r}catch(e){}
+function showRec(){document.getElementById('rec').textContent=rec?('Лучший результат: '+rec+'/12'):'Рекорда пока нет'}
+function start(){if(timer)clearTimeout(timer);n=0;hits=0;miss=0;document.getElementById('res').textContent='';next()}
+function next(){if(timer)clearTimeout(timer);
+if(n>=12)return finish();n++;
+area.innerHTML='';var d=document.createElement('div');d.className='gtarget awp';
+d.style.left=(Math.random()*82)+'%';d.style.top=(Math.random()*70)+'%';
+d.onclick=function(){clearTimeout(timer);hits++;this.remove();setTimeout(next,350)};
+area.appendChild(d);
+document.getElementById('cnt').textContent='Целей пройдено: '+(n-1)+'/12';
+timer=setTimeout(function(){miss++;d.remove();if(n<12)setTimeout(next,350);else finish()},900)}
+function finish(){document.getElementById('res').textContent='Итог: '+hits+'/12 попал, '+miss+' промах(ов)';
+if(!rec||hits>rec){rec=hits;try{localStorage.setItem('s5_awp',hits)}catch(e){}}showRec()}
+showRec();
+</script>
+  <div class="stat">
+    <div><b>1:2</b><span>финал · MOUZ</span></div>
+    <div><b>2</b><span>серебро за сезон</span></div>
+  </div>
+      <div class="dlg"><span class="who">Тренер Кеге:</span><span class="say"> Три финала за год. Два трофея — половина. Это не кризис. Это недобор.</span></div>
+  <div class="btns">
+      <button class="btn" onclick="start()">Начать AWP-флик</button>
+      <a class="btn primary" href="s5_09.html">Лагерь в Праге</a>
+    </div>
+
+
+  <div class="nav"><a href="index.html">&#8592; В главное меню</a></div>
+</div>
+<script src="char.js"></script>
+</body>
+</html>

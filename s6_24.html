@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Глава 6 — Утренний аим-тест</title><link rel="stylesheet" href="style.css"></head><body><div class="wrap">
+<div class="top"><span class="badge">МИНИ-ИГРА · AIM-ТРЕНИРОВКА</span></div>
+<h1>Утренний аим-тест</h1>
+<p>Vex ставит перед тобой задачу: доказать составу, что капитан не только говорит, но и стреляет. Пятнадцать мишеней на скорость. m0NESY наблюдает с кресла за спиной.</p>
+<p>— Пять лет назад ты бы дрогнул, — говорит он тихо. — Посмотрим, что сейчас.</p>
+<p id="aiminfo">Нажимай по мишеням как можно быстрее. 15 мишеней — тренер засечёт время.</p>
+<div id="arena" style="position:relative;height:300px;background:#0d1117;border:2px solid #2a2f3a;border-radius:12px;overflow:hidden"></div>
+<div class="btns"><a class="btn primary" href="s6_25.html">К разбору тренировки</a></div>
+<script>
+var hits=0,start=0,arena=document.getElementById('arena');
+function spawn(){var t=document.createElement('div');
+t.style.cssText='position:absolute;width:46px;height:46px;border-radius:50%;background:#FFA500;cursor:pointer;box-shadow:0 0 12px #FFA500';
+t.style.left=(Math.random()*78+2)+'%';t.style.top=(Math.random()*76+2)+'%';
+t.onclick=function(){if(!start)start=Date.now();hits++;this.remove();
+if(hits<15){spawn();}else{var s=(Date.now()-start)/1000;
+document.getElementById('aiminfo').innerHTML='Готово! 15 мишеней за '+s.toFixed(1)+' с. Среднее: '+(s/15).toFixed(2)+' с на мишень.';
+try{localStorage.setItem('s6_aim',String(Math.round(s*100)/100))}catch(e){}}};
+arena.appendChild(t);}
+spawn();
+</script>
+</div></body></html>

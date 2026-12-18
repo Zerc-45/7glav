@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Глава 6 — Гранатная практика</title><link rel="stylesheet" href="style.css"></head><body><div class="wrap">
+<div class="top"><span class="badge">МИНИ-ИГРА · ГРАНАТЫ</span></div>
+<h1>Гранатная практика</h1>
+<p>ropz проверяет команду по гранатной книге. Пять ситуаций из скримов этой недели. Отвечай быстро — он снимает на таймер.</p>
+<p id="g1">Вопрос 1/5. Inferno, вы атакуете банан. У врага — молотов в аптечке. Что бросаете первым?</p>
+<div class="btns" id="b1">
+<a class="btn primary" href="#" onclick="return gv(this,0)">Дым в аптечку</a>
+<a class="btn primary" href="#" onclick="return gv(this,1)">Молотов поверх их молотова</a>
+<a class="btn primary" href="#" onclick="return gv(this,2)">Флешку через окно</a></div>
+<p id="g2" style="display:none">Вопрос 2/5. Mirage. Враг контролирует мид с молотовом на коннетор. Ваш ход.</p>
+<div class="btns" id="b2" style="display:none">
+<a class="btn primary" href="#" onclick="return gv(this,1)">Флешку через окно на коннетор</a>
+<a class="btn primary" href="#" onclick="return gv(this,0)">Дым на коннетор и выйти через ванн</a>
+<a class="btn primary" href="#" onclick="return gv(this,2)">Молотов в коннетор</a></div>
+<p id="g3" style="display:none">Вопрос 3/5. Anubis. Обидо-блок на входе в B. Как разобрать?</p>
+<div class="btns" id="b3" style="display:none">
+<a class="btn primary" href="#" onclick="return gv(this,1)">Двойной флеш через окно и заход</a>
+<a class="btn primary" href="#" onclick="return gv(this,0)">Дым на вход и ожидание пика</a>
+<a class="btn primary" href="#" onclick="return gv(this,2)">Молотов в блок и разбег по краю</a></div>
+<p id="g4" style="display:none">Вопрос 4/5. Nuke. Враг установил племени на outside. Что делать?</p>
+<div class="btns" id="b4" style="display:none">
+<a class="btn primary" href="#" onclick="return gv(this,0)">Дым на завод и молотов на таймер</a>
+<a class="btn primary" href="#" onclick="return gv(this,1)">Захватить завод и игнорировать таймер</a>
+<a class="btn primary" href="#" onclick="return gv(this,2)">Заскипать раунд и играть на добор</a></div>
+<p id="g5" style="display:none">Вопрос 5/5. Анти-экпозиция. Враг на тёррет — как выйти из арки на Ancient?</p>
+<div class="btns" id="b5" style="display:none">
+<a class="btn primary" href="#" onclick="return gv(this,2)">Разводить дымы и идти через мид</a>
+<a class="btn primary" href="#" onclick="return gv(this,0)">Флешку поверх тёррета и выход по ней</a>
+<a class="btn primary" href="#" onclick="return gv(this,1)">Ждать таймера врага</a></div>
+<p id="gres" style="display:none"></p>
+<div class="btns"><a class="btn primary" href="s6_28.html">К ужину команды</a></div>
+<script>
+var gsc=0,gstep=0;
+function gv(el,v){gsc+=v;gstep++;el.closest('div').style.display='none';
+var q=document.getElementById('g'+(gstep+1)),b=document.getElementById('b'+(gstep+1));
+if(q){q.style.display='block';b.style.display='block';}
+else{var r=document.getElementById('gres');r.style.display='block';
+var t=gsc<=2?'РЕЗУЛЬТАТ: Отличная гранатная книга. ropz доволен.':'РЕЗУЛЬТАТ: Есть над чем работать. ropz молча закрывает ноутбук.';
+r.innerHTML=t;try{localStorage.setItem('s6_nades',String(gsc))}catch(e){}}return false;}
+</script>
+</div></body></html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тест на лидерство</title><link rel="stylesheet" href="style.css"></head><body><div class="wrap">
+<div class="top"><span class="badge">МИНИ-ИГРА · ТЕСТ НА ЛИДЕРСТВО</span></div>
+<h1>Совет директоров Phoenix</h1>
+<p>Перед подписанием контрактов Phoenix проводит психологическую оценку. Пять вопросов. Каждый ответ влияет на финал сезона.</p>
+<p><strong>Вопрос 1.</strong> Игрок сорвал тренировку из-за конфликта. Что делаешь?</p>
+<div class="btns">
+<a class="btn primary" href="#" onclick="return vote(this,0)">Разговор один на один</a>
+<a class="btn primary" href="#" onclick="return vote(this,1)">Штраф</a>
+<a class="btn primary" href="#" onclick="return vote(this,2)">Игнорировать</a>
+</div>
+<p id="q2" style="display:none"><strong>Вопрос 2.</strong> Твой снайпер проигрывает пистолетные раунды три карты подряд. Что делаешь?</p>
+<div class="btns" id="b2" style="display:none">
+<a class="btn primary" href="#" onclick="return vote(this,1)">Сменить позицию</a>
+<a class="btn primary" href="#" onclick="return vote(this,0)">Разобрать демку вместе</a>
+<a class="btn primary" href="#" onclick="return vote(this,2)">Заменить на дублёра</a>
+</div>
+<p id="q3" style="display:none"><strong>Вопрос 3.</strong> Финал. Счёт 11:11. Тайм-аут твой.</p>
+<div class="btns" id="b3" style="display:none">
+<a class="btn primary" href="#" onclick="return vote(this,0)">Молчать и дать игрокам дышать</a>
+<a class="btn primary" href="#" onclick="return vote(this,1)">Дать тактику на два раунда</a>
+<a class="btn primary" href="#" onclick="return vote(this,2)">Кричать, разбудить команду</a>
+</div>
+<p id="q4" style="display:none"><strong>Вопрос 4.</strong> Твиттер раздул скандал из твоего решения по составу. Твои действия?</p>
+<div class="btns" id="b4" style="display:none">
+<a class="btn primary" href="#" onclick="return vote(this,1)">Официальное заявление</a>
+<a class="btn primary" href="#" onclick="return vote(this,0)">Молчание до турнира</a>
+<a class="btn primary" href="#" onclick="return vote(this,2)">Ответить лично и жёстко</a>
+</div>
+<p id="q5" style="display:none"><strong>Вопрос 5.</strong> Ты проиграл 0:2 в группе. Вылетаешь, если не выиграешь последнюю карту 13:11. Что скажешь команде?</p>
+<div class="btns" id="b5" style="display:none">
+<a class="btn primary" href="#" onclick="return vote(this,0)">Довериться заготовкам</a>
+<a class="btn primary" href="#" onclick="return vote(this,1)">Сменить темп полностью</a>
+<a class="btn primary" href="#" onclick="return vote(this,2)">Поставить на индивидуалку снайпера</a>
+</div>
+<p id="res" style="display:none"></p>
+<script>
+var score=0,step=0;
+function vote(el,v){score+=v;step++;el.closest('div').style.display='none';
+var q=document.getElementById('q'+(step+1)),b=document.getElementById('b'+(step+1));
+if(q){q.style.display='block';b.style.display='block';}
+else{var r=document.getElementById('res');r.style.display='block';
+var t=score<=2?'ОЦЕНКА: ИГРОК. Совет доволен.':'ОЦЕНКА: ЛИДЕР. Совет впечатлён.';
+t+=' Результат сохранён в профиле.';r.innerHTML=t;
+try{localStorage.setItem('s6_leadertest',String(score));}catch(e){}}
+return false;}
+</script>
+<div class="btns"><a class="btn primary" href="s6_12.html">К контрактам</a></div>
+</div></body></html>

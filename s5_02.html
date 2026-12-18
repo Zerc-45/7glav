@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Katowice · Подготовка</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<div class="wrap">
+  <div class="top"><span class="badge">СЕЗОН 5 · ДИНАСТИЯ</span></div>
+  <h1>Katowice · Подготовка</h1>
+
+  <style>
+.garea{position:relative;background:var(--panel2);border:2px solid #2a2a30;border-radius:12px;height:300px;margin:12px 0;overflow:hidden;touch-action:manipulation;cursor:crosshair}
+.gtarget{position:absolute;width:44px;height:44px;border-radius:50%;background:var(--orange);border:3px solid #111;box-shadow:0 0 12px rgba(255,122,0,.7);cursor:pointer}
+.gtarget.awp{background:#111;border-color:var(--orange);box-shadow:0 0 12px rgba(255,122,0,.9)}
+.gres{margin-top:10px;color:var(--orange);font-weight:700;min-height:24px}
+</style>
+  <p>Spodek. Арена-«летающая тарелка» в Катовице. Двадцать тысяч голосов, которые пробиваются в наушники даже через глушители.</p>
+  <p>Перед стартом — последний блок механики. Десять целей на скорость. Рекорд сохраняется в профиле браузера.</p>
+  <div class="garea" id="area"></div>
+  <p><b id="cnt">Целей осталось: 10</b></p>
+  <div class="gres" id="res"></div>
+  <p class="dim" id="rec"></p>
+<script>
+var left=10,t0=0,area=document.getElementById('area'),rec=null;
+try{var r=localStorage.getItem('s5_aim');if(r)rec=+r}catch(e){}
+function showRec(){document.getElementById('rec').textContent=rec?('Лучший результат: '+rec+' c'):'Рекорда пока нет — время его поставить'}
+function start(){area.innerHTML='';left=10;document.getElementById('res').textContent='';t0=Date.now();spawn()}
+function spawn(){if(left<=0)return finish();var d=document.createElement('div');d.className='gtarget';
+d.style.left=(Math.random()*80)+'%';d.style.top=(Math.random()*72)+'%';
+d.onclick=function(){left--;this.remove();if(left>0)spawn();else finish()};
+area.appendChild(d);document.getElementById('cnt').textContent='Целей осталось: '+left}
+function finish(){var t=+((Date.now()-t0)/1000).toFixed(2);
+document.getElementById('res').textContent='Готово: '+t+' c на 10 целей';
+if(!rec||t<rec){rec=t;try{localStorage.setItem('s5_aim',t)}catch(e){}}showRec()}
+showRec();
+</script>
+  <div class="btns">
+      <button class="btn" onclick="start()">Начать тренировку</button>
+      <a class="btn primary" href="s5_03.html">IEM Katowice · Группа</a>
+    </div>
+
+
+  <div class="nav"><a href="index.html">&#8592; В главное меню</a></div>
+</div>
+<script src="char.js"></script>
+</body>
+</html>

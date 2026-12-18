@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Глава 6</title><link rel="stylesheet" href="style.css"></head><body><div class="wrap">
+<div class="top"><span class="badge">ГЛАВА 6 · ГРУППА</span></div>
+<h1>Итоги BLAST-группы</h1>
+<p id="tot" class="dim"></p>
+<p id="out"></p>
+<div class="btns"><a class="btn primary" href="s6_111.html">Комнатная встреча</a></div>
+<script>
+try{var gl=localStorage.getItem('s6_gl')||'2-1',as=localStorage.getItem('s6_astr')||'2-1',vi=localStorage.getItem('s6_vit')||'loss';
+var w=(gl==='2-0'?1:0)+(as==='2-0'?1:0)+(vi==='win'?1:0);
+document.getElementById('tot').textContent='Счёт серии: '+gl+' · '+as+' · '+vi;
+var o=w>=2?' Phoenix выходит из группы с 2 победами — плей-офф BLAST. Камбек состоялся.':' Phoenix набирает 1 победу. Плей-офф мимо — но RMR впереди, и группа была жёсткой.';
+document.getElementById('out').innerHTML='<strong>'+o+'</strong>';
+localStorage.setItem('s6_blastgrp',String(w));}catch(e){}
+</script>
+</div></body></html>

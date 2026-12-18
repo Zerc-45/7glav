@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Глава 6</title><link rel="stylesheet" href="style.css"></head><body><div class="wrap">
+<div class="top"><span class="badge">МИНИ-ИГРА · КЛАТЧ 1v3</span></div>
+<h1>1v3: Матч-поинт</h1>
+<p>Финальный клатч дерби. Три тактических решения и реакция на скорость.</p>
+
+<p>Счёт 11:11. Ты один против троих на точке. Все твои разменялись — осталось только ты и три врага.</p>
+<p><strong>Решение 1:</strong> у тебя 20 патронов, одна граната и 15 секунд до взрыва бомбы.</p>
+<div class="btns" id="r1">
+<a class="btn primary" href="#" onclick="return pick(this,1)">Дать им заняться закладкой и ударить в момент дефьюза</a>
+<a class="btn primary" href="#" onclick="return pick(this,2)">Граната и мгновенный заход</a>
+<a class="btn primary" href="#" onclick="return pick(this,0)">Ждать на глубине, бить по одному</a>
+</div>
+<p id="r2" style="display:none"><strong>Решение 2:</strong> двое осталось. Один закладывает, один прикрывает.</p>
+<div class="btns" id="b2" style="display:none">
+<a class="btn primary" href="#" onclick="return pick(this,1)">Убить закладывающего первым</a>
+<a class="btn primary" href="#" onclick="return pick(this,2)">Дать им закладку, ждать дефьюз</a>
+<a class="btn primary" href="#" onclick="return pick(this,0)">Кричать, чтобы сбить их коммуникацию</a>
+</div>
+<div id="react" style="display:none">
+<p><strong>Финал:</strong> 1v1. Цель появится быстро. Три попытки — как в реальном клатче, времени почти нет.</p>
+<div class="btns"><a class="btn primary" id="startbtn" href="#" onclick="return startTest()">Матч-поинт</a></div>
+<div id="box" style="position:relative;height:200px;border:1px solid #444;border-radius:8px;margin:12px 0;display:none">
+<a class="btn primary" id="target" href="#" onclick="return hitTarget()" style="position:absolute;display:none">ВРАГ</a>
+</div>
+<p id="res" style="display:none"></p>
+</div>
+<script>
+var sc=0,step=0;
+function pick(el,v){sc+=v;step++;el.parentElement.style.display='none';
+if(step===1){document.getElementById('r2').style.display='block';document.getElementById('b2').style.display='block';}
+else{document.getElementById('react').style.display='block';}
+return false;}
+var box=document.getElementById('box'),tgt=document.getElementById('target');
+var trials=0,times=[],shown=0,timer=null;
+function startTest(){box.style.display='block';document.getElementById('startbtn').parentElement.style.display='none';nextTarget();return false;}
+function nextTarget(){timer=setTimeout(function(){
+ var x=Math.random()*65+5,y=Math.random()*70+10;
+ tgt.style.left=x+'%';tgt.style.top=y+'%';tgt.style.display='block';shown=Date.now();},300+Math.random()*900);}
+function hitTarget(){times.push(Date.now()-shown);tgt.style.display='none';clearTimeout(timer);trials++;
+ if(trials<3){nextTarget();}else{finish();}return false;}
+function finish(){var avg=Math.round(times.reduce(function(a,b){return a+b},0)/times.length);
+ var r=document.getElementById('res');r.style.display='block';
+ r.innerHTML='<strong>Клатч-оценка: '+sc+'/4 тактика · средняя реакция '+avg+' мс</strong><br>Результат сохранён.';
+ try{localStorage.setItem('s6_clutch2',String(sc));localStorage.setItem('s6_rt2',String(avg));}catch(e){}}
+</script>
+
+<div class="btns"><a class="btn primary" href="s6_56.html">Дальше</a></div>
+</div></body></html>

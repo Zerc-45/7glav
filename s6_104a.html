@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мини-игра</title><link rel="stylesheet" href="style.css"></head><body><div class="wrap">
+<div class="top"><span class="badge">МИНИ-ИГРА · ФЛИК-ТРЕНАЖЁР 1</span></div>
+<h1>12 фликов</h1>
+<p>Кликай по мишеням как можно быстрее. Промах считается. Тренер запишет результат.</p>
+<div style="position:relative;height:260px;background:#0e1420;border-radius:8px" id="box"></div>
+<p id="res"></p><p id="best"></p>
+<div class="btns"><a class="btn primary" href="s6_105.html">На тренировку</a></div>
+<script>
+var box=document.getElementById('box'),res=document.getElementById('res'),best=document.getElementById('best');
+var score=0,miss=0,start=null,N=12;
+function spawn(){if(score>=N){end();return;}
+var t=document.createElement('button');t.textContent='X';
+t.style.cssText='position:absolute;width:44px;height:44px;border-radius:50%;border:none;background:#e5484d;color:#fff;font-size:18px;left:'+Math.round(Math.random()*(box.offsetWidth-50))+'px;top:'+Math.round(Math.random()*(box.offsetHeight-50))+'px';
+t.onclick=function(){if(!start)start=Date.now();score++;box.removeChild(t);spawn();};
+t.onmouseout=function(e){if(e.clientX<box.getBoundingClientRect().left)return;};
+box.appendChild(t);}
+function missHandler(e){if(start&&e.target===box){miss++;}}
+box.onclick=missHandler;
+function end(){var ms=Date.now()-start;
+res.textContent='Время: '+ms+' мс. Промахи: '+miss+'.';
+var grade=ms<6000&&miss<3?'ТРЕНЕР: Отлично. Флики на мировом уровне.':(ms<9000?'ТРЕНЕР: Норма, но натаскивай дальше.':'ТРЕНЕР: Слабо. Три недели рутины, каждый день.');
+res.textContent+=' '+grade;
+try{localStorage.setItem('s6_flick1',ms+'/'+miss);}catch(e){}
+box.onclick=null;spawn=function(){};}
+spawn();
+</script>
+</div></body></html>

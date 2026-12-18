@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Глава 6</title><link rel="stylesheet" href="style.css"></head><body><div class="wrap">
+<div class="top"><span class="badge">ГЛАВА 6 · ФЛИК 2</span></div>
+<h1>Тренажёр 2: под давлением</h1>
+<p>Тренер усложняет: цели двигаются, время ограничено 8 секундами на сессию. RMR через неделю.</p>
+<div style="position:relative;height:260px;background:#0e1420;border-radius:8px" id="box"></div>
+<p id="res"></p>
+<div class="btns"><a class="btn primary" href="s6_109.html">К Vitality</a></div>
+<script>
+var box=document.getElementById('box'),res=document.getElementById('res');
+var score=0,miss=0,N=12,spent=0;
+function spawn(){if(score>=N||spent>8000){end();return;}
+var t=document.createElement('button');t.textContent='X';
+t.style.cssText='position:absolute;width:44px;height:44px;border-radius:50%;border:none;background:#e5484d;color:#fff;font-size:18px;left:'+Math.round(Math.random()*(box.offsetWidth-50))+'px;top:'+Math.round(Math.random()*(box.offsetHeight-50))+'px';
+t.onclick=function(){score++;spent+=Date.now()-st;box.removeChild(t);spawn();};
+box.appendChild(t);var st=Date.now();}
+function end(){var grade=miss<4?'ТРЕНЕР: Флики под давлением — да. RMR ждём спокойно.':'ТРЕНЕР: Промахи под давлением — тревожный звоночек перед RMR.';
+res.textContent='Сбито: '+score+'. Промахов: '+miss+'. '+grade;
+try{localStorage.setItem('s6_flick2',score+'/'+miss);}catch(e){}
+spawn=function(){};}
+box.onclick=function(e){if(e.target===box){miss++;}};
+spawn();
+</script>
+</div></body></html>

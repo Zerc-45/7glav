@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Глава 6</title><link rel="stylesheet" href="style.css"></head><body><div class="wrap">
+<div class="top"><span class="badge">МИНИ-ИГРА · КЛАТЧ-ЧЕЛЛЕНДЖ 1</span></div>
+<h1>1v2: Клатч-челлендж</h1>
+<p>Симуляция клатча: три тактических решения и тест реакции. Счёт тактики сохранится в профиле.</p>
+
+<p>Ты остался один против двоих. Счёт по раундам на грани. Неважно, как ты сюда попал — важно, что будет дальше.</p>
+<p><strong>Раунд 1. 1v2 на Banana.</strong> Ты слышишь шаги: один на входе, один сверху. Что делаешь?</p>
+<div class="btns" id="r1">
+<a class="btn primary" href="#" onclick="return pick(this,1)">Занять глубокую позицию и выждать</a>
+<a class="btn primary" href="#" onclick="return pick(this,2)">Пуш на звук шагов</a>
+<a class="btn primary" href="#" onclick="return pick(this,0)">Смена позиции через катку</a>
+</div>
+<p id="r2" style="display:none"><strong>Раунд 2. 1v2, бомба на точке.</strong> Враг закладывает бомбу. Ты видишь спину одного из них.</p>
+<div class="btns" id="b2" style="display:none">
+<a class="btn primary" href="#" onclick="return pick(this,1)">Дать закладку, убить после дефьюза</a>
+<a class="btn primary" href="#" onclick="return pick(this,2)">Спреить в момент закладки</a>
+<a class="btn primary" href="#" onclick="return pick(this,0)">Ждать, когда отойдут по одному</a>
+</div>
+<p id="r3" style="display:none"><strong>Раунд 3. 1v1, матч-поинт.</strong> Последний враг — тот, кому вы проиграли в начале пути.</p>
+<div class="btns" id="b3" style="display:none">
+<a class="btn primary" href="#" onclick="return pick(this,1)">Танцевать вокруг точки, ломать его ожидание</a>
+<a class="btn primary" href="#" onclick="return pick(this,2)">Занять неожиданную позицию</a>
+<a class="btn primary" href="#" onclick="return pick(this,0)">Выйти напролом, войной</a>
+</div>
+<div id="react" style="display:none">
+<p><strong>Финальный тест:</strong> цель появится в случайном месте. Кликай как можно быстрее. Три попытки.</p>
+<div class="btns"><a class="btn primary" id="startbtn" href="#" onclick="return startTest()">Начать проверку реакции</a></div>
+<div id="box" style="position:relative;height:200px;border:1px solid #444;border-radius:8px;margin:12px 0;display:none">
+<a class="btn primary" id="target" href="#" onclick="return hitTarget()" style="position:absolute;display:none">ВРАГ</a>
+</div>
+<p id="res" style="display:none"></p>
+</div>
+<script>
+var sc=0,step=0;
+function pick(el,v){sc+=v;step++;el.parentElement.style.display='none';
+if(step===1){document.getElementById('r2').style.display='block';document.getElementById('b2').style.display='block';}
+else if(step===2){document.getElementById('r3').style.display='block';document.getElementById('b3').style.display='block';}
+else{document.getElementById('react').style.display='block';}
+return false;}
+var box=document.getElementById('box'),tgt=document.getElementById('target');
+var trials=0,times=[],shown=0,timer=null;
+function startTest(){box.style.display='block';document.getElementById('startbtn').parentElement.style.display='none';nextTarget();return false;}
+function nextTarget(){timer=setTimeout(function(){
+ var x=Math.random()*65+5,y=Math.random()*70+10;
+ tgt.style.left=x+'%';tgt.style.top=y+'%';tgt.style.display='block';shown=Date.now();},700+Math.random()*1100);}
+function hitTarget(){times.push(Date.now()-shown);tgt.style.display='none';clearTimeout(timer);trials++;
+ if(trials<3){nextTarget();}else{finish();}return false;}
+function finish(){var avg=Math.round(times.reduce(function(a,b){return a+b},0)/times.length);
+ var r=document.getElementById('res');r.style.display='block';
+ r.innerHTML='<strong>Клатч-оценка: '+sc+'/6 тактика · средняя реакция '+avg+' мс</strong><br>Результат сохранён.';
+ try{localStorage.setItem('s6_clutch1',String(sc));localStorage.setItem('s6_rt1',String(avg));}catch(e){}}
+</script>
+
+<div class="btns"><a class="btn primary" href="s6_44.html">Дальше по сюжету</a></div>
+</div></body></html>

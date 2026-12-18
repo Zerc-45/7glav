@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Глава 6</title><link rel="stylesheet" href="style.css"></head><body><div class="wrap">
+<div class="top"><span class="badge">МИНИ-ИГРА · РЕАКЦИЯ 2.0</span></div>
+<h1>Замер реакции</h1>
+<p>5 вспышек. Кликай по цели, как только она появится. Тренер замеряет среднее время в миллисекундах.</p><div id="g"></div><p id="res" style="display:none"></p><div class="btns"><a class="btn primary" href="#" onclick="start();return false;">Начать замер</a></div><script>var t0=0,times=[];function start(){document.getElementById('g').innerHTML='Ждём цель...';setTimeout(show,600+Math.random()*1400);}function show(){document.getElementById('g').innerHTML='<a class="btn primary" href="#" onclick="hit();return false;">ЦЕЛЬ!</a>';t0=Date.now();}function hit(){times.push(Date.now()-t0);document.getElementById('g').innerHTML='';if(times.length<5){start();}else{var a=Math.round(times.reduce(function(x,y){return x+y},0)/times.length);var r=document.getElementById('res');r.style.display='block';var t=a<250?'Отлично! Среднее время: '+a+' мс. Топ-уровень.':(a<380?'Нормально. Среднее время: '+a+' мс.':'Медленно: '+a+' мс. Тренер хмурится.');r.innerHTML=t;try{localStorage.setItem('s6_rt3',String(a));}catch(e){}}}</script>
+<div class="btns"><a class="btn primary" href="s6_65.html">К матчу с G2</a>
+</div>
+</div></body></html>

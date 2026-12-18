@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Глава 6</title><link rel="stylesheet" href="style.css"></head><body><div class="wrap">
+<div class="top"><span class="badge">ГЛАВА 6 · РОСТЕР</span></div>
+<h1>Пятое и шестое место</h1>
+<p>У тебя двое пустых стульев в комнате тренировок. Менеджер кладёт на стол две папки.</p>
+<p id="fill-note" class="dim"></p>
+<p><strong>Вариант А — «Kiro»</strong>. 17-летний стажёр из академии Phoenix. Бесплатный, голодный, но сырой. Риск — и возможное чудо.</p>
+<p><strong>Вариант Б — «Twistzz»</strong>. Канадец, трижды топ-5 мира по рейтингу. Выкуп обойдётся в треть бюджета проекта, но уровень не обсуждается.</p>
+<div class="btns">
+<a class="btn primary" href="s6_102.html" onclick="try{localStorage.setItem('s6_5th','kiro')}catch(e){}">Kiro — верим в молодёжь</a>
+<a class="btn primary" href="s6_102.html" onclick="try{localStorage.setItem('s6_5th','twistzz')}catch(e){}">Twistzz — верим в опыт</a>
+</div>
+<script>
+try{var f=localStorage.getItem('s6_rosterfill');
+document.getElementById('fill-note').innerHTML = f==='academy' ? 'По решению совета из s6_93 академия открыла для тебя первую папку первой.' : f==='buyout' ? 'По решению совета из s6_93 Phoenix уже начал переговоры о выкупе — вторая папка толще.' : '';
+}catch(e){}
+</script>
+</div></body></html>

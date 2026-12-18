@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Глава 6</title><link rel="stylesheet" href="style.css"></head><body><div class="wrap">
+<div class="top"><span class="badge">МИНИ-ИГРА</span></div>
+<h1>Психологический чек-ин</h1>
+<p>Психолог Phoenix вызывает тебя на сессию. Пять честных вопросов. Отвечай так, как чувствуешь на самом деле.</p>
+<p id="p1"><strong>1.</strong> Когда я проигрываю, первая мысль — ...</p>
+<div class="btns" id="pb1">
+<a class="btn primary" href="#" onclick="return pq(this,0)">«Я разберусь»</a>
+<a class="btn primary" href="#" onclick="return pq(this,1)">«Я всех подвёл»</a>
+<a class="btn primary" href="#" onclick="return pq(this,2)">«Хочу всё бросить»</a>
+</div>
+<p id="p2" style="display:none"><strong>2.</strong> CS для меня сейчас — это ...</p>
+<div class="btns" id="pb2" style="display:none">
+<a class="btn primary" href="#" onclick="return pq(this,0)">Любовь</a>
+<a class="btn primary" href="#" onclick="return pq(this,1)">Работа</a>
+<a class="btn primary" href="#" onclick="return pq(this,2)">Ловушка</a>
+</div>
+<p id="p3" style="display:none"><strong>3.</strong> Ночью перед турнирами я ...</p>
+<div class="btns" id="pb3" style="display:none">
+<a class="btn primary" href="#" onclick="return pq(this,0)">Сплю нормально</a>
+<a class="btn primary" href="#" onclick="return pq(this,1)">Прокручиваю раунды</a>
+<a class="btn primary" href="#" onclick="return pq(this,2)">Не сплю</a>
+</div>
+<p id="p4" style="display:none"><strong>4.</strong> Если завтра меня заменят, я ...</p>
+<div class="btns" id="pb4" style="display:none">
+<a class="btn primary" href="#" onclick="return pq(this,0)">Пойму</a>
+<a class="btn primary" href="#" onclick="return pq(this,1)">Разочаруюсь</a>
+<a class="btn primary" href="#" onclick="return pq(this,2)">Обрадуюсь</a>
+</div>
+<p id="p5" style="display:none"><strong>5.</strong> Главное, что я хочу через год, — ...</p>
+<div class="btns" id="pb5" style="display:none">
+<a class="btn primary" href="#" onclick="return pq(this,0)">Мейджор</a>
+<a class="btn primary" href="#" onclick="return pq(this,1)">Быть тем, кем горжусь</a>
+<a class="btn primary" href="#" onclick="return pq(this,2)">Покой</a>
+</div>
+<p id="pres" style="display:none"></p>
+<script>
+var s=0,n=0;
+function pq(el,v){s+=v;n++;el.parentNode.style.display='none';
+var ids=['p2','p3','p4','p5'],bs=['pb2','pb3','pb4','pb5'];
+if(n<5){document.getElementById(ids[n-1]).style.display='block';document.getElementById(bs[n-1]).style.display='block';}
+else{var r=document.getElementById('pres');r.style.display='block';
+var t=s<=3?'«Ты в порядке. Устал — но в порядке. Иди и играй».':(s<=7?'«Ты на грани. Тебе нужен не аим-тренажёр, а сон и люди рядом».');
+r.innerHTML='<p><strong>'+t+'</strong></p>';
+try{localStorage.setItem('s6_psy',String(s));}catch(e){}}
+return false;}
+</script>
+<div class="btns"><a class="btn primary" href="s6_98.html">К решению</a></div>
+
+</div></body></html>

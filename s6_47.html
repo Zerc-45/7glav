@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Глава 6</title><link rel="stylesheet" href="style.css"></head><body><div class="wrap">
+<div class="top"><span class="badge">МИНИ-ИГРА · AWP-ДУЭЛЬ</span></div>
+<h1>AWP-дуэль с m0NESY</h1>
+<p>Тренировочная дуэль перед плей-ином. 8 попыток по движущейся цели.</p>
+
+<p>m0NESY отходит в сторону и кивает тебе: — Один на один, AWP. Кто дольше продержится на движущихся мишенях.</p>
+<p>Мишень перемещается каждые 0,8 секунды. У тебя 8 попыток. Попадай.</p>
+<div class="btns"><a class="btn primary" id="startbtn" href="#" onclick="return startAim()">Начать дуэль</a></div>
+<div id="box" style="position:relative;height:220px;border:1px solid #444;border-radius:8px;margin:12px 0;display:none">
+<a class="btn primary" id="target" href="#" onclick="return hit()" style="position:absolute;display:none">AWP</a>
+</div>
+<p id="res" style="display:none"></p>
+<script>
+var box=document.getElementById('box'),tgt=document.getElementById('target');
+var shots=0,hits=0,mover=null;
+function startAim(){box.style.display='block';document.getElementById('startbtn').parentElement.style.display='none';jump();return false;}
+function jump(){var x=Math.random()*60+5,y=Math.random()*70+10;
+ tgt.style.left=x+'%';tgt.style.top=y+'%';tgt.style.display='block';
+ mover=setTimeout(jump,800);}
+function hit(){hits++;shots++;tgt.style.display='none';clearTimeout(mover);
+ if(shots<8){jump();}else{finish();}return false;}
+function finish(){clearTimeout(mover);var r=document.getElementById('res');r.style.display='block';
+ r.innerHTML='<strong>Попаданий: '+hits+'/8</strong> — '+ (hits>=6?'m0NESY аплодирует. Ты выиграл дуэль.':(hits>=4?'Ничья. m0NESY улыбается: «Близко».':'m0NESY смеётся: «Догоняй, капитан».'));
+ try{localStorage.setItem('s6_awp',String(hits));}catch(e){}}
+</script>
+
+<div class="btns"><a class="btn primary" href="s6_48.html">Дальше</a></div>
+</div></body></html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Глава 6</title><link rel="stylesheet" href="style.css"></head><body><div class="wrap">
+<div class="top"><span class="badge">ЧЕТВЕРТЬФИНАЛ</span></div>
+<h1>Карта 1 — развязка</h1>
+<div id="out"></div>
+<p>Серия продолжается. Матч растянут на три карты — как и прогнозировал тренер.</p>
+<script>
+(function(){
+var v='antistrat';try{v=localStorage.getItem('s6_v1')||'antistrat';}catch(e){}
+var t;
+if(v==='antistrat')t='Антистрат сработал: Vitality попадают в ловушки, 13:9. Серия 1:0 в вашу пользу.';
+else if(v==='tempo')t='Темп ломает ZywOo на пологике, 13:11. Серия 1:0 — тяжело, но честно.';
+else t='ropz вытягивает три клатча подряд, 13:10. Серия 1:0 — инициатива сыграла.';
+document.getElementById('out').innerHTML='<p>'+t+'</p>';
+try{localStorage.setItem('s6_qf1','1');}catch(e){}
+})();
+</script>
+<div class="btns"><a class="btn primary" href="s6_84.html">К картам 2–3</a></div>
+
+</div></body></html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Глава 6 — Матч-пойнт</title><link rel="stylesheet" href="style.css"></head><body><div class="wrap">
+<div class="top"><span class="badge">МИНИ-ИГРА · РЕАКЦИЯ</span></div>
+<h1>Матч-пойнт</h1>
+<p>После твоей подстройки счёт — 12:11 в вашу пользу. Последний раунд. Все решения — на тебе.</p>
+<p id="rinfo">Матч-пойнт. Вражеский снайпер в ванне. Твоё окно — доли секунды. Кликни, как только поле станет зелёным.</p>
+<div id="rbox" style="height:180px;background:#22262e;border-radius:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#8a93a6;font-size:16px" onclick="rclk()">Ждать сигнала...</div>
+<div class="btns"><a class="btn primary" href="s6_38.html">Завершить матч</a></div>
+<script>
+var rstate=0,rt=0;
+function rgo(){rstate=1;rt=Date.now();var b=document.getElementById('rbox');b.style.background='#2ea44f';b.style.color='#fff';b.innerHTML='СТРЕЛЯЙ!';}
+setTimeout(rgo,1500+Math.random()*3000);
+function rclk(){if(rstate===0){var b=document.getElementById('rbox');b.innerHTML='Слишком рано! Подождите зелёного.';}
+else if(rstate===1){rstate=2;var ms=Date.now()-rt;var b=document.getElementById('rbox');
+b.innerHTML='Реакция: '+ms+' мс';
+document.getElementById('rinfo').innerHTML=ms<300?'Идеально! Фраг твой. Матч в кармане.':'Медленно. Но раунд всё равно за вами — тиммейты разобрали откат.';
+try{localStorage.setItem('s6_reaction',String(ms))}catch(e){}}}
+</script>
+</div></body></html>

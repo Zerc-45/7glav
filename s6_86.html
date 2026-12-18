@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Глава 6</title><link rel="stylesheet" href="style.css"></head><body><div class="wrap">
+<div class="top"><span class="badge">ПОЛУФИНАЛ</span></div>
+<h1>Финал серии</h1>
+<div id="out"></div>
+<p class="dim">FaZe играют в свою игру: медленные хаосы karrigan, точность broky на AWP.</p>
+<script>
+(function(){
+var c='win';try{c=localStorage.getItem('s6_clutch3')||'win';}catch(e){}
+var t=c==='win'
+?'<p>Клатч 1v4 перевернул карту: 16:14 после овертайма. Дальше Mirage — 2:0, и Phoenix в гранд-финале BLAST.</p>'
+:'<p>Клатч сорвался, Inferno ушёл в овертайм и сгорел — 17:19. Mirage вы тянули 13:11, но карта 3 — Nuke — ускользнула: 10:13. Полуфинал проигран.</p>';
+document.getElementById('out').innerHTML=t;
+try{localStorage.setItem('s6_faze2',c);}catch(e){}
+})();
+</script>
+<div class="btns"><a class="btn primary" href="s6_87.html">Что дальше</a></div>
+
+</div></body></html>

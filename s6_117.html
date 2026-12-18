@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Глава 6</title><link rel="stylesheet" href="style.css"></head><body><div class="wrap">
+<div class="top"><span class="badge">RMR · РЕШАЮЩИЙ МАТЧ</span></div>
+<h1>B8 · Квалификация</h1>
+<p id="cb" class="dim"></p>
+<p>Третий матч. Победитель едет на мейджор. Проигравший — в последний шанс квалификации через open-квалификацию.</p>
+<div class="btns">
+<a class="btn primary" href="s6_118.html" onclick="try{localStorage.setItem('s6_rmr3','win')}catch(e){}">Полная концентрация — квалификация</a>
+<a class="btn primary" href="s6_118.html" onclick="try{localStorage.setItem('s6_rmr3','loss')}catch(e){}">Дать игрокам свободу — риск</a>
+</div>
+<script>
+try{var c=parseInt(localStorage.getItem('s6_rmrclutch')||'3',10);
+var r1=localStorage.getItem('s6_rmr1')||'win';
+var s='Клатч: '+c+'/5.';
+s+=(r1==='win')?' Первый матч выигран.':' Первый матч проигран — счёт в группе напряжённый.';
+document.getElementById('cb').textContent=s;}catch(e){}
+</script>
+</div></body></html>

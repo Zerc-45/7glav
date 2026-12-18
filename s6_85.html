@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Глава 6</title><link rel="stylesheet" href="style.css"></head><body><div class="wrap">
+<div class="top"><span class="badge">МИНИ-ИГРА · КЛАТЧ 1V4</span></div>
+<h1>12:12 — ты один</h1>
+<p>Счёт 12:12 на Inferno. Твоих всех убило. Ты один против четырёх FaZe с дефузом и 20 секундами.</p>
+<p>Правила: у тебя четыре цели. На каждую — тактический выбор, финал — проверка реакции. Две ошибки = клатч проигран.</p>
+<p id="cl"><strong>Цель 1.</strong> Первый соперник на банане. Ты слышишь шаги справа.</p>
+<div class="btns" id="cb">
+<a class="btn primary" href="#" onclick="return ch(this,0)">Ждать его выход</a>
+<a class="btn primary" href="#" onclick="return ch(this,1)">Прыгать в спину</a>
+</div>
+<p id="c2" style="display:none"><strong>Цель 2.</strong> Двое держат дефуз на плэнте.</p>
+<div class="btns" id="cb2" style="display:none">
+<a class="btn primary" href="#" onclick="return ch(this,1)">Навалом на двоих</a>
+<a class="btn primary" href="#" onclick="return ch(this,0)">Флешка и по одному</a>
+</div>
+<p id="c3" style="display:none"><strong>Цель 3.</strong> Последний спрятан на коробке с дефузом.</p>
+<div class="btns" id="cb3" style="display:none">
+<a class="btn primary" href="#" onclick="return ch(this,1)">Смотреть в угол первым</a>
+<a class="btn primary" href="#" onclick="return ch(this,0)">Молчание — вытащить на шум</a>
+</div>
+<p id="c4" style="display:none"><strong>Цель 4.</strong> Финальная проверка — скорость рук. Жми кнопку, когда она станет зелёной.</p>
+<div class="btns" id="cb4" style="display:none">
+<a class="btn primary" id="rtbtn" href="#" onclick="return fire(this)">ФАЙР</a>
+</div>
+<p id="cres" style="display:none"></p>
+<script>
+var miss=0,n=0,t0=0;
+function ch(el,v){n++;if(v)miss++;
+el.parentNode.style.display='none';
+var ids=['c2','c3','c4'],bs=['cb2','cb3','cb4'];
+if(n<3){document.getElementById(ids[n-1]).style.display='block';document.getElementById(bs[n-1]).style.display='block';}
+else if(n===3){document.getElementById('c4').style.display='block';document.getElementById('cb4').style.display='block';
+setTimeout(function(){t0=Date.now();document.getElementById('rtbtn').style.background='#2ea043';},1500);}
+return false;}
+function fire(el){var dt=Date.now()-t0-1500;var r=document.getElementById('cres');r.style.display='block';
+var ok=miss<2&&Math.abs(dt)<600;
+r.innerHTML=(ok?'<strong>КЛАТЧ ВЗЯТ!</strong> Ошибок: '+miss+', реакция: '+Math.abs(dt)+' мс.':'<strong>Клатч сорван.</strong> Ошибок: '+miss+', реакция: '+Math.abs(dt)+' мс.');
+try{localStorage.setItem('s6_clutch3',ok?'win':'lose');localStorage.setItem('s6_rt4',String(Math.abs(dt)));}catch(e){}
+return false;}
+</script>
+<div class="btns"><a class="btn primary" href="s6_86.html">Итог полуфинала</a></div>
+
+</div></body></html>

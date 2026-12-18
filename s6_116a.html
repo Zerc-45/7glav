@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мини-игра</title><link rel="stylesheet" href="style.css"></head><body><div class="wrap">
+<div class="top"><span class="badge">МИНИ-ИГРА · КЛАТЧ-ШУТAOUT</span></div>
+<h1>Клатч 1v2 на Mirage</h1>
+<p>12:12, второй матч RMR, жизнь серии. Пять секторов — выбирай позицию за 2 секунды, иначе соперник прострелит.</p>
+<div style="position:relative;height:220px;background:#0e1420;border-radius:8px" id="box"></div>
+<p id="res"></p>
+<div class="btns"><a class="btn primary" href="s6_117.html">Финал RMR</a></div>
+<script>
+var box=document.getElementById('box'),res=document.getElementById('res');
+var round=0,right=0;
+var labels=['Двор','Мид','Рампа','Яма','Апартаменты'];
+function next(){if(round>=5){end();return;}
+box.innerHTML='';round++;
+var info=document.createElement('p');info.textContent='Раунд '+round+'/5. Выбирай...';
+info.style.cssText='color:#fff;text-align:center;margin-top:12px';box.appendChild(info);
+setTimeout(function(){box.innerHTML='';
+var correct=Math.floor(Math.random()*3);
+for(var i=0;i<3;i++){(function(i){
+var b=document.createElement('button');b.textContent=labels[i];
+b.style.cssText='position:absolute;width:100px;height:44px;left:'+(i*120+20)+'px;top:80px;border-radius:6px;border:none;background:#2b3a52;color:#fff';
+b.onclick=function(){if(i===correct){right++;b.style.background='#2b9d5b';}else{b.style.background='#c33';}
+setTimeout(function(){next();},450);};
+box.appendChild(b);})(i);}},1800);}
+function end(){res.innerHTML='<strong>Угадано позиций: '+right+'/5.</strong> '+(right>=4?'КОММЕНТАТОР: Клатч закрыт! Phoenix выигрывает серию!':(right>=3?'КОММЕНТАТОР: Клатч ушёл — но вы держите бонусный раунд.': 'КОММЕНТАТОР: Клатч проигран. Матч под угрозой.'));
+try{localStorage.setItem('s6_rmrclutch',String(right));}catch(e){}}
+next();
+</script>
+</div></body></html>

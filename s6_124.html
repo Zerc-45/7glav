@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Глава 6 — Подготовка</title><link rel="stylesheet" href="style.css"></head><body><div class="wrap">
+<div class="top"><span class="badge">МИНИ-ИГРА · РАЗБОР ДЕМО</span></div>
+<h1>Разбор демо Spirit</h1>
+<p>ropz разложил на столе четыре ситуации из демок Spirit. Отвечай — от ответов зависит, сколько шансов вы возьмёте в плей-офф.</p>
+<p><strong>1.</strong> donk в пистолетном раунде почти всегда пушит B на Mirage. Что делаете?</p>
+<div class="btns"><a class="btn primary" href="#" onclick="try{localStorage.setItem('s6_prep1','1')}catch(e){}">Заминовать</a><a class="btn primary" href="#" onclick="try{localStorage.setItem('s6_prep1','0')}catch(e){}">Смотреть A-плейн</a><a class="btn primary" href="#" onclick="try{localStorage.setItem('s6_prep1','2')}catch(e){}">Играть темп 4v4</a></div><p id="q2" style="display:none"><strong>2.</strong> Solst ведёт пейк. Его фейк-обход слышен на Catacombs.</p>
+<div class="btns" id="b2" style="display:none">
+<a class="btn primary" href="#" onclick="try{localStorage.setItem('s6_prep2','0')}catch(e){}">Верить ушам</a><a class="btn primary" href="#" onclick="try{localStorage.setItem('s6_prep2','2')}catch(e){}">Дать инфо трекеру</a><a class="btn primary" href="#" onclick="try{localStorage.setItem('s6_prep2','1')}catch(e){}">Играть по минимальной инфе</a></div>
+<p id="q3" style="display:none"><strong>3.</strong> На Anubis Spirit покупает AWP и смок каждый форс-раунд. Почему?</p>
+<div class="btns" id="b3" style="display:none">
+<a class="btn primary" href="#" onclick="try{localStorage.setItem('s6_prep3','0')}catch(e){}">Они богаты</a><a class="btn primary" href="#" onclick="try{localStorage.setItem('s6_prep3','2')}catch(e){}">Защита на агрессивных пиках</a><a class="btn primary" href="#" onclick="try{localStorage.setItem('s6_prep3','0')}catch(e){}">Случайность</a></div>
+<p id="q4" style="display:none"><strong>4.</strong> Финальный вопрос. Их эйс — медленный дефолт с двумя рифлами на пике. Контр?</p>
+<div class="btns" id="b4" style="display:none">
+<a class="btn primary" href="#" onclick="try{localStorage.setItem('s6_prep4','2')}catch(e){}">Агрессивный пик первым</a><a class="btn primary" href="#" onclick="try{localStorage.setItem('s6_prep4','0')}catch(e){}">Стандарт</a><a class="btn primary" href="#" onclick="try{localStorage.setItem('s6_prep4','1')}catch(e){}">Пуш пистолетов</a></div>
+<p id="res" style="display:none"></p>
+<script>
+var s6p=0,s6step=0;
+function vote6p(el,v){s6p+=v;s6step++;el.closest('div').style.display='none';
+if(s6step<4){var q=document.getElementById('q'+(s6step+1)),b=document.getElementById('b'+(s6step+1));
+q.style.display='block';b.style.display='block';}
+else{var r=document.getElementById('res');r.style.display='block';
+r.innerHTML='РОПЗ НАБРАЛ ИТОГ: '+s6p+'/8. '+(s6p>=5?'«Теперь я верю».':'«Нужно пересмотреть демо ещё раз».');
+try{localStorage.setItem('s6_prep',String(s6p));}catch(e){}}
+return false;}
+</script>
+<div class="btns"><a class="btn primary" href="s6_125.html">К матчу с FaZe</a></div></div></body></html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мини-игра</title><link rel="stylesheet" href="style.css"></head><body><div class="wrap">
+<div class="top"><span class="badge">МИНИ-ИГРА · ТАКТИЧЕСКИЙ ЭКЗАМЕН</span></div>
+<h1>Экзамен тактики перед RMR</h1>
+<p>Тренер задаёт 4 ситуации. Правильный ответ зависит от твоего выбранного стиля IGL.</p>
+<p id="q1"><strong>1.</strong> Эко-раунд соперника. 3 игрока с молотовами, 2 пистолетных зумах. Что делаете?</p>
+<div class="btns" id="b1">
+<a class="btn primary" href="#" onclick="return tqa(this,1)">Стек на B, забрать оружие</a>
+<a class="btn primary" href="#" onclick="return tqa(this,0)">Шпрэйд через A-лонг, ждать оружия</a>
+<a class="btn primary" href="#" onclick="return tqa(this,2)">Ретейк без оружия</a>
+</div>
+<p id="q2" style="display:none"><strong>2.</strong> Счёт 12:12, финал RMR. Какой раунд выбираешь?</p>
+<div class="btns" id="b2" style="display:none">
+<a class="btn primary" href="#" onclick="return tqa(this,1)">Заготовленный пуш B с молотовом</a>
+<a class="btn primary" href="#" onclick="return tqa(this,0)">Свободная игра доверия</a>
+<a class="btn primary" href="#" onclick="return tqa(this,2)">Пистолетный фаст</a>
+</div>
+<p id="q3" style="display:none"><strong>3.</strong> Противник 3 раза поймал ваш мид-раунд. Что меняете?</p>
+<div class="btns" id="b3" style="display:none">
+<a class="btn primary" href="#" onclick="return tqa(this,1)">Меняете тайминги и роли</a>
+<a class="btn primary" href="#" onclick="return tqa(this,0)">Идёте на повтор — возможно, повезёт</a>
+<a class="btn primary" href="#" onclick="return tqa(this,2)">Полная смена карты-плана</a>
+</div>
+<p id="q4" style="display:none"><strong>4.</strong> Команда теряет 4 раунда подряд. Какой тайм-аут берёшь?</p>
+<div class="btns" id="b4" style="display:none">
+<a class="btn primary" href="#" onclick="return tqa(this,1)">Спокойный, с разбором конкретных ошибок</a>
+<a class="btn primary" href="#" onclick="return tqa(this,0)">Мотивационный, без разбора</a>
+<a class="btn primary" href="#" onclick="return tqa(this,2)">Резкий, со сменой состава</a>
+</div>
+<p id="res" style="display:none"></p>
+<script>
+var sc=0,step=0;
+function tqa(el,v){sc+=v;step++;el.closest('div').style.display='none';
+var q=document.getElementById('q'+(step+1)),b=document.getElementById('b'+(step+1));
+if(q){q.style.display='block';b.style.display='block';}
+else{var r=document.getElementById('res');r.style.display='block';
+r.innerHTML='<strong>Счёт экзамена: '+sc+'/8.</strong> '+(sc>=6?'ТРЕНЕР: Готов к RMR. Финальная версия тактики принята.':'ТРЕНЕР: Работаем над слабыми местами ещё два дня.');
+try{localStorage.setItem('s6_tactic',String(sc));}catch(e){}}
+return false;}
+</script>
+<div class="btns"><a class="btn primary" href="s6_115.html">RMR · День 1</a></div>
+</div></body></html>

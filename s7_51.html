@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Матч 2 группы</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="scene">
+<div class="container">
+<div class="chapter-tag">ГЛАВА 7 · СЕЗОН ЛЕГЕНД</div>
+<h1>Матч 2 группы</h1>
+
+<p class="narr" id="gl3res"></p>
+<script>
+(function(){
+  var t = getFlag('s7_gl3') || 'm0nesy';
+  var el = document.getElementById('gl3res');
+  if (t === 'm0nesy') el.innerHTML = 'm0NESY не даёт шанса: AWP-дуэль заканчивается 4:1 в его пользу на первых трёх раундах. GamerLegion ломаются психологически. 13:5.';
+  else if (t === 'niko') el.innerHTML = 'NiKo выигрывает дуэль воли. Он читает пушы до того, как соперник их придумал. 13:9, но потеряно два тим-мейта в одном раунде — на грани.';
+  else el.innerHTML = 'Неожиданный угол даёт эффект. GamerLegion не ожидали контр-пика от вашего пятого. 13:8. Но NiKo после матча бросает: «Не доверяй мне эту роль снова — это не мой стиль».';
+})();
+</script>
+<p class="narr">Оба матча в группе выиграны. Остался третий — против коллективной тени всей вашей карьеры.</p>
+<div class="scene-header">PGL Major · Групповой этап · Матч 3</div>
+<div class="dialog">
+<p class="speaker">Тренер</p>
+<p>«Spirit. В группе. Это ещё не плей-офф. Но мир уже назвал это "генеральной репетицией финала"».</p>
+</div>
+<a class="btn primary" href="s7_52.html">Дальше: Spirit в группе</a>
+<script>
+function setFlag(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function getFlag(k){try{return localStorage.getItem(k)}catch(e){return null}}
+</script>
+</body>
+</html>

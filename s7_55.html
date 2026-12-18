@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Группа завершена</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="scene">
+<div class="container">
+<div class="chapter-tag">ГЛАВА 7 · СЕЗОН ЛЕГЕНД</div>
+<h1>Группа завершена</h1>
+
+<p class="narr" id="tores"></p>
+<script>
+(function(){
+  var t = getFlag('s7_to') || 'calm';
+  var el = document.getElementById('tores');
+  if (t === 'calm') el.innerHTML = 'Спокойствие — ваш стиль. Раунд 24 превращается в шахматный поединок: каждый шаг просчитан. Вы выигрываете 13:12.';
+  else if (t === 'chaos') el.innerHTML = 'Хаос против Spirit? Дерзко. Работает наполовину: вы берёте два раунда подряд, но потом donk включает режим «безумца» и снимает вас по одному. 13:15.';
+  else el.innerHTML = 'Доверие к игрокам — смело. NiKo и m0NESY решают сами. Выигрывают 13:11 — и NiKo впервые говорит: «Хорошо, что ты не мешал».';
+})();
+</script>
+<p class="narr">Группа завершена. Твои результаты считаются по-настоящему: <span id="group-summary"></span></p>
+<script>
+(function(){
+  var p1 = getFlag('s7_envyplan') || 'dry';
+  var p3 = getFlag('s7_to') || 'calm';
+  var wins = 0;
+  if (p1 === 'trap') wins++;
+  if (p3 === 'calm' || p3 === 'trust') wins++;
+  var g = wins === 2 ? 'top1' : 'top2';
+  document.getElementById('group-summary').textContent = wins === 2 ? 'первое место в группе' : 'второе место в группе';
+  try{ localStorage.setItem('s7_pggrp', g) }catch(e){}
+})();
+</script>
+<p class="narr">Плей-офф. Жребий: в четвертьфинале против MOUZ, если ты первый; против FaZe, если второй.</p>
+<a class="btn primary" href="s7_56.html">Дальше: четвертьфинал</a>
+<script>
+function setFlag(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function getFlag(k){try{return localStorage.getItem(k)}catch(e){return null}}
+</script>
+</body>
+</html>

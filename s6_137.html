@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Глава 6</title><link rel="stylesheet" href="style.css"></head><body><div class="wrap">
+<div class="top"><span class="badge">ЧЕТВЕРТЬФИНАЛ · ИТОГ</span></div>
+<h1>Финальный свисток</h1>
+<p id="out">Подводим итог...</p>
+<script>
+try{var q=localStorage.getItem('s6_qf');var c=localStorage.getItem('s6_mpf')||'0';
+var s=localStorage.getItem('s6_mps')||'0';
+var good=(q==='split')||((c==='2')&&(s==='1'));
+var o=document.getElementById('out');
+if(good){o.innerHTML='2:1 ПРОТИВ VITALITY. Phoenix в полуфинале мейджора. ZywOo подходит и пожимает руку: «Дуэль ты выиграл. Теперь — докажи это в финале».';
+try{localStorage.setItem('s6_qfres','win');}catch(e){}}
+else{o.innerHTML='1:2. Vitality уходит дальше. Вы вылетаете — но с достоинством и огнём в глазах. ZywOo подходит: «Ты почти дожал. Через год — я жду».';
+try{localStorage.setItem('s6_qfres','loss');}catch(e){}}}catch(e){}
+</script>
+<div class="btns"><a class="btn primary" href="s6_138.html">Полуфинал</a></div></div></body></html>

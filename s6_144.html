@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Глава 6 — Мини-игра</title><link rel="stylesheet" href="style.css"></head><body><div class="wrap">
+<div class="top"><span class="badge">МИНИ-ИГРА · 1V1 ПРОТИВ DONK</span></div>
+
+<h1>Последний раунд Inferno</h1>
+<p>11:11. Выживают двое: ты и donk. Банан или апта — выбор за полсекунды.</p>
+<p><strong>1.</strong> Слышно шаги по ящику. Donk любит пуш через банан с флешкой. Где встречаешь?</p>
+<div class="btns">
+<a class="btn primary" href="#" onclick="try{return voteI(this,2)}catch(e){}">У ямы — на предугадку</a>
+<a class="btn primary" href="#" onclick="try{return voteI(this,0)}catch(e){}">На апте — дать ему банан</a>
+<a class="btn primary" href="#" onclick="try{return voteI(this,1)}catch(e){}">Сафари — перехват сзади</a>
+</div>
+<p id="q2" style="display:none"><strong>2.</strong> Donk на 2 секунды раньше тебя вышел в окно. Реакция.</p>
+<button class="btn primary" id="rtst" style="display:block" onclick="try{startRT()}catch(e){}">НАЧАТЬ РЕАКЦИЮ</button>
+<button class="btn primary" id="tgt" style="display:none" onclick="try{hitRT()}catch(e){}">ЦЕЛЬ!</button>
+<p id="rtres"></p>
+<p id="res" style="display:none"></p>
+<script>
+var s6i=0,s6step=0,rtT=0,rtN=0,rtSum=0;
+function voteI(el,v){s6i+=v;s6step++;el.closest('div').style.display='none';
+if(s6step<2){document.getElementById('q2').style.display='block';document.getElementById('rtst').style.display='block';}
+else{document.getElementById('rtst').style.display='block';}
+return false;}
+function startRT(){var d=1000+Math.random()*2000;document.getElementById('tgt').style.display='none';
+setTimeout(function(){rtT=Date.now();document.getElementById('tgt').style.display='inline-block';},d);}
+function hitRT(){var ms=Date.now()-rtT;rtN++;rtSum+=ms;document.getElementById('tgt').style.display='none';
+var r=document.getElementById('rtres');r.innerHTML='Флик: '+ms+' мс. Попыток: '+rtN+'/3';
+if(rtN>=3){var avg=Math.round(rtSum/3);r.innerHTML+='. Среднее: '+avg+' мс.';
+var res=document.getElementById('res');res.style.display='block';
+var good=(s6i>=1)&&(avg<=450);
+res.innerHTML=good?'ФИНАЛЬНЫЙ 1V1 ВЗЯТ. INFERNO 13:11 — PHOENIX ВПЕРЁДИ.':(s6i>=1?'Позиция была верной, но donk быстрее. INFERNO 11:13 — Spirit впереди.':'Donk угадал твой пик. INFERNO 11:13 — Spirit впереди.');
+try{localStorage.setItem('s6_flick4',String(avg))}catch(e){}
+try{localStorage.setItem('s6_inferno',good?'win':'close')}catch(e){}
+}else{startRT();}}
+</script>
+<div class="btns"><a class="btn primary" href="s6_145.html">Карта 2</a></div>
+</div></body></html>

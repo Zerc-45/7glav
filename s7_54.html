@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>12:12</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="scene">
+<div class="container">
+<div class="chapter-tag">ГЛАВА 7 · СЕЗОН ЛЕГЕНД</div>
+<h1>12:12</h1>
+
+<p class="narr" id="pg1res"></p>
+<script>
+(function(){
+  var t = getFlag('s7_pg1') || 'retake';
+  var el = document.getElementById('pg1res');
+  if (t === 'retake') el.innerHTML = 'Ретейк сработал идеально. Molotov от ropz, рамп-раш от NiKo — 4 фрага, раунд ваш. 8:5. Но Spirit собраны: следующие 4 раунда подряд за ними. 9:9 к концу половины.';
+  else if (t === 'save') el.innerHTML = 'Разумно. Сэкономили, но Spirit вырываются 7:5 → 10:5 за пять раундов. Ваша половина превращается в камбек с 4:8.';
+  else el.innerHTML = 'Фланг — красивая идея, но donk читает его. Тебя убирают за 0.4 секунды. Раунд потерян, но команда научилась: больше не повторит твой фланг. 7:5 → 9:6.';
+})();
+</script>
+<p class="narr">Вторая половина начинается с 9:9 (или худшего счёта). Раунд 24 — матч-пойнт у одной из команд.</p>
+<div class="mini-game">
+<p class="mini-title">🎮 Мини-игра: «Тайм-аут-челлендж»</p>
+<p>12:12. У тебя остался один тайм-аут. Что скажешь команде?</p>
+<a class="btn primary" href="s7_55.html" onclick="setFlag('s7_to','calm')">«Играем спокойно, без геройства. Раунд за раундом»</a>
+<a class="btn primary" href="s7_55.html" onclick="setFlag('s7_to','chaos')">«Идём на тёмную сторону. Мы — Phoenix. Мы не боимся хаоса»</a>
+<a class="btn primary" href="s7_55.html" onclick="setFlag('s7_to','trust')">«Слушай их инстинкт. Я не навязываю план»</a>
+</div>
+<script>
+function setFlag(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function getFlag(k){try{return localStorage.getItem(k)}catch(e){return null}}
+</script>
+</body>
+</html>

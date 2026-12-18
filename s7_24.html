@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Четвертьфинал · Карта 1</title><link rel="stylesheet" href="style.css">
+<style>
+body{font-family:'Segoe UI',Arial,sans-serif;background:#0d1117;color:#e6edf3;max-width:760px;margin:0 auto;padding:20px;line-height:1.65}
+h1{color:#f78166;font-size:1.5em}h2{color:#7ee787;font-size:1.2em}
+.tag{display:inline-block;background:#21262d;color:#8b949e;border-radius:6px;padding:2px 10px;font-size:.8em;margin-right:6px}
+.scene{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:16px;margin:14px 0}
+.dlg{border-left:3px solid #f78166;padding:8px 12px;margin:10px 0;background:#1c2128;border-radius:0 8px 8px 0}
+.dlg b{color:#f78166}.dlg.sys b{color:#58a6ff}.dlg.press b{color:#d2a8ff}
+.choicelist{display:flex;flex-direction:column;gap:10px;margin:18px 0}
+.choice{display:block;background:#1f6feb22;border:1px solid #388bfd;border-radius:10px;padding:12px 16px;color:#e6edf3;text-decoration:none;cursor:pointer;transition:.2s}
+.choice:hover{background:#1f6feb44;transform:translateX(4px)}
+.choice small{display:block;color:#8b949e;margin-top:4px}
+.flag{font-size:.75em;color:#f0883e;background:#f0883e22;border-radius:4px;padding:1px 6px}
+.nav{display:flex;justify-content:space-between;margin-top:24px}
+.btn{background:#238636;color:#fff;border:none;border-radius:8px;padding:10px 18px;text-decoration:none;font-weight:600;cursor:pointer}
+.btn:disabled{opacity:.4}
+.mg{background:#0d1117;border:2px dashed #388bfd;border-radius:12px;padding:18px;margin:16px 0}
+.mg h3{color:#58a6ff;margin-top:0}
+.target{width:60px;height:60px;border-radius:50%;background:radial-gradient(circle,#f85149 30%,#a40e26);position:absolute;cursor:crosshair;box-shadow:0 0 12px #f8514988}
+#arena{position:relative;height:300px;background:#161b22;border-radius:8px;overflow:hidden;border:1px solid #30363d}
+#msg,#stat{color:#8b949e;margin-top:8px;min-height:1.4em}
+.score{color:#7ee787;font-weight:700}
+canvas{display:block;margin:10px auto;background:#0d1117;border:1px solid #30363d;border-radius:8px}
+</style></head><body>
+<div><span class="tag">ГЛАВА 7</span><span class="tag">СЕЗОН ЛЕГЕНД</span><span class="tag">ЧАСТЬ 2</span></div>
+
+<h1>Четвертьфинал: Phoenix vs Vitality</h1>
+<div class="scene">
+<p>Подготовка: <span class="flag" id="pre"></span>. Соперник — Vitality с ZywOo в форме, которую комментаторы называют «третьим рождением».</p>
+<p>Первая карта — Nuke. Счёт на перерыве 6:6. ropz приносит ручку с заметками, NiKo приносит недовольное лицо. ZywOo на AWP уже сделал 14 киллов.</p>
+<div class="dlg"><b>NiKo:</b> Мы теряем карту на одной вещи — их АВПер имеет 70% точности в пики по центру. Надо перестать ходить по центру.</div>
+<div class="dlg sys"><b>Ты (капитан):</b> Хорошо. Тогда у нас три плана.</div>
+</div>
+<h2>План на вторую половину?</h2>
+<div class="choicelist">
+<a class="choice" onclick="set('s7_qf2a','anti_zyw','s7_25.html')">① Анти-ZywOo <small>Каждый раз, когда он открывает AWP, — смоки на его позицию, свет, мгновенный вход с другой стороны. <span class="flag">s7_qf2a=anti_zyw</span></small></a>
+<a class="choice" onclick="set('s7_qf2a','rush','s7_25.html')">② Крайний темп <small>Забыть про ZywOo, бить Vitality по темпу — их подстраховка слабее их агрессии. <span class="flag">s7_qf2a=rush</span></small></a>
+<a class="choice" onclick="set('s7_qf2a','eco','s7_25.html')">③ Жестокая экономика <small>Пусть они потратят гранаты на пустые пики: мы экономим, копим, потом ломаем их бай-цикл. <span class="flag">s7_qf2a=eco</span></small></a>
+</div>
+<script>var p=g('s7_po_pre','?');document.getElementById('pre').textContent={focus:'тихая разминка',hype:'выход на сцену',recon:'разведка демо'}[p]||'?';</script>
+
+<div class="nav"><a class="btn" href="s7_23.html">&larr; Назад</a><a class="btn" href="s7_25.html">Дальше &rarr;</a></div>
+<script>function set(f,v,n){localStorage.setItem(f,v);location.href=n}
+function g(f,d){return localStorage.getItem(f)||d}</script>
+</body></html>

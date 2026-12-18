@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Полуфинал: NaVi</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="scene">
+<div class="container">
+<div class="chapter-tag">ГЛАВА 7 · СЕЗОН ЛЕГЕНД</div>
+<h1>Полуфинал: NaVi</h1>
+
+<div class="scene-header">PGL Major · Полуфинал</div>
+<p class="narr">Оппонент: победитель другой пары. Оказалось — <b>Natus Vincere</b>. Та самая, что дважды пыталась купить m0NESY за четыре оклада.</p>
+<p class="narr">А теперь — против тебя. На LAN. За выход в финал мейджора.</p>
+<div class="dialog">
+<p class="speaker">Комментатор (с трибуны)</p>
+<p>«Мифический мач-ап. Если Phoenix выигрывает, значит NaVi стала тенью, которую сама создала. Если NaVi выигрывает... значит, их операция по подкупу сработала даже без подписи m0NESY».</p>
+</div>
+<div class="mini-game">
+<p class="mini-title">🎮 Мини-игра: «Клатч против NaVi»</p>
+<p>12:12, Nuke, последний раунд. Ты один против двоих.</p>
+<p><b>Выбор позиции:</b></p>
+<div class="btns">
+<a class="btn sm" onclick="setFlag('s7_clutch7','ramp')" href="s7_59.html">Рамп A</a>
+<a class="btn sm" onclick="setFlag('s7_clutch7','heaven')" href="s7_59.html">Хевен</a>
+<a class="btn sm" onclick="setFlag('s7_clutch7','outside')" href="s7_59.html">Аутсайд</a>
+</div>
+</div>
+
+<script>
+function setFlag(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function getFlag(k){try{return localStorage.getItem(k)}catch(e){return null}}
+</script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ancient: 6:6</title>
+<link rel="stylesheet" href="style.css">
+<style>
+:root{--bg:#0f1218;--card:#171c26;--line:#2a3242;--txt:#e8ecf3;--dim:#9aa7bd;--acc:#4f8cff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.6 'Segoe UI',system-ui,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 64px}
+.crumb{color:var(--dim);font-size:13px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+h1{font-size:26px;margin:0 0 16px}
+p{margin:0 0 14px}
+.scene{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:16px 0}
+.note{color:var(--dim);font-size:14px}
+.flag{color:var(--dim);font-size:12px;margin-top:10px}
+.btn{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);color:var(--txt);
+border-radius:12px;padding:14px 16px;margin:10px 0;cursor:pointer;font-size:16px;line-height:1.5;transition:.15s}
+.btn:hover{border-color:var(--acc);background:#1b2230}
+.btn b{display:block;font-size:14px;color:var(--acc);margin-bottom:2px}
+.nav{display:flex;justify-content:space-between;margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+.nav a{color:var(--acc);text-decoration:none;font-size:14px}
+.game{background:#12161f;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:16px 0}
+.target{width:90px;height:90px;border-radius:50%;background:#223;position:absolute;display:none;cursor:pointer;
+box-shadow:0 0 24px #4f8cff66 inset}
+.field{position:relative;height:340px;background:#0b0e14;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.res{margin-top:12px;font-size:18px;font-weight:600}
+.msg{color:var(--dim);font-size:14px;margin-top:6px}
+.gbtn{background:var(--acc);color:#fff;border:none;border-radius:10px;padding:10px 18px;font-size:15px;cursor:pointer;margin:10px 8px 0 0}
+.posbtn{display:inline-block;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 14px;margin:6px 6px 0 0;cursor:pointer;font-size:15px}
+.posbtn:hover{border-color:var(--acc)}
+code{color:#9fd0ff}
+</style>
+</head><body><div class="wrap">
+<div class="crumb">Глава 7 · PGL Major · Финал</div>
+<h1>Ancient: 6:6</h1>
+<div class="scene">
+<p>Первая половина Ancient — 6:6. Перерыв. Бутылки с водой, доска, мел.</p>
+<p>ropz рисует: «donk вырывает B в 70% пушей на этом турнире. sh1ro держит коридор. Что играем?»</p>
+</div>
+<div class="nav"><a href="s7_60.html">&larr; назад</a><span></span><a href="s7_62.html">далее &rarr;</a></div>
+<script>
+const OPTS=[{label:'Агрессия на A — отрежем donk от команды',note:'Дуэлянты идут первыми, NiKo режет фланг',val:'a',nxt:'s7_62.html'},{label:'Структурная оборона — отдаём B, забираем ротации',note:'Ждём на входе, играем от позиций',val:'b',nxt:'s7_62.html'},{label:'Двойной фейк — играем от хаоса',note:'Фейк B, апекс A, всё наоборот',val:'c',nxt:'s7_62.html'}],FLAG='s7_map1b';
+const box=document.getElementById('opts');
+OPTS.forEach((o,i)=>{
+  const b=document.createElement('button');b.className='btn';
+  b.innerHTML='<b> '+'①②③'[i]+' </b>'+o.label+(o.note?'<span class="note" style="display:block">'+o.note+'</span>':'');
+  b.onclick=()=>{localStorage.setItem(FLAG,o.val);location.href=o.nxt;};
+  box.appendChild(b);
+});
+</script>
+</div></body></html>

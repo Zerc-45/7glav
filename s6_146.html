@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Глава 6 — Мини-игра</title><link rel="stylesheet" href="style.css"></head><body><div class="wrap">
+<div class="top"><span class="badge">МИНИ-ИГРА · КЛАТЧ 1V1 · ФЛИКИ</span></div>
+
+<h1>12 секунд на флики</h1>
+<p>12:12 на Mirage. Решающий раунд — твой клатч против donk. AWP, узкий проход, один флик — и всё.</p>
+<p><strong>Правило:</strong> нажми НАЧАТЬ. Как только появится «ЦЕЛЬ!» — жми как можно быстрее. Три попытки. Среднее ниже 450 мс — флик точен.</p>
+<button class="btn primary" onclick="try{startF()}catch(e){}">НАЧАТЬ</button>
+<button class="btn primary" id="ftgt" style="display:none" onclick="try{hitF()}catch(e){}">ЦЕЛЬ!</button>
+<p id="fres"></p>
+<p id="fres2" style="display:none"></p>
+<script>
+var fT=0,fN=0,fSum=0;
+function startF(){var d=800+Math.random()*2200;document.getElementById('ftgt').style.display='none';
+setTimeout(function(){fT=Date.now();document.getElementById('ftgt').style.display='inline-block';},d);}
+function hitF(){var ms=Date.now()-fT;fN++;fSum+=ms;document.getElementById('ftgt').style.display='none';
+var r=document.getElementById('fres');r.innerHTML='Флик: '+ms+' мс. Попыток: '+fN+'/3';
+if(fN>=3){var avg=Math.round(fSum/3);r.innerHTML+='. Среднее: '+avg+' мс.';
+var ok=avg<=450;var r2=document.getElementById('fres2');r2.style.display='block';
+r2.innerHTML=ok?'ФЛИК ЧИСТЫЙ. Donk не успел даже повернуть голову. Клатч взят — 13:12 MIRAGE.':'Donk успел сменить позицию. Mirage 12:13 — Spirit выравнивает счёт.';
+try{localStorage.setItem('s6_flick3',String(avg))}catch(e){}
+try{localStorage.setItem('s6_mirageclutch',ok?'win':'close')}catch(e){}
+}else{startF();}}
+</script>
+<div class="btns"><a class="btn primary" href="s6_147.html">Итог карты 2</a></div>
+</div></body></html>

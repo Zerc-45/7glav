@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Глава 6 — Мини-игра</title><link rel="stylesheet" href="style.css"></head><body><div class="wrap">
+<div class="top"><span class="badge">МИНИ-ИГРА · МАТЧ-ПОЙНТ 1V3</span></div>
+<h1>Один против трёх</h1>
+<p>Твой дефуз, три противника с разных углов. У тебя 12 секунд интуиции.</p>
+<p><strong>1.</strong> Три звука: A-двор, яма, апта. Где ретейк?</p>
+<div class="btns"><a class="btn primary" href="#" onclick="try{localStorage.setItem('s6_mpf','2')}catch(e){}">Через яму</a><a class="btn primary" href="#" onclick="try{localStorage.setItem('s6_mpf','0')}catch(e){}">Через апту</a><a class="btn primary" href="#" onclick="try{localStorage.setItem('s6_mpf','1')}catch(e){}">Дождись дефуза</a></div><p id="q2" style="display:none"><strong>2.</strong> Один снят. Двое в дыму.</p>
+<div class="btns" id="b2" style="display:none">
+<a class="btn primary" href="#" onclick="try{localStorage.setItem('s6_mps','1')}catch(e){}">Бросить HE</a><a class="btn primary" href="#" onclick="try{localStorage.setItem('s6_mps','2')}catch(e){}">Апнуть с флешкой</a><a class="btn primary" href="#" onclick="try{localStorage.setItem('s6_mps','0')}catch(e){}">Идти по огню</a></div>
+<p id="res" style="display:none"></p>
+<script>
+var s6m=0,s6step=0;
+function vote6m(el,v){s6m+=v;s6step++;el.closest('div').style.display='none';
+if(s6step<2){document.getElementById('q2').style.display='block';document.getElementById('b2').style.display='block';}
+else{var r=document.getElementById('res');r.style.display='block';
+r.innerHTML=(s6m>=3?'КЛАТЧ 1V3 ВЗЯТ. 13:12. PHOENIX В ПОЛУФИНАЛЕ.':'КЛАТЧ ПРОИГРАН. Но серия не решена — впереди ещё один раунд.');
+try{localStorage.setItem('s6_qfclutch',String(s6m));}catch(e){}}
+return false;}
+</script>
+<div class="btns"><a class="btn primary" href="s6_137.html">Итог серии</a></div></div></body></html>

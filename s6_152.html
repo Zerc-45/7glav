@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Глава 6 — Solst</title><link rel="stylesheet" href="style.css"></head><body><div class="wrap">
+<div class="top"><span class="badge">ГРАНД-ФИНАЛ · РАЗДЕВАЛКА</span></div>
+
+<h1>Кивок</h1>
+<p id="sens">Раздевалка. Spirit уходит мимо. Solst задерживается — и кивает тебе.</p>
+<script>
+try{var f=localStorage.getItem('s6_final');var p=document.getElementById('sens');
+if(f==='win')p.innerHTML='Ты чемпион, он проиграл — но кивок честный. Он знает, что ты знаешь.';
+else p.innerHTML='Он проиграл, ты — нет. Но кивок между вами понятен обоим.';
+}catch(e){}
+</p>
+<div class="btns">
+<a class="btn primary" href="s6_153.html" onclick="try{localStorage.setItem('s6_sens','hand')}catch(e){}">Пожать руку</a>
+<a class="btn primary" href="s6_153.html" onclick="try{localStorage.setItem('s6_sens','nod')}catch(e){}">Просто кивнуть в ответ</a>
+<a class="btn primary" href="s6_153.html" onclick="try{localStorage.setItem('s6_sens','ask')}catch(e){}">«Менеджер. Расскажи всё прессе»</a>
+</div>
+</div></body></html>

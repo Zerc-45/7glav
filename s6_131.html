@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Глава 6 — Мини-игра</title><link rel="stylesheet" href="style.css"></head><body><div class="wrap">
+<div class="top"><span class="badge">МИНИ-ИГРА · КЛАТЧ 1V2</span></div>
+<h1>Решающий раунд</h1>
+<p>Ты один против двух NaVi. A-плейн, 20 секунд, дефуз в пистолете. Каждый выбор — секунды жизни.</p>
+<p><strong>1.</strong> С чего начнёшь?</p>
+<div class="btns"><a class="btn primary" href="#" onclick="try{localStorage.setItem('s6_mjcl1','1')}catch(e){}">Проверить трап</a><a class="btn primary" href="#" onclick="try{localStorage.setItem('s6_mjcl1','2')}catch(e){}">Бросить молли на синий</a><a class="btn primary" href="#" onclick="try{localStorage.setItem('s6_mjcl1','0')}catch(e){}">Апнуть на рампу</a></div><p id="q2" style="display:none"><strong>2.</strong> Ты выцепил одного на рампе. Второй в смоке.</p>
+<div class="btns" id="b2" style="display:none">
+<a class="btn primary" href="#" onclick="try{localStorage.setItem('s6_mjcl2','0')}catch(e){}">Идти прямо</a><a class="btn primary" href="#" onclick="try{localStorage.setItem('s6_mjcl2','2')}catch(e){}">Фейк-звук шагов, обойти сзади</a><a class="btn primary" href="#" onclick="try{localStorage.setItem('s6_mjcl2','1')}catch(e){}">Ждать дефуза</a></div>
+<p id="res" style="display:none"></p>
+<script>
+var s6c=0,s6step=0;
+function vote6c(el,v){s6c+=v;s6step++;el.closest('div').style.display='none';
+if(s6step<2){document.getElementById('q2').style.display='block';document.getElementById('b2').style.display='block';}
+else{var r=document.getElementById('res');r.style.display='block';
+r.innerHTML=(s6c>=3?'КЛАТЧ ВЗЯТ. 13:12. Трибуны взрываются.':'КЛАТЧ ПРОИГРАН. Но серия ещё не решена.');
+try{localStorage.setItem('s6_majclutch',String(s6c));}catch(e){}}
+return false;}
+</script>
+<div class="btns"><a class="btn primary" href="s6_132.html">Итог группы</a></div></div></body></html>

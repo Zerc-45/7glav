@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Письмо ESIC</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="scene">
+<div class="container">
+<div class="chapter-tag">ГЛАВА 7 · СЕЗОН ЛЕГЕНД</div>
+<h1>Письмо ESIC</h1>
+
+<p class="narr">15:47. На почту падает письмо с домена esic. Вложение: 47 страниц.</p>
+<div class="letter">
+<p class="letter-head">ESIC — Ethical Standing Inquiry</p>
+<p>«В продолжении дела по утечке данных (материалы от декабря) обнаружены новые обстоятельства. Аналитик М. в сотрудничестве с третьим лицом на этапе июня–сентября передавал не только тактические данные, но и защищённые персональные данные игроков: адреса проживания, распорядки дня, медицинские записи о травмах».</p>
+<p>«Просим дать показания в качестве свидетеля. Возможен статус конфиденциальности. Срок ответа: 10 дней».</p>
+</div>
+<p class="narr">Медицинские записи. Это уже не тактика. Это жизни. И где-то за спиной Spirit — покупатель, который за всё это заплатил.</p>
+<div class="choices">
+<p class="hint">Что делаешь с письмом?</p>
+<a class="btn primary" href="s7_46.html" onclick="setFlag('s7_esic','testify')">Согласиться на показания — с полной конфиденциальностью</a>
+<a class="btn primary" href="s7_46.html" onclick="setFlag('s7_esic','talk')">Сначала поговорить с Solst — он знает, кто платил</a>
+<a class="btn primary" href="s7_46.html" onclick="setFlag('s7_esic','delay')">Отложить письмо — до конца мейджора</a>
+</div>
+<script>
+function setFlag(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function getFlag(k){try{return localStorage.getItem(k)}catch(e){return null}}
+</script>
+</body>
+</html>

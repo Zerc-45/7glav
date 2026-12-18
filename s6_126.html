@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Глава 6</title><link rel="stylesheet" href="style.css"></head><body><div class="wrap">
+<div class="top"><span class="badge">ГРУППА B · МАТЧ 1</span></div>
+<h1>Итог: FaZe</h1>
+<p id="out">Решение принято — исход решает история.</p>
+<script>
+try{var c=localStorage.getItem('s6_majg1');
+var o=document.getElementById('out');
+if(c==='rush')o.innerHTML='Двойной пик сработал: 3 раунда подряд, 13:10, 1:0 в серии. Твиттер пишет «PHOENIX ARE BACK».';
+else if(c==='fake')o.innerHTML='Фейк на нижний — шайба karrigan повернулась: 13:11, 1:0!';
+else o.innerHTML='Медленный пайп дал два фрага на инфо, но karrigan перепрочитал вас: 11:13, 0:1. Будет сложно.';
+var res=(c==='rush'||c==='fake')?'win':'loss';
+try{localStorage.setItem('s6_majg1res',res);}catch(e){}}catch(e){}
+</script>
+<div class="btns"><a class="btn primary" href="s6_127.html">Дальше</a></div></div></body></html>

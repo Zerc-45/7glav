@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Четвертьфинал</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="scene">
+<div class="container">
+<div class="chapter-tag">ГЛАВА 7 · СЕЗОН ЛЕГЕНД</div>
+<h1>Четвертьфинал</h1>
+
+<div class="scene-header" id="qf-header"></div>
+<script>
+(function(){
+  var g = getFlag('s7_pggrp') || 'top2';
+  document.getElementById('qf-header').textContent = 'PGL Major · Четвертьфинал · ' + (g === 'top1' ? 'MOUZ' : 'FaZe');
+})();
+</script>
+<p class="narr" id="qf-intro"></p>
+<script>
+(function(){
+  var g = getFlag('s7_pggrp') || 'top2';
+  var el = document.getElementById('qf-intro');
+  el.innerHTML = g === 'top1'
+    ? 'MOUZ. Молодая, голодная, без страха. Их капитан — бывший стажёр FaZe, который знает каждую систему karrigan. Опасно тем, что они не боятся.'
+    : 'FaZe. Снова. karrigan смотрит на тебя через арену так, будто это пятый финал подряд. И он знает: вы сыграли с ними полтора раза, а они — четырнадцать. На ошибках учатся те, кто проигрывает чаще.';
+})();
+</script>
+<div class="dialog">
+<p class="speaker">m0NESY (тихо, перед матчем)</p>
+<p>«Слушай. NaVi написали ещё раз. "После мейджора". Я сказал: после мейджора. Может быть».</p>
+</div>
+<p class="narr">Он не спросил. Он оставил дверь приоткрытой. Это не угроза. Это предупреждение.</p>
+<div class="choices">
+<p class="hint">Как реагируешь прямо сейчас?</p>
+<a class="btn primary" href="s7_57.html" onclick="setFlag('s7_m0n2','open')">«Дверь открыта. Я не удерживаю никого страхом»</a>
+<a class="btn primary" href="s7_57.html" onclick="setFlag('s7_m0n2','challenge')">«Если финал проиграем — пересмотри своё решение заново»</a>
+<a class="btn primary" href="s7_57.html" onclick="setFlag('s7_m0n2','silent')">Молчание. Просто кивок.</a>
+</div>
+<script>
+function setFlag(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function getFlag(k){try{return localStorage.getItem(k)}catch(e){return null}}
+</script>
+</body>
+</html>

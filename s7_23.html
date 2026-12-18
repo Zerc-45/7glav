@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Катовице · Сетка плей-офф</title><link rel="stylesheet" href="style.css">
+<style>
+body{font-family:'Segoe UI',Arial,sans-serif;background:#0d1117;color:#e6edf3;max-width:760px;margin:0 auto;padding:20px;line-height:1.65}
+h1{color:#f78166;font-size:1.5em}h2{color:#7ee787;font-size:1.2em}
+.tag{display:inline-block;background:#21262d;color:#8b949e;border-radius:6px;padding:2px 10px;font-size:.8em;margin-right:6px}
+.scene{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:16px;margin:14px 0}
+.dlg{border-left:3px solid #f78166;padding:8px 12px;margin:10px 0;background:#1c2128;border-radius:0 8px 8px 0}
+.dlg b{color:#f78166}.dlg.sys b{color:#58a6ff}.dlg.press b{color:#d2a8ff}
+.choicelist{display:flex;flex-direction:column;gap:10px;margin:18px 0}
+.choice{display:block;background:#1f6feb22;border:1px solid #388bfd;border-radius:10px;padding:12px 16px;color:#e6edf3;text-decoration:none;cursor:pointer;transition:.2s}
+.choice:hover{background:#1f6feb44;transform:translateX(4px)}
+.choice small{display:block;color:#8b949e;margin-top:4px}
+.flag{font-size:.75em;color:#f0883e;background:#f0883e22;border-radius:4px;padding:1px 6px}
+.nav{display:flex;justify-content:space-between;margin-top:24px}
+.btn{background:#238636;color:#fff;border:none;border-radius:8px;padding:10px 18px;text-decoration:none;font-weight:600;cursor:pointer}
+.btn:disabled{opacity:.4}
+.mg{background:#0d1117;border:2px dashed #388bfd;border-radius:12px;padding:18px;margin:16px 0}
+.mg h3{color:#58a6ff;margin-top:0}
+.target{width:60px;height:60px;border-radius:50%;background:radial-gradient(circle,#f85149 30%,#a40e26);position:absolute;cursor:crosshair;box-shadow:0 0 12px #f8514988}
+#arena{position:relative;height:300px;background:#161b22;border-radius:8px;overflow:hidden;border:1px solid #30363d}
+#msg,#stat{color:#8b949e;margin-top:8px;min-height:1.4em}
+.score{color:#7ee787;font-weight:700}
+canvas{display:block;margin:10px auto;background:#0d1117;border:1px solid #30363d;border-radius:8px}
+</style></head><body>
+<div><span class="tag">ГЛАВА 7</span><span class="tag">СЕЗОН ЛЕГЕНД</span><span class="tag">ЧАСТЬ 2</span></div>
+
+<h1>Сетка плей-офф IEM Katowice</h1>
+<div class="scene">
+<p>Твой итог группы: <span class="score" id="grp"></span></p>
+<p>Spodek полон до отказа: 11 000 человек, дым, крики с верхних ярусов. На табло сетки — имена, от которых мурашки: Vitality, FaZe, Spirit, NaVi.</p>
+<div class="dlg press"><b>HLTV:</b> Phoenix — самая молодая команда плей-офф. Смогут ли они пройти путь, который они начали год назад с нулевой позиции?</div>
+<div class="dlg"><b>solst:</b> (шепчет, глядя на табло) Мы встретимся. Вопрос только — в полуфинале или раньше.</div>
+</div>
+<h2>Что делает капитан за 20 минут до четвертьфинала?</h2>
+<div class="choicelist">
+<a class="choice" onclick="set('s7_po_pre','focus','s7_24.html')">① Тихая разминка <small>Никаких интервью, полная концентрация. Минус — не слышно, что говорят пресса и трибуны. <span class="flag">s7_po_pre=focus</span></small></a>
+<a class="choice" onclick="set('s7_po_pre','hype','s7_24.html')">② Вынести на сцену <small>Показать трибунам лицо команды, забрать энергию зала. Риск: лишние эмоции перед боем. <span class="flag">s7_po_pre=hype</span></small></a>
+<a class="choice" onclick="set('s7_po_pre','recon','s7_24.html')">③ Разведка противника <small>Заглянуть в демки соперника ещё раз в поисках того, что упустил ropz. <span class="flag">s7_po_pre=recon</span></small></a>
+</div>
+<script>document.getElementById('grp').textContent=g('s7_kat_grp','?');</script>
+
+<div class="nav"><a class="btn" href="s7_22.html">&larr; Назад</a><a class="btn" href="s7_24.html">Дальше &rarr;</a></div>
+<script>function set(f,v,n){localStorage.setItem(f,v);location.href=n}
+function g(f,d){return localStorage.getItem(f)||d}</script>
+</body></html>

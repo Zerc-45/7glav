@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Глава 6 — Итог</title><link rel="stylesheet" href="style.css"></head><body><div class="wrap">
+<div class="top"><span class="badge">ГРАНД-ФИНАЛ · ИТОГ СЕРИИ</span></div>
+
+<h1>Серия решена</h1>
+<p id="final">Подводим счёт по картам.</p>
+<script>
+try{var i=localStorage.getItem('s6_inferno')==='win';
+var m=localStorage.getItem('s6_mirage')==='win';
+var n=localStorage.getItem('s6_nukeclutch')==='win';
+var wins=(i?1:0)+(m?1:0)+(n?1:0);
+var r=document.getElementById('final');
+if(wins>=2){r.innerHTML='PHOENIX — ЧЕМПИОН МЕЙДЖОРА. Серия '+wins+':'+(3-wins)+'. donk не верит, sh1ro снимает наушники, Solst смотрит в пол.';
+try{localStorage.setItem('s6_final','win')}catch(e){}
+try{localStorage.setItem('ach_major','1')}catch(e){}
+}else{r.innerHTML='Spirit берёт серию. Но вы дошли до гранд-финала мейджора за один сезон — об этом будут говорить годами.';
+try{localStorage.setItem('s6_final','close')}catch(e){}}
+}catch(e){}
+</script>
+<div class="btns"><a class="btn primary" href="s6_151.html">Дальше</a></div>
+</div></body></html>

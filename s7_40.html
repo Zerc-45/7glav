@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Вопрос</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="scene">
+<div class="container">
+<div class="chapter-tag">ГЛАВА 7 · СЕЗОН ЛЕГЕНД</div>
+<h1>Вопрос</h1>
+
+<p class="narr">Понедельник, 07:12. Ты ещё не проснулся, как ожил телефон. m0NESY.</p>
+<div class="dialog">
+<p class="speaker">m0NESY</p>
+<p>«Слушай. Мне позвонил агент. NaVi предлагает контракт. Четыре оклада. Гарантированный старт на всех ивентах. И... срок до пятницы».</p>
+</div>
+<p class="narr">Тот самый m0NESY, который в 04:00 звонил тебе после мейджора. Который сказал: «Этот проект — не про один трофей».</p>
+<div class="dialog">
+<p class="speaker">m0NESY</p>
+<p>«Я не хочу уходить. Но хочу, чтобы ты знал всё. Скажи мне одну вещь, и я решу. Ты веришь в этот проект?»</p>
+</div>
+<div class="choices">
+<p class="hint">Что ты ответишь?</p>
+<a class="btn primary" href="s7_41.html" onclick="setFlag('s7_m0nesy','believe')">«Верю. И докажу делом — к апрелю мы на вершине рейтинга»</a>
+<a class="btn primary" href="s7_41.html" onclick="setFlag('s7_m0nesy','honest')">«Правда в том, что у нас дыры в бюджете. Врать не буду»</a>
+<a class="btn primary" href="s7_41.html" onclick="setFlag('s7_m0nesy','free')">«Решение твоё. Я никого не держу силой»</a>
+</div>
+<script>
+function setFlag(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function getFlag(k){try{return localStorage.getItem(k)}catch(e){return null}}
+</script>
+</body>
+</html>

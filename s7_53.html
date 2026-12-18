@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spirit: карта</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="scene">
+<div class="container">
+<div class="chapter-tag">ГЛАВА 7 · СЕЗОН ЛЕГЕНД</div>
+<h1>Spirit: карта</h1>
+
+<p class="narr">Карта: Ancient. Твоя лучшая в сезоне. Первая половина — 7:5 в вашу пользу.</p>
+<p class="narr">Второй пистолетный раунд. Spirit делают неожиданное: двойной пуш на A через смоки. Твоя команда разбросана.</p>
+<div class="choices">
+<p class="hint">Реакция в 10 секунд:</p>
+<a class="btn primary" href="s7_54.html" onclick="setFlag('s7_pg1','retake')">Ретейк-колл с мгновенным сгруппированием на пленте</a>
+<a class="btn primary" href="s7_54.html" onclick="setFlag('s7_pg1','save')">Отдать раунд и сохранить экономику на следующий</a>
+<a class="btn primary" href="s7_54.html" onclick="setFlag('s7_pg1','flank')">Разорвать пуш флангом — но рискуешь в одиночку</a>
+</div>
+<script>
+function setFlag(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function getFlag(k){try{return localStorage.getItem(k)}catch(e){return null}}
+</script>
+</body>
+</html>

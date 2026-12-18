@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Мини-игра: Клатч 1v3 на 12:12</title><link rel="stylesheet" href="style.css">
+<style>
+body{font-family:'Segoe UI',Arial,sans-serif;background:#0d1117;color:#e6edf3;max-width:760px;margin:0 auto;padding:20px;line-height:1.65}
+h1{color:#f78166;font-size:1.5em}h2{color:#7ee787;font-size:1.2em}
+.tag{display:inline-block;background:#21262d;color:#8b949e;border-radius:6px;padding:2px 10px;font-size:.8em;margin-right:6px}
+.scene{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:16px;margin:14px 0}
+.dlg{border-left:3px solid #f78166;padding:8px 12px;margin:10px 0;background:#1c2128;border-radius:0 8px 8px 0}
+.dlg b{color:#f78166}.dlg.sys b{color:#58a6ff}.dlg.press b{color:#d2a8ff}
+.choicelist{display:flex;flex-direction:column;gap:10px;margin:18px 0}
+.choice{display:block;background:#1f6feb22;border:1px solid #388bfd;border-radius:10px;padding:12px 16px;color:#e6edf3;text-decoration:none;cursor:pointer;transition:.2s}
+.choice:hover{background:#1f6feb44;transform:translateX(4px)}
+.choice small{display:block;color:#8b949e;margin-top:4px}
+.flag{font-size:.75em;color:#f0883e;background:#f0883e22;border-radius:4px;padding:1px 6px}
+.nav{display:flex;justify-content:space-between;margin-top:24px}
+.btn{background:#238636;color:#fff;border:none;border-radius:8px;padding:10px 18px;text-decoration:none;font-weight:600;cursor:pointer}
+.btn:disabled{opacity:.4}
+.mg{background:#0d1117;border:2px dashed #388bfd;border-radius:12px;padding:18px;margin:16px 0}
+.mg h3{color:#58a6ff;margin-top:0}
+.target{width:60px;height:60px;border-radius:50%;background:radial-gradient(circle,#f85149 30%,#a40e26);position:absolute;cursor:crosshair;box-shadow:0 0 12px #f8514988}
+#arena{position:relative;height:300px;background:#161b22;border-radius:8px;overflow:hidden;border:1px solid #30363d}
+#msg,#stat{color:#8b949e;margin-top:8px;min-height:1.4em}
+.score{color:#7ee787;font-weight:700}
+canvas{display:block;margin:10px auto;background:#0d1117;border:1px solid #30363d;border-radius:8px}
+</style></head><body>
+<div><span class="tag">ГЛАВА 7</span><span class="tag">СЕЗОН ЛЕГЕНД</span><span class="tag">ЧАСТЬ 2</span></div>
+
+<h1>Мини-игра: клатч 1v3 против FaZe</h1>
+<div class="scene"><p>Счёт 12:12. Ты один против broky, ropz (уже ушёл в FaZe? нет — ropz у тебя; против тебя broky, frozen и rain). Флагом остаётся только твой выбор: <b>позиция и темп.</b></p></div>
+<div class="mg">
+<h3>Шаг 1. Позиция</h3>
+<p>Выбери, где начинаешь клатч.</p>
+<div class="choicelist">
+<a class="choice" onclick="pick('con')">① Кони — окно на верх <small>Классика: длинный коридор, простреливаемое окно.</small></a>
+<a class="choice" onclick="pick('plat')">② Плата — под вестибюлем <small>Тихая позиция, но их молли сюда сильнее.</small></a>
+<a class="choice" onclick="pick('ramp')">③ Рампа — под апшот <small>Риск сильнее, но с сюрпризом для их флеша.</small></a>
+</div>
+<p id="pos" style="font-weight:700">—</p>
+</div>
+<div class="mg">
+<h3>Шаг 2. Реакция</h3>
+<p>После выбора позиции появятся три врага — на каждого от 1.8 секунды. Успеешь — зачёт.</p>
+<div id="arena"><div class="target" id="t" style="left:40%;top:40%"></div></div>
+<p id="stat">Выбери позицию.</p>
+<p id="msg"></p>
+</div>
+<script>
+var picked=null,t=document.getElementById('t'),stat=document.getElementById('stat'),msg=document.getElementById('msg'),arena=document.getElementById('arena');
+function pick(p){picked=p;document.getElementById('pos').textContent={con:'Кони — простреливаемое окно',plat:'Плата — тихая позиция',ramp:'Рампа — апшот'}[p];localStorage.setItem('s7_clutch5_pos',p);start();}
+function start(){msg.innerHTML='';stat.textContent='Раунд 1 из 3.';spawn();}
+function spawn(){if(!picked)return;var r=arena.getBoundingClientRect();t.style.left=(20+Math.random()*60)+'%';t.style.top=(20+Math.random()*60)+'%';t.style.opacity=0;setTimeout(function(){if(!picked)return;t.style.opacity=1;var t0=performance.now();t.onmousedown=function(){var d=performance.now()-t0;msg.innerHTML='✓ Убил за '+d.toFixed(0)+' мс.';t.onmousedown=null;round++;if(round>=3)fin();else{stat.textContent='Раунд '+(round+1)+' из 3.';spawn();}};setTimeout(function(){if(t.onmousedown){msg.innerHTML='✕ Не успел. '+picked==='ramp'?'Флеш на рампе не сработал.':picked==='plat'?'Молли накрыл плату.':'Прочитали кони.';t.onmousedown=null;round++;if(round>=3)fin();else{stat.textContent='Раунд '+(round+1)+' из 3.';spawn();}}},1800);},400+Math.random()*500);}
+var round=0;
+function fin(){var k=0;var n=3-round;var bonus={con:0,plat:0,ramp:1}[picked];var ok=(round>=2)||picked==='ramp'&&round>=2;localStorage.setItem('s7_clutch5',ok?'win':'loss');stat.textContent='Итог клатча: '+(ok?'выигран':'проигран')+'.';msg.innerHTML=ok?'<b class="score">12:13 — Phoenix забирает полуфинал.</b>':'<b style="color:#f85149">Клатч не сработал — но серия ещё жива.</b>';setTimeout(function(){location.href='s7_29.html';},1800);}
+</script>
+
+<div class="nav"><a class="btn" href="s7_27.html">&larr; Назад</a><a class="btn" href="s7_29.html">Дальше &rarr;</a></div>
+<script>function set(f,v,n){localStorage.setItem(f,v);location.href=n}
+function g(f,d){return localStorage.getItem(f)||d}</script>
+</body></html>

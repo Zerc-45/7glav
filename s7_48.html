@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Envy: карта 1</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="scene">
+<div class="container">
+<div class="chapter-tag">ГЛАВА 7 · СЕЗОН ЛЕГЕНД</div>
+<h1>Envy: карта 1</h1>
+
+<p class="narr">Первая карта. Ancient. Счёт 0:0. Зрители сдержанно гудят.</p>
+<p class="narr" id="envy-result"></p>
+<script>
+(function(){
+  var p = getFlag('s7_envyplan') || 'dry';
+  var el = document.getElementById('envy-result');
+  if (p === 'dry') el.innerHTML = 'Сухой CS работает ровно до 9:9. Потом Envy ломают вас одной простой фишкой — жёсткий рамп-раш на B, и вы в панике теряете два раунда подряд. Итог: 9:13.';
+  else if (p === 'agro') el.innerHTML = 'Ваша агрессия сначала даёт эффект — 6:2. Потом Envy перестраиваются и ловят вас на переагре. 11:13. Близко, но не то.';
+  else el.innerHTML = 'Ловушки срабатывают идеально. Envy ждут быстрых пушей, а вы раз за разом переворачиваете темп. 13:7. Первая карта ваша.';
+})();
+</script>
+<p class="narr">Вторая карта. Inferno. Envy переходят в тотальную агрессию.</p>
+<div class="mini-game">
+<p class="mini-title">🎮 Мини-игра: «Клатч 1v2»</p>
+<p>Раунд 24. Ты один против двоих на Inferno. Матч-пойнт у тебя: 12:11. Нужно дефузить C4 и отыграть двоих.</p>
+<p><b>Шаг 1 — тактика:</b> где занимаешь позицию?</p>
+<a class="btn primary" href="s7_49.html" onclick="setFlag('s7_clutch6','key')">Ключ-слот — контроль прохода на плент</a>
+<a class="btn primary" href="s7_49.html" onclick="setFlag('s7_clutch6','balcony')">Балкон — обзор с высоты</a>
+<a class="btn primary" href="s7_49.html" onclick="setFlag('s7_clutch6','cata')">Катакомбы — внезапный угол с фланга</a>
+</div>
+<script>
+function setFlag(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function getFlag(k){try{return localStorage.getItem(k)}catch(e){return null}}
+</script>
+</body>
+</html>

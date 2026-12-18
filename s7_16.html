@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ГЛАВА 7 | s7_16.html</title>
+<link rel="stylesheet" href="style.css">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#0b0f17;color:#e8eef7;font:16px/1.65 'Segoe UI',Arial,sans-serif}
+.page{max-width:760px;margin:0 auto;padding:28px 20px 60px}
+.crumbs{color:#7f93b5;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 6px}
+h1{font-size:26px;line-height:1.25;margin:0 0 14px}
+h2{font-size:20px;margin:22px 0 8px}
+p{margin:10px 0}
+.chat{margin:12px 0;padding:12px 14px;background:#111a2b;border:1px solid #223352;border-radius:12px}
+.chat b{color:#9cc2ff}
+.choice{display:block;width:100%;margin:8px 0;padding:12px 16px;text-align:left;background:#16233c;color:#e8eef7;border:1px solid #2c4470;border-radius:12px;cursor:pointer;font-size:15px}
+.choice:hover{background:#1e3255}
+.nav{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
+.btn{padding:11px 18px;border-radius:12px;border:1px solid #2c4470;color:#e8eef7;background:#16233c;text-decoration:none;font-size:15px;cursor:pointer}
+.btn.primary{background:#2b6cff;border-color:#2b6cff}
+.btn:disabled{opacity:.45;cursor:default}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;background:#1a2a47;border:1px solid #2c4470;color:#9cc2ff;font-size:12px;margin:0 6px 8px 0}
+.game{padding:14px;background:#101a2e;border:1px solid #2c4470;border-radius:12px;margin:14px 0}
+.gres{font-weight:700;color:#8fe3a8;margin-top:10px}
+.flashbox{position:relative;height:190px;background:#05070d;border:1px solid #223352;border-radius:12px;overflow:hidden}
+.flash{position:absolute;width:64px;height:64px;border-radius:50%;background:#e11d48;display:none;cursor:pointer}
+small{color:#7f93b5}
+</style>
+</head><body>
+<main class="page">
+<p class="crumbs">ГЛАВА 7 · СЕЗОН ЛЕГЕНД · ЧАСТЬ 1</p>
+<h1>Последствия</h1>
+
+<div class="game"><small>Твой выбор: <b id="s2">—</b></small></div>
+<p><b>Если «witness»:</b> Solst идёт в ESIC. Через две недели — официальный пресс-релиз: пожизненный бан менеджеру, расследование трёх команд. Твит Solst: «Я был слаб. Теперь я — свидетель». 90 тыс. лайков. Твоя репутация честного проекта укрепляется.</p>
+<p><b>Если «protect»:</b> Solst остаётся в тени. Дело закрывается частично. Но donk знает правду и теперь может использовать её в любой момент — как рычаг против Phoenix.</p>
+<p><b>Если «verify»:</b> ты видишь документы своими глазами. Среди имён в списках покупателей — <b>одна из топ-4 организаций мира</b>. Не Spirit. Хуже.</p>
+<p>Вне зависимости от ветки, сезон продолжается: впереди IEM Katowice — защита титула.</p>
+
+
+<div class="nav"><a class="btn ghost" href="s7_15.html">&#8592; Назад</a><a class="btn primary" href="s7_17.html">Далее &#8594;</a></div>
+</main>
+<script>
+function save(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+(function(){var v=get('s7_solst2');var m={'witness':'Solst идёт в ESIC как свидетель','protect':'ты защищаешь Solst','verify':'ты сначала видел документы'};document.getElementById('s2').textContent=m[v]||'—';})();
+</script>
+</body></html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Реакция состава</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="scene">
+<div class="container">
+<div class="chapter-tag">ГЛАВА 7 · СЕЗОН ЛЕГЕНД</div>
+<h1>Реакция состава</h1>
+
+<p class="narr">Выбор сделан. NiKo молчит ровно три секунды — его «три секунды молчания» все знают и боятся.</p>
+<p class="narr" id="transfer-reaction"></p>
+<script>
+(function(){
+  var t = getFlag('s7_transfer') || 'keep';
+  var el = document.getElementById('transfer-reaction');
+  if (t === 'keo') el.innerHTML = '«Keo? Мальчишка из академии. Ладно. Но если он дрогнет на LAN — это на мне», — NiKo впервые за месяц почти улыбается.';
+  else if (t === 'frozen') el.innerHTML = '«Frozen? Хороший мозг, слабые руки. Ок. Тогда перераспределяем роли — я беру больше агрессии на себя», — NiKo рисует схему на доске.';
+  else el.innerHTML = '«Оставляем? Храбро. Тогда каждый поднимает свой уровень на пять процентов. Ни один не укроется», — NiKo закрывает папку с досье.';
+})();
+</script>
+<div class="dialog">
+<p class="speaker">m0NESY</p>
+<p>«Кстати. NaVi позвонили ещё раз. Я сказал: "Не в этот сезон". Они спросили — а в следующий? Я ответил: зависит от Phoenix».</p>
+</div>
+<p class="narr">Каждое слово — кирпич в стену между вами. Пока она держит.</p>
+<a class="btn primary" href="s7_45.html">Дальше: письмо из ESIC</a>
+<script>
+function setFlag(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function getFlag(k){try{return localStorage.getItem(k)}catch(e){return null}}
+</script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spirit: генрепетиция</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="scene">
+<div class="container">
+<div class="chapter-tag">ГЛАВА 7 · СЕЗОН ЛЕГЕНД</div>
+<h1>Spirit: генрепетиция</h1>
+
+<p class="narr">Разминка. Та же арена, где вы выиграли мейджор. Solst сидит напротив — по ту сторону шумовой завесы. Он не смотрит на вас.</p>
+<div class="dialog">
+<p class="speaker">donk (через плечо своей команды)</p>
+<p>«Как рука после мейджора? Всё ещё помнишь Inferno?»</p>
+</div>
+<p class="narr">Маленький укол. Ты помнишь. Все помнят.</p>
+<div class="mini-game">
+<p class="mini-title">🎮 Мини-игра: «Эко-квиз 2»</p>
+<p>Тренер бросает одну ситуацию на экономику перед матчем. Выбирай решение.</p>
+<div class="quiz" id="eco2">
+<p class="q">Счёт 5:6, у команды $2100, у тебя $800 (деград). Соперник на фул-бае. Что делаешь?</p>
+<div class="btns">
+<a class="btn sm" data-v="force" href="s7_53.html">Форс</a>
+<a class="btn sm" data-v="save" href="s7_53.html">Сейв и эко на следующий</a>
+<a class="btn sm" data-v="half" href="s7_53.html">Полный бай без гранат</a>
+</div>
+</div>
+</div>
+<script>
+(function(){
+  var btns = document.querySelectorAll('#eco2 .btn');
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      try{ localStorage.setItem('s7_eco2', b.getAttribute('data-v')) }catch(e){}
+    });
+  });
+})();
+</script>
+<p class="hint">Правильный ответ: форс — у тебя деград на $800, терять не страшно, а стоп-раунд на пистолетах крадёт темп у соперника.</p>
+
+<script>
+function setFlag(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function getFlag(k){try{return localStorage.getItem(k)}catch(e){return null}}
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Глава 6 — Финал части</title><link rel="stylesheet" href="style.css"></head><body><div class="wrap">
+<div class="top"><span class="badge">КОНЕЦ ЧАСТИ 7</span></div>
+<h1>Ночь перед финалом</h1>
+<p id="sfout">Серия полуфинала решена.</p>
+<p>Полуфинал — победа или поражение, но счёт вашей борьбы со старой командой теперь в истории.</p>
+<p>Завтра — гранд-финал против Spirit. Solst и donk. Арена, которую ты видел в мечтах. Утечка, которую ты не раскрыл до конца. И один телефонный звонок, который придёт в 04:00.</p>
+<p class="dim">Часть 8 — гранд-финал против Spirit и четыре концовки сезона.</p>
+<script>
+try{var o=document.getElementById('sfout');
+var a=localStorage.getItem('s6_sf');var c=parseInt(localStorage.getItem('s6_majclutch')||'0',10);
+if(a==='ask')o.innerHTML='Капитан старой команды выслушал. «Solst лейл не демки. Он лил контакты менеджера». Ты записываешь — расследование получает новый след.';
+else o.innerHTML='Серия пройдена без лишних слов. На карте 3 вы взяли 13:9.';
+var good=(a==='ask')||(c>=3);
+try{localStorage.setItem('s6_semifinal',good?'win':'close');}catch(e){}}catch(e){}
+</script>
+<div class="btns"><a class="btn primary" href="s6_140.html">Дальше — часть 8</a></div></div></body></html>

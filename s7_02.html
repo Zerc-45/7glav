@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ГЛАВА 7 | s7_02.html</title>
+<link rel="stylesheet" href="style.css">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#0b0f17;color:#e8eef7;font:16px/1.65 'Segoe UI',Arial,sans-serif}
+.page{max-width:760px;margin:0 auto;padding:28px 20px 60px}
+.crumbs{color:#7f93b5;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 6px}
+h1{font-size:26px;line-height:1.25;margin:0 0 14px}
+h2{font-size:20px;margin:22px 0 8px}
+p{margin:10px 0}
+.chat{margin:12px 0;padding:12px 14px;background:#111a2b;border:1px solid #223352;border-radius:12px}
+.chat b{color:#9cc2ff}
+.choice{display:block;width:100%;margin:8px 0;padding:12px 16px;text-align:left;background:#16233c;color:#e8eef7;border:1px solid #2c4470;border-radius:12px;cursor:pointer;font-size:15px}
+.choice:hover{background:#1e3255}
+.nav{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
+.btn{padding:11px 18px;border-radius:12px;border:1px solid #2c4470;color:#e8eef7;background:#16233c;text-decoration:none;font-size:15px;cursor:pointer}
+.btn.primary{background:#2b6cff;border-color:#2b6cff}
+.btn:disabled{opacity:.45;cursor:default}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;background:#1a2a47;border:1px solid #2c4470;color:#9cc2ff;font-size:12px;margin:0 6px 8px 0}
+.game{padding:14px;background:#101a2e;border:1px solid #2c4470;border-radius:12px;margin:14px 0}
+.gres{font-weight:700;color:#8fe3a8;margin-top:10px}
+.flashbox{position:relative;height:190px;background:#05070d;border:1px solid #223352;border-radius:12px;overflow:hidden}
+.flash{position:absolute;width:64px;height:64px;border-radius:50%;background:#e11d48;display:none;cursor:pointer}
+small{color:#7f93b5}
+</style>
+</head><body>
+<main class="page">
+<p class="crumbs">ГЛАВА 7 · СЕЗОН ЛЕГЕНД · ЧАСТЬ 1</p>
+<h1>Сценарий А — Чек на девять миллионов</h1>
+
+<p>Ты выбираешь <b>супергруппу</b>. CEO откидывается в кресле: «Тогда двигаемся быстро. Три топ-игры свободны до 1 января. Или мы забираем их — или их заберут под нас же».</p>
+<p>На столе — три досье:</p>
+<p><b>1. ropz-архетип:</b> тихий рифлер-универсал из топ-5 мира. Хочет $1,9 млн в год и место в топ-2 мейджора.</p>
+<p><b>2. Снайпер-феномен:</b> 19-летний тalent из T2, статистика офиц — 87%. Хочет играть с m0NESY. Буквально написал это в твите.</p>
+<p><b>3. Опытный капитан:</b> многолетний IGL топ-команды. Готов освободить твою роль, но не готов быть вторым номером.</p>
+<p>m0NESY читает досье вместе с тобой и говорит тихо: «Если возьмём капитана — кто из нас уйдёт?»</p>
+<p>Вопрос висит в воздухе. Это не про роли. Это про власть в команде.</p>
+
+<div class="choices">
+<button class="choice" onclick="save('s7_super_pick','young');location.href='s7_04.html'">① Забрать феномена + рифлера. Роль капитана остаётся за тобой. <small>флаг: s7_super_pick=young</small></button>
+<button class="choice" onclick="save('s7_super_pick','igl');location.href='s7_04.html'">② Забрать опытного капитана. m0NESY переходит в роль чистого снайпера. <small>флаг: s7_super_pick=igl</small></button>
+<button class="choice" onclick="save('s7_super_pick','hybrid');location.href='s7_04.html'">③ Забрать феномена, но дать ему «орбитальную» роль под m0NESY. <small>флаг: s7_super_pick=hybrid</small></button>
+</div>
+<div class="nav"><a class="btn ghost" href="s7_01.html">&#8592; Назад</a></div>
+</main>
+<script>
+function save(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+
+</script>
+</body></html>

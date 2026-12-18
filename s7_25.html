@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Мини-игра: AWP-дуэль против ZywOo 2.0</title><link rel="stylesheet" href="style.css">
+<style>
+body{font-family:'Segoe UI',Arial,sans-serif;background:#0d1117;color:#e6edf3;max-width:760px;margin:0 auto;padding:20px;line-height:1.65}
+h1{color:#f78166;font-size:1.5em}h2{color:#7ee787;font-size:1.2em}
+.tag{display:inline-block;background:#21262d;color:#8b949e;border-radius:6px;padding:2px 10px;font-size:.8em;margin-right:6px}
+.scene{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:16px;margin:14px 0}
+.dlg{border-left:3px solid #f78166;padding:8px 12px;margin:10px 0;background:#1c2128;border-radius:0 8px 8px 0}
+.dlg b{color:#f78166}.dlg.sys b{color:#58a6ff}.dlg.press b{color:#d2a8ff}
+.choicelist{display:flex;flex-direction:column;gap:10px;margin:18px 0}
+.choice{display:block;background:#1f6feb22;border:1px solid #388bfd;border-radius:10px;padding:12px 16px;color:#e6edf3;text-decoration:none;cursor:pointer;transition:.2s}
+.choice:hover{background:#1f6feb44;transform:translateX(4px)}
+.choice small{display:block;color:#8b949e;margin-top:4px}
+.flag{font-size:.75em;color:#f0883e;background:#f0883e22;border-radius:4px;padding:1px 6px}
+.nav{display:flex;justify-content:space-between;margin-top:24px}
+.btn{background:#238636;color:#fff;border:none;border-radius:8px;padding:10px 18px;text-decoration:none;font-weight:600;cursor:pointer}
+.btn:disabled{opacity:.4}
+.mg{background:#0d1117;border:2px dashed #388bfd;border-radius:12px;padding:18px;margin:16px 0}
+.mg h3{color:#58a6ff;margin-top:0}
+.target{width:60px;height:60px;border-radius:50%;background:radial-gradient(circle,#f85149 30%,#a40e26);position:absolute;cursor:crosshair;box-shadow:0 0 12px #f8514988}
+#arena{position:relative;height:300px;background:#161b22;border-radius:8px;overflow:hidden;border:1px solid #30363d}
+#msg,#stat{color:#8b949e;margin-top:8px;min-height:1.4em}
+.score{color:#7ee787;font-weight:700}
+canvas{display:block;margin:10px auto;background:#0d1117;border:1px solid #30363d;border-radius:8px}
+</style></head><body>
+<div><span class="tag">ГЛАВА 7</span><span class="tag">СЕЗОН ЛЕГЕНД</span><span class="tag">ЧАСТЬ 2</span></div>
+
+<h1>Мини-игра: AWP-дуэль против ZywOo 2.0</h1>
+<div class="mg">
+<h3>Правила</h3>
+<p>ZywOo в зените: его скорость — 420 мс в среднем. Ты можешь бить в движущуюся мишень 6 раз. Чтобы взять дуэль — нужно попасть минимум 4 из 6 быстрее 420 мс. Удачи.</p>
+<div id="arena"><div class="target" id="t" style="left:40%;top:40%"></div></div>
+<p id="stat">Попытка 1 из 6.</p>
+<p id="msg"></p>
+<button class="btn" id="go">Начать дуэль</button>
+</div>
+<script>
+var t=document.getElementById('t'),stat=document.getElementById('stat'),msg=document.getElementById('msg'),go=document.getElementById('go');
+var tries=0,hits=0,shown=0,tmr=null,shownAt=0;
+function move(){var a=document.getElementById('arena'),r=a.getBoundingClientRect();var x=Math.random()*(r.width-60),y=Math.random()*(r.height-60);t.style.left=x+'px';t.style.top=y+'px';}
+go.onclick=function(){go.disabled=true;next();};
+t.onmousedown=function(){if(!tmr)return;var d=performance.now()-shownAt;if(d<420){hits++;msg.innerHTML='✓ Попал за '+d.toFixed(0)+' мс. ZywOo не успел.';}else{msg.innerHTML='✕ '+d.toFixed(0)+' мс — ZywOo быстрее. Он стреляет раньше.';}tmr=null;tries++;next();};
+function next(){if(tries>=6){fin();return;}stat.textContent='Попытка '+(tries+1)+' из 6. Попаданий: '+hits+'.';move();t.style.opacity=0;tmr=setTimeout(function(){t.style.opacity=1;shownAt=performance.now();tmr=setTimeout(function(){tmr=null;tries++;msg.innerHTML='✕ Слишком долго. ZywOo забрал пик.';next();},420);},300+Math.random()*700);}
+function fin(){var ok=hits>=4;stat.textContent='Итог: '+hits+'/6.';msg.innerHTML=ok?'<b class="score">Дуэль выиграна!</b>':'<b style="color:#f85149">Дуэль проиграна.</b>';localStorage.setItem('s7_awp3',ok?'win':'loss');setTimeout(function(){location.href='s7_26.html';},1600);}
+</script>
+
+<div class="nav"><a class="btn" href="s7_24.html">&larr; Назад</a><a class="btn" href="s7_26.html">Дальше &rarr;</a></div>
+<script>function set(f,v,n){localStorage.setItem(f,v);location.href=n}
+function g(f,d){return localStorage.getItem(f)||d}</script>
+</body></html>

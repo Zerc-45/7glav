@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Гранд-финал · Карта 2: Mirage</title><link rel="stylesheet" href="style.css">
+<style>
+body{font-family:'Segoe UI',Arial,sans-serif;background:#0d1117;color:#e6edf3;max-width:760px;margin:0 auto;padding:20px;line-height:1.65}
+h1{color:#f78166;font-size:1.5em}h2{color:#7ee787;font-size:1.2em}
+.tag{display:inline-block;background:#21262d;color:#8b949e;border-radius:6px;padding:2px 10px;font-size:.8em;margin-right:6px}
+.scene{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:16px;margin:14px 0}
+.dlg{border-left:3px solid #f78166;padding:8px 12px;margin:10px 0;background:#1c2128;border-radius:0 8px 8px 0}
+.dlg b{color:#f78166}.dlg.sys b{color:#58a6ff}.dlg.press b{color:#d2a8ff}
+.choicelist{display:flex;flex-direction:column;gap:10px;margin:18px 0}
+.choice{display:block;background:#1f6feb22;border:1px solid #388bfd;border-radius:10px;padding:12px 16px;color:#e6edf3;text-decoration:none;cursor:pointer;transition:.2s}
+.choice:hover{background:#1f6feb44;transform:translateX(4px)}
+.choice small{display:block;color:#8b949e;margin-top:4px}
+.flag{font-size:.75em;color:#f0883e;background:#f0883e22;border-radius:4px;padding:1px 6px}
+.nav{display:flex;justify-content:space-between;margin-top:24px}
+.btn{background:#238636;color:#fff;border:none;border-radius:8px;padding:10px 18px;text-decoration:none;font-weight:600;cursor:pointer}
+.btn:disabled{opacity:.4}
+.mg{background:#0d1117;border:2px dashed #388bfd;border-radius:12px;padding:18px;margin:16px 0}
+.mg h3{color:#58a6ff;margin-top:0}
+.target{width:60px;height:60px;border-radius:50%;background:radial-gradient(circle,#f85149 30%,#a40e26);position:absolute;cursor:crosshair;box-shadow:0 0 12px #f8514988}
+#arena{position:relative;height:300px;background:#161b22;border-radius:8px;overflow:hidden;border:1px solid #30363d}
+#msg,#stat{color:#8b949e;margin-top:8px;min-height:1.4em}
+.score{color:#7ee787;font-weight:700}
+canvas{display:block;margin:10px auto;background:#0d1117;border:1px solid #30363d;border-radius:8px}
+</style></head><body>
+<div><span class="tag">ГЛАВА 7</span><span class="tag">СЕЗОН ЛЕГЕНД</span><span class="tag">ЧАСТЬ 2</span></div>
+
+<h1>Гранд-финал: Spirit — карта 2 (Mirage)</h1>
+<div class="scene">
+<p>Итог карты 1: <span class="score" id="m1"></span> <span class="flag" id="ta"></span></p>
+<p>Spirit забирает первую карту 13:11 (или отдаёт её — смотря как легла твоя тактика). Теперь Mirage — карта, где год назад вы проиграли 4:13, и m0NESY не спал всю ночь.</p>
+<div class="dlg"><b>m0NESY:</b> Я буду стрелять лучше, чем вчера. Обещаю.</div>
+<div class="dlg sys"><b>Ты (капитан):</b> Я не спрашиваю — стрелять. Я спрашиваю — хотеть.</div>
+</div>
+<h2>Счёт 4:8 на твоей половине. Что делаешь?</h2>
+<div class="choicelist">
+<a class="choice" onclick="set('s7_mir2','timeout','s7_34.html')">① Взять тайм-аут <small>Собрать команду, вернуть к базовым вещам, снять панику. Риск: потеря темпа. <span class="flag">s7_mir2=timeout</span></small></a>
+<a class="choice" onclick="set('s7_mir2','allin','s7_34.html')">② Всё на всё <small>Форс-бай, максимальный темп, ничего не оставлять на завтра. <span class="flag">s7_mir2=allin</span></small></a>
+<a class="choice" onclick="set('s7_mir2','grind','s7_34.html')">③ Раунд за раундом <small>Не думать о счёте. Один раунд — одна маленькая победа. Так вы брали камбеки раньше. <span class="flag">s7_mir2=grind</span></small></a>
+</div>
+<script>
+var d=g('s7_donk','?');var a=g('s7_finala','?');
+document.getElementById('m1').textContent=d==='win'?'13:11 Phoenix':d==='loss'?'13:11 Spirit':'?';
+document.getElementById('ta').textContent={blind:'слепая игра',trap:'ловушка на ловушку',split:'разделение внимания'}[a]||'';
+localStorage.setItem('s7_map1',d==='win'?'13-11':'11-13');
+</script>
+
+<div class="nav"><a class="btn" href="s7_32.html">&larr; Назад</a><a class="btn" href="s7_34.html">Дальше &rarr;</a></div>
+<script>function set(f,v,n){localStorage.setItem(f,v);location.href=n}
+function g(f,d){return localStorage.getItem(f)||d}</script>
+</body></html>

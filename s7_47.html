@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PGL Major: подготовка</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="scene">
+<div class="container">
+<div class="chapter-tag">ГЛАВА 7 · СЕЗОН ЛЕГЕНД</div>
+<h1>PGL Major: подготовка</h1>
+
+<p class="narr">Арена. 18 000 мест. Камеры повсюду. Вы прилетели за два дня, но воздух уже гудит.</p>
+<div class="scene-header">PGL Major · Групповой этап · Матч 1</div>
+<p class="narr">Соперник — Envy. Состав из неудачников других организаций, играющий на чистой агрессии и ноль-информации о вас. Они не смотрели ваших демок. Они просто играют.</p>
+<div class="dialog">
+<p class="speaker">ropz</p>
+<p>«Против них бесполезны заготовки. Они читают нас не по демок, а по эмоциям. Нужно играть сухо».</p>
+</div>
+<div class="choices">
+<p class="hint">План на матч против Envy?</p>
+<a class="btn primary" href="s7_48.html" onclick="setFlag('s7_envyplan','dry')">Сухой структурный CS, никакого риска</a>
+<a class="btn primary" href="s7_48.html" onclick="setFlag('s7_envyplan','agro')">Встречный агресс — забрать игру под контроль</a>
+<a class="btn primary" href="s7_48.html" onclick="setFlag('s7_envyplan','trap')">Заманить их: фейки, ложная агрессия, ловушки</a>
+</div>
+<script>
+function setFlag(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function getFlag(k){try{return localStorage.getItem(k)}catch(e){return null}}
+</script>
+</body>
+</html>

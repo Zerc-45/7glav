@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Четвертьфинал: результат</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="scene">
+<div class="container">
+<div class="chapter-tag">ГЛАВА 7 · СЕЗОН ЛЕГЕНД</div>
+<h1>Четвертьфинал: результат</h1>
+
+<p class="narr" id="qf3res"></p>
+<script>
+(function(){
+  var g = getFlag('s7_pggrp') || 'top2';
+  var m = getFlag('s7_m0n2') || 'open';
+  var el = document.getElementById('qf3res');
+  var opp = g === 'top1' ? 'MOUZ' : 'FaZe';
+  if (m === 'challenge') el.innerHTML = 'Твой вызов заставляет m0NESY сыграть злее. Против ' + opp + ': 2:1. Он вытаскивает две AWP-дуэли на overtime-раундах. После матча NiKo говорит: «То, что ты ему сказал — жестоко и правильно».';
+  else if (m === 'open') el.innerHTML = 'Твоё доверие даёт m0NESY свободу. Против ' + opp + ': 2:0. Он играет так, будто ему нечего доказывать — и это его лучший матч сезона.';
+  else el.innerHTML = 'Молчание. m0NESY играет сжимающе — 2:1 против ' + opp + ', но ни одного слова после матча. В раздевалке только шорох сумок.';
+})();
+</script>
+<p class="narr">Четвертьфинал пройден. Полуфинал — через два дня.</p>
+<div class="info-box">
+<p><b>Флаг s7_m0n2 сохранён.</b> Он определит финальную сцену главы: останется ли m0NESY в Phoenix или уйдёт в NaVi. Решающим это станет в части 5.</p>
+</div>
+<a class="btn primary" href="s7_58.html">Дальше: полуфинал</a>
+<script>
+function setFlag(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function getFlag(k){try{return localStorage.getItem(k)}catch(e){return null}}
+</script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Глава 6 — Мини-игра</title><link rel="stylesheet" href="style.css"></head><body><div class="wrap">
+<div class="top"><span class="badge">МИНИ-ИГРА · МАТЧ-ПОЙНТ 1V2</span></div>
+
+<h1>Один против двоих</h1>
+<p>Матч-пойнт Nuke. Остались ты и бомба. Напротив — donk и Solst. Бомба поставлена, таймер идёт.</p>
+<p><strong>1.</strong> Donk на рампе, Solst за панелью. Где дебак?</p>
+<div class="btns">
+<a class="btn primary" href="#" onclick="try{return voteN(this,'smoke')}catch(e){}">Смок — отрезать обзор рампы</a>
+<a class="btn primary" href="#" onclick="try{return voteN(this,'under')}catch(e){}">Андер — ждать на нижней</a>
+<a class="btn primary" href="#" onclick="try{return voteN(this,'boost')}catch(e){}">Буст — пик через окно</a>
+</div>
+<p id="q2" style="display:none"><strong>2.</strong> Donk снят. Solst на дефузе. 12 секунд.</p>
+<div class="btns" id="b2" style="display:none">
+<a class="btn primary" href="#" onclick="try{return voteN2(this,'he')}catch(e){}">HE в панель — снять Solst</a>
+<a class="btn primary" href="#" onclick="try{return voteN2(this,'flash')}catch(e){}">Флешка — ослепить и дефуз</a>
+<a class="btn primary" href="#" onclick="try{return voteN2(this,'bait')}catch(e){}">Стой в тени — пусть выйдет</a>
+</div>
+<p id="res" style="display:none"></p>
+<script>
+var s6n=0,s6n2=0,s6step=0;
+function voteN(el,v){s6n=v;s6step++;el.closest('div').style.display='none';
+document.getElementById('q2').style.display='block';document.getElementById('b2').style.display='block';return false;}
+function voteN2(el,v){s6n2=v;s6step++;el.closest('div').style.display='none';
+if(s6step<2)return false;
+var r=document.getElementById('res');r.style.display='block';
+var win=(s6n==='under'&&s6n2!=='bait')||(s6n==='smoke'&&s6n2==='he')||(s6n==='boost');
+r.innerHTML=win?'КЛАТЧ 1V2 ВЗЯТ. NUKE 13:11. PHOENIX — ЧЕМПИОН МЕЙДЖОРА.':(s6n2==='bait'?'Solst не вышел — и дефуз уходит таймеру. Но это ещё не конец серии.':'Solst перехитрил ожидание. Решающий раунд у Spirit.');
+try{localStorage.setItem('s6_nuke2',String(s6n2))}catch(e){}
+try{localStorage.setItem('s6_nukeclutch',win?'win':'close')}catch(e){}
+try{localStorage.setItem('s6_nuke1',localStorage.getItem('s6_nuke1')||'a')}catch(e){}
+return false;}
+</script>
+<div class="btns"><a class="btn primary" href="s6_150.html">Итог серии</a></div>
+</div></body></html>

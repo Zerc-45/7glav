@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Клатч 1v2</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="scene">
+<div class="container">
+<div class="chapter-tag">ГЛАВА 7 · СЕЗОН ЛЕГЕНД</div>
+<h1>Клатч 1v2</h1>
+
+<div class="mini-game">
+<p class="mini-title">🎮 Клатч 1v2 · Шаг 2 — реакция</p>
+<p>Твоё место определяет угол. Теперь — молниеносный первый выстрел. Как только появится цель — кликай.</p>
+<div class="reaction-box" id="rxbox" onclick="fire()">
+  <p id="rxstate">Нажми «СТАРТ»</p>
+</div>
+<button class="btn secondary" onclick="startRx()">СТАРТ</button>
+<p id="rxresult">—</p>
+<script>
+(function(){
+  var state = 'idle', t0 = 0, tries = 0, best = null;
+  window.startRx = function(){
+    state = 'wait';
+    document.getElementById('rxstate').textContent = 'Ждём...';
+    setTimeout(function(){
+      if (state !== 'wait') return;
+      state = 'go';
+      t0 = Date.now();
+      document.getElementById('rxstate').textContent = 'ЖМИ!';
+    }, 1200 + Math.random()*1800);
+  };
+  window.fire = function(){
+    if (state === 'go'){
+      var ms = Date.now() - t0;
+      tries++;
+      best = best === null || ms < best ? ms : best;
+      document.getElementById('rxresult').textContent = 'Время: ' + ms + ' мс. Попыток: ' + tries + '. Лучший: ' + best + ' мс.';
+      try{ localStorage.setItem('s7_rt4', String(best)) }catch(e){}
+      state = 'idle';
+      document.getElementById('rxstate').textContent = 'Нажми «СТАРТ» для следующей попытки';
+    }
+  };
+})();
+</script>
+<p class="hint">Эталон топ-игрока: 220–250 мс. Тренер записывает лучший результат.</p>
+</div>
+<p class="narr">Раунд сыгран. Дефуз прошёл. Phoenix берут Inferno — 13:11. Матч против Envy закрыт 2:0 (или 2:1, если первая карта проиграна).</p>
+<a class="btn primary" href="s7_50.html">Дальше: матч 2 группы</a>
+<script>
+function setFlag(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function getFlag(k){try{return localStorage.getItem(k)}catch(e){return null}}
+</script>
+</body>
+</html>

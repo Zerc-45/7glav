@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Глава 6</title><link rel="stylesheet" href="style.css"></head><body><div class="wrap">
+<div class="top"><span class="badge">ГРУППА B · ИТОГ</span></div>
+<h1>Плей-офф или вылет</h1>
+<p id="out">Считаем результаты группы...</p>
+<script>
+try{var r1=localStorage.getItem('s6_majg1res')==='win';
+var r2=localStorage.getItem('s6_majclutch')==='3';
+var o=document.getElementById('out');
+var n=(r1?1:0)+(r2?1:0);
+if(n>=1){o.innerHTML='ВЫ ВЫШЛИ В ПЛЕЙ-ОФФ! Группа B: Phoenix, FaZe, Monte. NaVi — вылет. Стамбул скандирует твой ник.';
+try{localStorage.setItem('s6_majgroup','qualified');}catch(e){}}
+else{o.innerHTML='Группа закрыта без вас. FaZe и Monte проходят дальше. Но мейджор — это и камбек: в следующих частях будет возвращение.';
+try{localStorage.setItem('s6_majgroup','out');}catch(e){}}}catch(e){}
+</script>
+<div class="btns"><a class="btn primary" href="s6_133.html">Ночь перед плей-офф</a></div></div></body></html>

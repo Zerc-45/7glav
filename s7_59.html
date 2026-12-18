@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>В финал</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="scene">
+<div class="container">
+<div class="chapter-tag">ГЛАВА 7 · СЕЗОН ЛЕГЕНД</div>
+<h1>В финал</h1>
+
+<p class="narr" id="semi-res"></p>
+<script>
+(function(){
+  var c = getFlag('s7_clutch7') || 'ramp';
+  var m = getFlag('s7_m0n2') || 'open';
+  var el = document.getElementById('semi-res');
+  var good = (c === 'ramp' && m === 'challenge') || (c === 'outside' && m === 'open');
+  el.innerHTML = good
+    ? 'Твой клатч — чистый. Два фрага за 3 секунды, дефуз за 0.8. NaVi проигрывают Nuke 12:14. Phoenix — в финале мейджора. Второй подряд.'
+    : 'Клатч теряется. Двое NaVi разыгрывают тебя как скрипку. Nuke уходит им — но вы берёте две предыдущие карты. 2:1 в вашу пользу, и всё же день уходит с осадком.';
+})();
+</script>
+<p class="narr">Полуфинал завершён. Финал мейджора — через 48 часов.</p>
+<p class="narr">В 21:47 на официальном твиттере PGL: <b>«Grand Final: Phoenix vs Spirit»</b>.</p>
+<div class="dialog">
+<p class="speaker">Solst (твит, публичный)</p>
+<p>«See you in the final. Rematch, not revenge. — S»</p>
+</div>
+<p class="narr">Напоминание. Не месть. Он на твоей стороне? Или это игра слов, за которой стоит что-то большее?</p>
+<div class="info-box">
+<p><b>Флаг s7_clutch7 сохранён. Финал ждёт тебя в s7_60.html — части 4.</b></p>
+</div>
+<a class="btn primary" href="s7_60.html">Дальше: гранд-финал (часть 4)</a>
+<script>
+function setFlag(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function getFlag(k){try{return localStorage.getItem(k)}catch(e){return null}}
+</script>
+</body>
+</html>

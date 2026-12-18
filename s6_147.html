@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Глава 6 — Mirage</title><link rel="stylesheet" href="style.css"></head><body><div class="wrap">
+<div class="top"><span class="badge">КАРТА 2 · ИТОГ</span></div>
+
+<h1>Mirage решён</h1>
+<p id="mres">Счёт серии подводится.</p>
+<script>
+try{var r=document.getElementById('mres');
+var f=parseInt(localStorage.getItem('s6_flick3')||'600',10);
+var i=localStorage.getItem('s6_inferno')==='win';
+var t=localStorage.getItem('s6_mirage1');
+if(f<=450){r.innerHTML='Камбек завершён: Mirage 13:12. Твой клатч на 12:12 войдёт в топы года. Серия 1:1.';}
+else{r.innerHTML='Mirage ушёл к Spirit: 12:13. Серия 1:1 — но вы держались до последнего раунда.';}
+var mir=f<=450?'win':'close';
+try{localStorage.setItem('s6_mirage',mir)}catch(e){}
+}catch(e){}
+</script>
+<div class="btns"><a class="btn primary" href="s6_148.html">Карта 3</a></div>
+</div></body></html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Трансферное окно</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="scene">
+<div class="container">
+<div class="chapter-tag">ГЛАВА 7 · СЕЗОН ЛЕГЕНД</div>
+<h1>Трансферное окно</h1>
+
+<p class="narr">Скаут приносит три досье. Ты читаешь их под гул кондиционера.</p>
+<div class="card-list">
+<div class="card">
+<p class="card-title">«keo» — 18 лет, академия NaVi Jr.</p>
+<p>Снайпер-универсал. Рейтинг 1.11 в академии. Ни одного LAN в карьере. Влюблён в игру, спит с мышкой под подушкой (со слов скаута).</p>
+</div>
+<div class="card">
+<p class="card-title">«frozen» — 26 лет, ловушка контракта нижнего дивизиона</p>
+<p>Капитан-ветеран. Ведёт молодые составы с 2021 года. Рейтинг 0.98 — слаб, но структуры его команд всегда в топ-3 статистики.</p>
+</div>
+</div>
+<div class="info-box">
+<p><b>Выбор влияет на:</b> синергию состава в плей-офф PGL, диалоги NiKo и m0NESY и один поворот в финале сезона.</p>
+</div>
+<a class="btn primary" href="s7_44.html" onclick="setFlag('s7_transfer','keo')">Предложить keo — вера в талант</a>
+<a class="btn primary" href="s7_44.html" onclick="setFlag('s7_transfer','frozen')">Предложить frozen — вера в структуру</a>
+<a class="btn primary" href="s7_44.html" onclick="setFlag('s7_transfer','keep')">Оставить состав как есть</a>
+<script>
+function setFlag(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function getFlag(k){try{return localStorage.getItem(k)}catch(e){return null}}
+</script>
+</body>
+</html>

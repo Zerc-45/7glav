@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Встреча</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="scene">
+<div class="container">
+<div class="chapter-tag">ГЛАВА 7 · СЕЗОН ЛЕГЕНД</div>
+<h1>Встреча</h1>
+
+<p class="narr">10:00, офис Phoenix. NiKo раскладывает распечатки рейтингов. ropz пьёт третий кофе. Твой пятый игрок — тот, кого ты выбрал в главе 6 — листает заметки.</p>
+<div class="dialog">
+<p class="speaker">NiKo</p>
+<p>«PGL Major через три недели. Seeding: мы вторые. Но трансферное окно открылось, и соперники уже шумят».</p>
+<p class="speaker">ropz</p>
+<p>«Spirit подписали не только Solst. Они забрали аналитика, который... ну, ты знаешь, откуда он».</p>
+</div>
+<p class="narr">Твой выбор по делу ESIC (флаг s7_leak из части 2) уже отозвался — и отзовётся ещё.</p>
+<div class="choices">
+<p class="hint">Тема встречи: усиление состава. Окно закрывается через 5 дней.</p>
+<a class="btn primary" href="s7_43.html" onclick="setFlag('s7_transfer','youth')">Искать молодого талантливого снайпера-универсала (риск: нет опыта LAN)</a>
+<a class="btn primary" href="s7_43.html" onclick="setFlag('s7_transfer','vet')">Выкупить проверенного ветерана-капитана (риск: разрушишь роли)</a>
+<a class="btn primary" href="s7_43.html" onclick="setFlag('s7_transfer','keep')">Не трогать состав — довериться тем, кто выиграл мейджор</a>
+</div>
+<script>
+function setFlag(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function getFlag(k){try{return localStorage.getItem(k)}catch(e){return null}}
+</script>
+</body>
+</html>
